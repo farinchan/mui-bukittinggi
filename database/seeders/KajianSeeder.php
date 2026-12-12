@@ -14,10 +14,7 @@ class KajianSeeder extends Seeder
      */
     public function run(): void
     {
-        $ustadz1Id = User::where('email', 'ahmad.fauzi@muibukittinggi.or.id')->value('id') ?? 2;
-        $ustadz2Id = User::where('email', 'rahmat.hidayat@muibukittinggi.or.id')->value('id') ?? 3;
-        $ustadz3Id = User::where('email', 'syamsul.bahri@muibukittinggi.or.id')->value('id') ?? $ustadz1Id;
-        $ustadz4Id = User::where('email', 'fatimah.azzahra@muibukittinggi.or.id')->value('id') ?? $ustadz2Id;
+        $ustadzId = User::where('email', 'ahmad.fauzi@muibukittinggi.or.id')->value('id') ?? 2;
 
         $kajian1 = Kajian::updateOrCreate(
             ['slug' => 'adab-bermuamalah-dan-amanah-dalam-menunaikan-hutang-piutang'],
@@ -30,7 +27,7 @@ class KajianSeeder extends Seeder
                 'meta_title' => 'Adab Bermuamalah dan Amanah dalam Hutang Piutang',
                 'meta_description' => 'Kajian fikih muamalah tentang pencatatan hutang dan adab melunasi amanah.',
                 'meta_keywords' => 'fiqih, muamalah, hutang, amanah',
-                'user_id' => $ustadz1Id,
+                'user_id' => $ustadzId,
             ]
         );
 
@@ -45,7 +42,7 @@ class KajianSeeder extends Seeder
                 'meta_title' => 'Menjaga Ukhuwah Islamiyah di Tengah Perbedaan Fikih',
                 'meta_description' => 'Panduan adab menyikapi ikhtilaf fikih agar persaudaraan umat tetap kokoh.',
                 'meta_keywords' => 'ukhuwah, ikhtilaf, fiqih, adab',
-                'user_id' => $ustadz2Id,
+                'user_id' => $ustadzId,
             ]
         );
 
@@ -60,7 +57,7 @@ class KajianSeeder extends Seeder
                 'meta_title' => 'Keutamaan Shalat Berjamaah dan Memakmurkan Masjid',
                 'meta_description' => 'Renungan tentang peran shalat berjamaah dalam menguatkan kepedulian sosial jamaah.',
                 'meta_keywords' => 'shalat berjamaah, masjid, ibadah',
-                'user_id' => $ustadz3Id,
+                'user_id' => $ustadzId,
             ]
         );
 
@@ -75,7 +72,7 @@ class KajianSeeder extends Seeder
                 'meta_title' => 'Prinsip Kehalalan Harta dan Keberkahan Nafkah',
                 'meta_description' => 'Kajian ekonomi syariah mengenai cara memperoleh rezeki halal dan berkah.',
                 'meta_keywords' => 'ekonomi syariah, rezeki halal, keluarga sakinah',
-                'user_id' => $ustadz4Id,
+                'user_id' => $ustadzId,
             ]
         );
 
@@ -90,7 +87,7 @@ class KajianSeeder extends Seeder
                 'meta_title' => 'Mendidik Akhlak Anak di Era Digital',
                 'meta_description' => 'Panduan tarbiyah islamiyah dalam membina akhlak anak di tengah perkembangan teknologi.',
                 'meta_keywords' => 'akhlak, tarbiyah, parenting islami',
-                'user_id' => $ustadz1Id,
+                'user_id' => $ustadzId,
             ]
         );
 

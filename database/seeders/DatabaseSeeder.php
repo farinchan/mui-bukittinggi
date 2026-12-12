@@ -46,14 +46,14 @@ class DatabaseSeeder extends Seeder
                 'status' => 1,
             ]
         );
-        $admin->syncRoles(['admin']);
+        $admin->syncRoles(['admin','user']);
 
         $ustadz1 = User::updateOrCreate(
-            ['email' => 'ahmad.fauzi@muibukittinggi.or.id'],
+            ['email' => 'saya.firdausannas@gmail.com'],
             [
-                'name' => 'Ustadz H. Ahmad Fauzi, Lc., M.Ag',
+                'name' => 'Firdaus Annas, S.Pd., M.Kom',
                 'password' => bcrypt('password'),
-                'photo' => 'https://ui-avatars.com/api/?background=017F5F&color=fff&size=256&name=Ahmad+Fauzi',
+                'photo' => 'https://ui-avatars.com/api/?background=017F5F&color=fff&size=256&name=Firdaus+Annas',
                 'keanggotaan' => 'pengurus',
                 'gender' => 'Laki-laki',
                 'place_of_birth' => 'Bukittinggi',
@@ -63,82 +63,13 @@ class DatabaseSeeder extends Seeder
                 'city' => 'Kota Bukittinggi',
                 'district' => 'Mandiangin Koto Selayan',
                 'village' => 'Campago Ipuh',
-                'address' => 'Jl. Soekarno-Hatta No. 18, Mandiangin Koto Selayan, Bukittinggi',
+                'address' => 'Bukittinggi, Sumatera Barat, Indonesia',
                 'job' => json_encode(['Ustadz', 'Dosen']),
                 'kepakaran' => json_encode(['Fiqih', 'Tafsir']),
                 'status' => 1,
             ]
         );
-        $ustadz1->syncRoles(['user']);
-
-        $ustadz2 = User::updateOrCreate(
-            ['email' => 'rahmat.hidayat@muibukittinggi.or.id'],
-            [
-                'name' => 'Ustadz Dr. Rahmat Hidayat, M.A',
-                'password' => bcrypt('password'),
-                'photo' => 'https://ui-avatars.com/api/?background=0F766E&color=fff&size=256&name=Rahmat+Hidayat',
-                'keanggotaan' => 'anggota',
-                'gender' => 'Laki-laki',
-                'place_of_birth' => 'Payakumbuh',
-                'birth_date' => '1985-03-24',
-                'phone' => '081363445566',
-                'province' => 'Sumatera Barat',
-                'city' => 'Kota Bukittinggi',
-                'district' => 'Aur Birugo Tigo Baleh',
-                'village' => 'Birugo',
-                'address' => 'Jl. Pemuda No. 9, Birugo, Kota Bukittinggi',
-                'job' => json_encode(['Ustadz', 'Penulis']),
-                'kepakaran' => json_encode(['Hadist', 'Aqidah']),
-                'status' => 1,
-            ]
-        );
-        $ustadz2->syncRoles(['user']);
-
-        $ustadz3 = User::updateOrCreate(
-            ['email' => 'syamsul.bahri@muibukittinggi.or.id'],
-            [
-                'name' => 'Ustadz H. Syamsul Bahri, S.Ag., M.Pd',
-                'password' => bcrypt('password'),
-                'photo' => 'https://ui-avatars.com/api/?background=015C45&color=fff&size=256&name=Syamsul+Bahri',
-                'keanggotaan' => 'pengurus',
-                'gender' => 'Laki-laki',
-                'place_of_birth' => 'Agam',
-                'birth_date' => '1978-11-03',
-                'phone' => '081266778899',
-                'province' => 'Sumatera Barat',
-                'city' => 'Kota Bukittinggi',
-                'district' => 'Guguk Panjang',
-                'village' => 'Benteng Pasar Atas',
-                'address' => 'Jl. Ahmad Yani No. 22, Guguk Panjang, Kota Bukittinggi',
-                'job' => json_encode(['Ustadz', 'Pengurus']),
-                'kepakaran' => json_encode(['Dakwah', 'Tarbiyah']),
-                'status' => 1,
-            ]
-        );
-        $ustadz3->syncRoles(['user']);
-
-        $ustadzah1 = User::updateOrCreate(
-            ['email' => 'fatimah.azzahra@muibukittinggi.or.id'],
-            [
-                'name' => 'Ustadzah Hj. Fatimah Az-Zahra, M.Ag',
-                'password' => bcrypt('password'),
-                'photo' => 'https://ui-avatars.com/api/?background=017F5F&color=fff&size=256&name=Fatimah+Az-Zahra',
-                'keanggotaan' => 'anggota',
-                'gender' => 'Perempuan',
-                'place_of_birth' => 'Bukittinggi',
-                'birth_date' => '1987-06-15',
-                'phone' => '085274112233',
-                'province' => 'Sumatera Barat',
-                'city' => 'Kota Bukittinggi',
-                'district' => 'Mandiangin Koto Selayan',
-                'village' => 'Puhun Pintu Kabun',
-                'address' => 'Jl. Panorama Baru No. 14, Mandiangin Koto Selayan, Bukittinggi',
-                'job' => json_encode(['Ustadzah', 'Dosen']),
-                'kepakaran' => json_encode(['Fiqih Muslimah', 'Keluarga Sakinah']),
-                'status' => 1,
-            ]
-        );
-        $ustadzah1->syncRoles(['user']);
+        $ustadz1->syncRoles(['admin','user']);
 
         $website = SettingWebsite::first();
         $websiteData = [
