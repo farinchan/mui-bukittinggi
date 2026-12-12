@@ -21,7 +21,7 @@
         <section aria-label="Sorotan Utama" class="w-full bg-emeraldMui-dark border-b border-line">
             @if ($banner_list->isNotEmpty())
                 <div id="hero-carousel" class="relative w-full overflow-hidden">
-                    <div class="relative aspect-[16/9] sm:aspect-[21/9] min-h-[300px] max-h-[540px] w-full">
+                    <div class="relative aspect-[16/10] sm:aspect-[19/9] lg:aspect-[16/7] min-h-[340px] max-h-[620px] w-full">
                         @foreach ($banner_list as $banner)
                             @php $headingTag = $loop->first ? 'h1' : 'h2'; @endphp
                             <div data-carousel-slide
@@ -32,11 +32,11 @@
                                     width="1600" height="685"
                                     @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif
                                     class="w-full h-full object-cover">
-                                <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/10"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#01291E]/95 via-[#013B2C]/55 to-transparent"></div>
                                 <div class="absolute inset-x-0 bottom-0 z-20">
                                     <div class="max-w-7xl mx-auto px-14 sm:px-16 lg:px-20 pb-14 sm:pb-12 pt-10">
-                                        <div class="max-w-2xl">
-                                            <{{ $headingTag }} class="font-serif font-bold text-xl sm:text-4xl lg:text-[2.65rem] text-white leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+                                        <div class="max-w-2xl border-l-4 border-[#FDE68A] pl-4 sm:pl-5">
+                                            <{{ $headingTag }} class="font-serif font-bold text-xl sm:text-4xl lg:text-[2.5rem] text-white leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
                                                 @if (!empty($banner->url))
                                                     <a href="{{ $banner->url }}" class="hover:text-[#FDE68A] transition-colors">
                                                         {{ $banner->title }}
@@ -111,6 +111,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div>
+                        <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Ibadah Harian</span>
                         <h2 id="jadwal-sholat-heading" class="font-serif font-bold text-base sm:text-lg text-ink">
                             Jadwal Sholat Kota Bukittinggi
                         </h2>
@@ -148,17 +149,19 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="flex items-end justify-between border-b border-line pb-3">
                         <div>
-                            <h2 id="warta-heading" class="font-serif font-bold text-2xl sm:text-3xl text-ink">Warta &amp; Berita</h2>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Publikasi Resmi</span>
+                            <h2 id="warta-heading" class="font-serif font-bold text-2xl sm:text-3xl text-ink mt-0.5">Warta &amp; Berita</h2>
                             <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
                         </div>
-                        <a href="{{ route('news') }}" class="text-sm font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
-                            Semua Berita
+                        <a href="{{ route('news') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
+                            <span>Semua Berita</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                         </a>
                     </div>
 
                     @if ($news->isNotEmpty())
                         @php $leadNews = $news->first(); @endphp
-                        <article class="bg-white border border-line rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(1,92,69,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
+                        <article class="bg-white border border-line rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,26,20,0.04)] hover:border-emeraldMui transition-colors group">
                             <a href="{{ route('news.detail', $leadNews->slug) }}" class="block aspect-[16/9] overflow-hidden bg-sand">
                                 <img src="{{ $leadNews->thumbnail ? Storage::url($leadNews->thumbnail) : asset('images/default.png') }}"
                                     alt="{{ $leadNews->title }}"
@@ -188,7 +191,7 @@
                         </article>
 
                         @if ($news->count() > 1)
-                            <div class="bg-white border border-line rounded-2xl divide-y divide-line shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
+                            <div class="bg-white border border-line rounded-xl divide-y divide-line shadow-[0_1px_2px_rgba(15,26,20,0.04)]">
                                 @foreach ($news->skip(1) as $item)
                                     <article class="p-4 sm:p-5 flex items-start gap-4 group">
                                         <a href="{{ route('news.detail', $item->slug) }}" class="shrink-0 w-24 sm:w-28 aspect-[4/3] rounded-lg overflow-hidden bg-sand border border-line">
@@ -223,11 +226,15 @@
                 {{-- Kanan: Fatwa MUI + Pengumuman Resmi --}}
                 <div class="lg:col-span-5 space-y-8">
                     {{-- Panel Fatwa --}}
-                    <aside class="bg-white border border-line rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
+                    <aside class="bg-white border border-line rounded-xl p-6 shadow-[0_1px_2px_rgba(15,26,20,0.04)]">
                         <div class="flex items-end justify-between pb-3 border-b border-line">
-                            <h2 class="font-serif font-bold text-xl text-ink">Fatwa MUI</h2>
-                            <a href="{{ route('news.category', 'fatwa') }}" class="text-xs font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
-                                Indeks Fatwa
+                            <div>
+                                <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Hukum Islam</span>
+                                <h2 class="font-serif font-bold text-xl text-ink">Fatwa MUI</h2>
+                            </div>
+                            <a href="{{ route('news.category', 'fatwa') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
+                                <span>Indeks Fatwa</span>
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                             </a>
                         </div>
 
@@ -255,8 +262,9 @@
                     </aside>
 
                     {{-- Panel Pengumuman --}}
-                    <aside class="bg-white border border-line rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
+                    <aside class="bg-white border border-line rounded-xl p-6 shadow-[0_1px_2px_rgba(15,26,20,0.04)]">
                         <div class="pb-3 border-b border-line">
+                            <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Maklumat &amp; Edaran</span>
                             <h2 class="font-serif font-bold text-xl text-ink">Pengumuman Resmi</h2>
                         </div>
                         <div class="mt-2 divide-y divide-line">
@@ -286,7 +294,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                         <div class="md:col-span-4 lg:col-span-3">
-                            <div class="aspect-[4/5] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-line bg-paper shadow-[0_12px_30px_rgba(1,92,69,0.10)] ring-1 ring-emeraldMui/15">
+                            <div class="aspect-[4/5] max-w-[260px] mx-auto rounded-xl overflow-hidden border border-line bg-paper shadow-sm">
                                 <img src="{{ $welcome_speech->image ? $welcome_speech->getImage() : asset('images/default.png') }}"
                                     alt="Foto {{ $welcome_speech->name }}"
                                     width="320" height="400" loading="lazy"
@@ -294,8 +302,8 @@
                             </div>
                         </div>
                         <div class="md:col-span-8 lg:col-span-9 space-y-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-emeraldMui-dark">
-                                Sekapur Sirih Ketua MUI Kota Bukittinggi
+                            <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">
+                                Sekapur Sirih &bull; Ketua Umum MUI Kota Bukittinggi
                             </p>
                             <h2 id="sambutan-heading" class="font-serif font-bold text-2xl sm:text-3xl text-ink">
                                 {{ $welcome_speech->name }}
@@ -324,13 +332,13 @@
                 <div class="lg:col-span-5">
                     <div class="flex items-end justify-between pb-3 border-b border-line">
                         <div>
-                            <h3 class="font-serif font-bold text-2xl text-ink">Agenda Kegiatan</h3>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Jadwal Kelembagaan</span>
+                            <h3 class="font-serif font-bold text-2xl text-ink mt-0.5">Agenda Kegiatan</h3>
                             <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
                         </div>
-                        <span class="text-xs font-medium text-muted">Jadwal MUI</span>
                     </div>
 
-                    <div class="mt-6 bg-white border border-line rounded-2xl shadow-[0_1px_3px_rgba(15,26,20,0.04)] divide-y divide-line overflow-hidden">
+                    <div class="mt-6 bg-white border border-line rounded-xl shadow-[0_1px_2px_rgba(15,26,20,0.04)] divide-y divide-line overflow-hidden">
                         @forelse ($events as $event)
                             @php
                                 $eventStart = \Carbon\Carbon::parse($event->start);
@@ -401,17 +409,19 @@
                 <div class="lg:col-span-7">
                     <div class="flex items-end justify-between pb-3 border-b border-line">
                         <div>
-                            <h3 class="font-serif font-bold text-2xl text-ink">Kajian Keislaman</h3>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Pembinaan Umat</span>
+                            <h3 class="font-serif font-bold text-2xl text-ink mt-0.5">Kajian Keislaman</h3>
                             <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
                         </div>
-                        <a href="{{ route('kajian') }}" class="text-sm font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
-                            Semua Kajian
+                        <a href="{{ route('kajian') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
+                            <span>Semua Kajian</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                         </a>
                     </div>
 
                     <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
                         @forelse ($kajians as $kajian)
-                            <article class="bg-white border border-line rounded-xl overflow-hidden flex flex-col shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(1,92,69,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
+                            <article class="bg-white border border-line rounded-xl overflow-hidden flex flex-col shadow-[0_1px_2px_rgba(15,26,20,0.04)] hover:border-emeraldMui transition-colors group">
                                 <a href="{{ route('kajian.detail', $kajian->slug) }}" class="block aspect-[16/10] overflow-hidden bg-sand">
                                     <img src="{{ $kajian->getThumbnail() }}" alt="{{ $kajian->title }}"
                                         width="480" height="300" loading="lazy"
@@ -447,13 +457,14 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     <div class="lg:col-span-8">
                         <div class="pb-3 border-b border-line">
-                            <h2 id="galeri-heading" class="font-serif font-bold text-2xl text-ink">Galeri Dokumentasi</h2>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Arsip Kegiatan</span>
+                            <h2 id="galeri-heading" class="font-serif font-bold text-2xl text-ink mt-0.5">Galeri Dokumentasi</h2>
                             <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
                         </div>
 
                         <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                             @forelse ($list_album as $album)
-                                <article class="rounded-xl overflow-hidden border border-line bg-paper hover:border-emeraldMui/40 hover:shadow-[0_8px_22px_rgba(1,92,69,0.07)] transition-all duration-200 group">
+                                <article class="rounded-xl overflow-hidden border border-line bg-paper hover:border-emeraldMui transition-colors group">
                                     <a href="{{ route('gallery.detail', $album->slug) }}" class="block aspect-[4/3] overflow-hidden bg-sand">
                                         <img src="{{ $album->getThumbnail() }}" alt="{{ $album->title }}"
                                             width="400" height="300" loading="lazy"
@@ -486,9 +497,10 @@
         {{-- 7. Hubungi Sekretariat & Peta Lokasi --}}
         <section aria-labelledby="hubungi-heading" class="bg-sand border-t border-line">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-                <div class="bg-white border border-line rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="bg-white border border-line rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 shadow-[0_1px_2px_rgba(15,26,20,0.04)]">
                     <div class="lg:col-span-7">
-                        <h2 id="hubungi-heading" class="font-serif font-bold text-2xl sm:text-3xl text-ink">Hubungi Sekretariat</h2>
+                        <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">Layanan Sekretariat</span>
+                        <h2 id="hubungi-heading" class="font-serif font-bold text-2xl sm:text-3xl text-ink mt-0.5">Hubungi Sekretariat</h2>
                         <p class="mt-1.5 text-sm text-muted">Kirimkan pertanyaan, permohonan fatwa, atau informasi kegiatan kepada kami.</p>
 
                         <form method="POST" action="{{ route('message') }}" class="mt-6 space-y-4">

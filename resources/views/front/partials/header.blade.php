@@ -65,10 +65,12 @@
                     <span class="w-9 h-9 rounded-lg bg-emeraldMui text-[#FDE68A] font-serif font-bold text-sm flex items-center justify-center shrink-0">MUI</span>
                 @endif
                 <div class="hidden sm:block leading-tight">
-                    <span class="block font-serif font-bold text-ink text-sm tracking-tight group-hover:text-emeraldMui transition-colors">
-                        MUI Bukittinggi
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">
+                        Majelis Ulama Indonesia
                     </span>
-                    <span class="block text-[11px] text-muted">Kota Bukittinggi</span>
+                    <span class="block font-serif font-bold text-ink text-[15px] tracking-tight group-hover:text-emeraldMui transition-colors">
+                        Kota Bukittinggi
+                    </span>
                 </div>
             </a>
 
@@ -86,7 +88,7 @@
                             <span>Profil</span>
                             <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                         </button>
-                        <div id="dropdown-profile" class="hidden absolute left-0 mt-2 w-56 rounded-xl bg-white border border-line shadow-lg py-1.5 z-50">
+                        <div id="dropdown-profile" class="hidden absolute left-0 mt-2 w-56 rounded-lg bg-white border border-line border-t-2 border-t-emeraldMui shadow-lg py-1.5 z-50">
                             @foreach ($navProfiles as $profileItem)
                                 <a href="{{ route('profile', $profileItem->slug) }}"
                                     class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui-dark transition-colors">
@@ -103,7 +105,7 @@
                         <span>Berita</span>
                         <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                     </button>
-                    <div id="dropdown-news" class="hidden absolute left-0 mt-2 w-52 rounded-xl bg-white border border-line shadow-lg py-1.5 z-50">
+                    <div id="dropdown-news" class="hidden absolute left-0 mt-2 w-52 rounded-lg bg-white border border-line border-t-2 border-t-emeraldMui shadow-lg py-1.5 z-50">
                         <a href="{{ route('news') }}" class="block px-4 py-2 text-sm font-semibold text-emeraldMui hover:bg-emeraldMui-wash transition-colors">
                             Semua Berita
                         </a>
@@ -138,7 +140,7 @@
                             <span>Komisi</span>
                             <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                         </button>
-                        <div id="dropdown-komisi" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-white border border-line shadow-lg py-1.5 z-50">
+                        <div id="dropdown-komisi" class="hidden absolute left-0 mt-2 w-60 rounded-lg bg-white border border-line border-t-2 border-t-emeraldMui shadow-lg py-1.5 z-50">
                             @foreach ($navKomisi as $komisiItem)
                                 <a href="{{ route('ortom', $komisiItem->slug) }}"
                                     class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui-dark transition-colors">
@@ -156,7 +158,7 @@
                             <span>Kecamatan</span>
                             <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                         </button>
-                        <div id="dropdown-kecamatan" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-white border border-line shadow-lg py-1.5 z-50">
+                        <div id="dropdown-kecamatan" class="hidden absolute left-0 mt-2 w-60 rounded-lg bg-white border border-line border-t-2 border-t-emeraldMui shadow-lg py-1.5 z-50">
                             @foreach ($navKecamatan as $kecItem)
                                 <a href="{{ route('mui-kecamatan', $kecItem->slug) }}"
                                     class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui-dark transition-colors">
