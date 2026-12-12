@@ -251,7 +251,7 @@
 
     @include('front.partials.footer')
 
-    @include('sweetalert::alert')
+    @sweetAlert
 
     <script>
         (function () {

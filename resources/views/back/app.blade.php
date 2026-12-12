@@ -119,7 +119,7 @@
     <!--end::Custom Javascript-->
     <!--end::Javascript-->
     @yield('scripts')
-    @include('sweetalert::alert')
+    @sweetAlert
 </body>
 <!--end::Body-->
 
