@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class News extends Model
 {
-    use HasFactory;
+    use HasFactory, ResolvesMediaUrl;
 
     protected $table = 'news';
     protected $guarded = ['id', 'created_at', 'updated_at'];
@@ -30,6 +31,11 @@ class News extends Model
     public function viewers()
     {
         return $this->hasMany(NewsViewer::class, 'news_id');
+    }
+
+    public function getThumbnail()
+    {
+        return static::resolveMediaUrl($this->thumbnail, asset('images/default.png'));
     }
     
 }

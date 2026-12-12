@@ -8,7 +8,7 @@
     @yield('seo')
     @php
         $appFavicon = isset($setting_web) && $setting_web?->favicon
-            ? Storage::url($setting_web->favicon)
+            ? $setting_web->getFavicon()
             : asset('favicon.ico');
     @endphp
     <link rel="icon" href="{{ $appFavicon }}" type="image/png">

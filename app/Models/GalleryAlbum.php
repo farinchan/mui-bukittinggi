@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class GalleryAlbum extends Model
 {
-    use HasFactory;
+    use HasFactory, ResolvesMediaUrl;
 
     protected $table = 'gallery_album';
 
@@ -36,6 +36,6 @@ class GalleryAlbum extends Model
 
     public function getThumbnail()
     {
-        return $this->thumbnail ? asset('storage/' . $this->thumbnail): asset('images/default.png');
+        return static::resolveMediaUrl($this->thumbnail, asset('images/default.png'));
     }
 }

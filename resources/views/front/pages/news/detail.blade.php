@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ route('news.detail', $news->slug) }}">
     <link rel="canonical" href="{{ route('news.detail', $news->slug) }}">
     @if ($image)
-        <meta property="og:image" content="{{ Storage::url($image) }}">
+        <meta property="og:image" content="{{ \App\Models\News::resolveMediaUrl($image) }}">
     @endif
 @endsection
 
@@ -32,7 +32,7 @@
                 <article class="bg-white border border-line rounded-2xl overflow-hidden">
                     @if ($news->thumbnail)
                         <div class="aspect-[16/9] bg-sand">
-                            <img src="{{ Storage::url($news->thumbnail) }}" alt="{{ $news->title }}" width="1000" height="563"
+                            <img src="{{ $news->getThumbnail() }}" alt="{{ $news->title }}" width="1000" height="563"
                                 fetchpriority="high" class="w-full h-full object-cover">
                         </div>
                     @endif
@@ -124,7 +124,7 @@
                         @forelse ($comments as $comment)
                             @php
                                 $commentAvatar = $comment->user_id
-                                    ? ($comment->user?->photo ? Storage::url($comment->user->photo) : 'https://ui-avatars.com/api/?background=0B4F3A&color=fff&name=' . urlencode($comment->user?->name ?? $comment->name))
+                                    ? ($comment->user ? $comment->user->getPhoto() : 'https://ui-avatars.com/api/?background=015C45&color=fff&name=' . urlencode($comment->name))
                                     : 'https://ui-avatars.com/api/?background=4A5750&color=fff&name=' . urlencode($comment->name);
                             @endphp
                             <div class="pb-5 border-b border-line last:border-b-0 last:pb-0">
@@ -242,7 +242,7 @@
                         @foreach ($latest_news as $latestItem)
                             <article class="py-3 flex items-start gap-3">
                                 <a href="{{ route('news.detail', $latestItem->slug) }}" class="shrink-0 w-16 h-14 rounded-lg overflow-hidden bg-sand border border-line">
-                                    <img src="{{ $latestItem->thumbnail ? Storage::url($latestItem->thumbnail) : asset('images/default.png') }}"
+                                    <img src="{{ $latestItem->getThumbnail() }}"
                                         alt="{{ $latestItem->title }}" width="64" height="56" loading="lazy" class="w-full h-full object-cover">
                                 </a>
                                 <div class="min-w-0">

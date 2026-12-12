@@ -9,7 +9,7 @@
             <div class="md:col-span-5 space-y-4">
                 <a href="{{ route('home') }}" class="inline-flex items-center shrink-0">
                     @if (!empty($setting_web?->logo))
-                        <img src="{{ Storage::url($setting_web->logo) }}" alt="Logo {{ $footerName }}"
+                        <img src="{{ $setting_web->getLogo() }}" alt="Logo {{ $footerName }}"
                             class="h-12 sm:h-14 w-auto object-contain"
                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                         <span class="hidden font-serif font-bold text-xl text-white tracking-tight">MUI Kota Bukittinggi</span>

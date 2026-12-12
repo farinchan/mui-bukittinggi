@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ route('kajian.detail', $kajian->slug) }}">
     <link rel="canonical" href="{{ route('kajian.detail', $kajian->slug) }}">
     @if ($image)
-        <meta property="og:image" content="{{ Storage::url($image) }}">
+        <meta property="og:image" content="{{ \App\Models\Kajian::resolveMediaUrl($image) }}">
     @endif
 @endsection
 
@@ -123,7 +123,7 @@
                         @forelse ($comments as $comment)
                             @php
                                 $commentAvatar = $comment->user_id
-                                    ? ($comment->user?->photo ? Storage::url($comment->user->photo) : 'https://ui-avatars.com/api/?background=0B4F3A&color=fff&name=' . urlencode($comment->user?->name ?? $comment->name))
+                                    ? ($comment->user ? $comment->user->getPhoto() : 'https://ui-avatars.com/api/?background=015C45&color=fff&name=' . urlencode($comment->name))
                                     : 'https://ui-avatars.com/api/?background=4A5750&color=fff&name=' . urlencode($comment->name);
                             @endphp
                             <div class="pb-5 border-b border-line last:border-b-0 last:pb-0">

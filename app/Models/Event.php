@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
@@ -11,7 +11,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 class Event extends Model
 {
 
-    use HasFactory, LogsActivity;
+    use HasFactory, LogsActivity, ResolvesMediaUrl;
 
     public function getActivitylogOptions(): LogOptions
     {
@@ -44,11 +44,11 @@ class Event extends Model
 
     public function getThumbnail()
     {
-        return $this->image ? Storage::url($this->image) : asset('back/media/svg/files/blank-image.svg');
+        return static::resolveMediaUrl($this->image, asset('back/media/svg/files/blank-image.svg'));
     }
 
     public function getFile()
     {
-        return $this->file ? Storage::url($this->file) : null;
+        return static::resolveMediaUrl($this->file);
     }
 }

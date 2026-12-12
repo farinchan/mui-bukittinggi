@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 class Gallery extends Model
 {
-    use HasFactory;
+    use HasFactory, ResolvesMediaUrl;
 
     protected $table = 'gallery';
 
@@ -27,7 +28,7 @@ class Gallery extends Model
 
     public function getFoto()
     {
-        return $this->foto ? Storage::url($this->foto) : asset('images/default.png');
+        return static::resolveMediaUrl($this->foto, asset('images/default.png'));
     }
 
     public function getVideo()
@@ -42,7 +43,15 @@ class Gallery extends Model
 
     public function getUrl()
     {
-        return url('/').Storage::url($this->foto);
+        if (empty($this->foto)) {
+            return asset('images/default.png');
+        }
+
+        if (preg_match('#^https?://#i', $this->foto) === 1) {
+            return $this->foto;
+        }
+
+        return url('/') . Storage::url($this->foto);
     }
 
 

@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ route('pengumuman.detail', $pengumuman->slug) }}">
     <link rel="canonical" href="{{ route('pengumuman.detail', $pengumuman->slug) }}">
     @if ($pengumuman->image)
-        <meta property="og:image" content="{{ Storage::url($pengumuman->image) }}">
+        <meta property="og:image" content="{{ $pengumuman->getImage() }}">
     @endif
 @endsection
 
@@ -27,7 +27,7 @@
             <article class="lg:col-span-8 bg-white border border-line rounded-2xl overflow-hidden">
                 @if ($pengumuman->image)
                     <div class="aspect-[16/9] bg-sand">
-                        <img src="{{ Storage::url($pengumuman->image) }}" alt="{{ $pengumuman->title }}" width="1000" height="563"
+                        <img src="{{ $pengumuman->getImage() }}" alt="{{ $pengumuman->title }}" width="1000" height="563"
                             fetchpriority="high" class="w-full h-full object-cover">
                     </div>
                 @endif
@@ -54,16 +54,16 @@
                         <div class="mt-8 pt-6 border-t border-line space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <h2 class="font-serif font-bold text-lg text-ink">Dokumen Lampiran (PDF)</h2>
-                                <a href="{{ Storage::url($pengumuman->file) }}" target="_blank" rel="noopener noreferrer"
+                                <a href="{{ $pengumuman->getFile() }}" target="_blank" rel="noopener noreferrer"
                                     class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-emeraldMui text-white text-sm font-semibold hover:bg-emeraldMui-dark">
                                     Buka / Unduh PDF
                                 </a>
                             </div>
                             <div class="rounded-xl overflow-hidden border border-line bg-paper">
-                                <object data="{{ Storage::url($pengumuman->file) }}" type="application/pdf" width="100%" height="700" class="w-full min-h-[500px] sm:min-h-[700px]">
+                                <object data="{{ $pengumuman->getFile() }}" type="application/pdf" width="100%" height="700" class="w-full min-h-[500px] sm:min-h-[700px]">
                                     <p class="p-6 text-sm text-muted">
                                         Pratinjau PDF tidak didukung pada peramban ini.
-                                        <a href="{{ Storage::url($pengumuman->file) }}" class="text-emeraldMui font-semibold underline">Unduh dokumen di sini</a>.
+                                        <a href="{{ $pengumuman->getFile() }}" class="text-emeraldMui font-semibold underline">Unduh dokumen di sini</a>.
                                     </p>
                                 </object>
                             </div>

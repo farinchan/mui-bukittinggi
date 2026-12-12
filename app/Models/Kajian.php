@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class Kajian extends Model
 {
-    use HasFactory;
+    use HasFactory, ResolvesMediaUrl;
 
     protected $table = 'kajian';
     protected $guarded = ['id', 'created_at', 'updated_at'];
@@ -30,10 +30,6 @@ class Kajian extends Model
 
     public function getThumbnail()
     {
-        if ($this->thumbnail) {
-            return Storage::url($this->thumbnail);
-        }
-
-        return asset('images/default.png');
+        return static::resolveMediaUrl($this->thumbnail, asset('images/default.png'));
     }
 }

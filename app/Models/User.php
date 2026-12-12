@@ -3,15 +3,15 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, HasRoles;
+    use HasFactory, Notifiable, HasRoles, ResolvesMediaUrl;
 
     /**
      * The attributes that are mass assignable.
@@ -52,7 +52,7 @@ class User extends Authenticatable
 
     public function getPhoto()
     {
-        return $this->photo ? Storage::url($this->photo) : "https://ui-avatars.com/api/?background=000C32&color=fff&name=" . $this->name;
+        return static::resolveMediaUrl($this->photo, 'https://ui-avatars.com/api/?background=015C45&color=fff&name=' . urlencode($this->name));
     }
 
     public function kajian()

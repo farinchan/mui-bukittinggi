@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class WelcomeSpeech extends Model
 {
-    use HasFactory;
+    use HasFactory, ResolvesMediaUrl;
 
 
     protected $table = 'welcome_speech';
@@ -16,6 +16,6 @@ class WelcomeSpeech extends Model
 
     public function getImage()
     {
-        return Storage::url($this->image);
+        return static::resolveMediaUrl($this->image, asset('images/default.png'));
     }
 }

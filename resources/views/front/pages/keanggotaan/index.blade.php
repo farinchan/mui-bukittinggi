@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ route('keanggotaan') }}">
     <link rel="canonical" href="{{ route('keanggotaan') }}">
     @if ($favicon)
-        <meta property="og:image" content="{{ Storage::url($favicon) }}">
+        <meta property="og:image" content="{{ \App\Models\SettingWebsite::resolveMediaUrl($favicon) }}">
     @endif
 @endsection
 

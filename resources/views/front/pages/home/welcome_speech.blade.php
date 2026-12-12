@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ route('welcome.speech') }}">
     <link rel="canonical" href="{{ route('welcome.speech') }}">
     @if ($welcome?->image)
-        <meta property="og:image" content="{{ Storage::url($welcome->image) }}">
+        <meta property="og:image" content="{{ $welcome->getImage() }}">
     @endif
 @endsection
 
@@ -32,7 +32,7 @@
 
                 @if ($welcome?->image)
                     <div class="mt-6 max-w-sm rounded-xl overflow-hidden border border-line bg-paper">
-                        <img src="{{ Storage::url($welcome->image) }}" alt="Foto {{ $welcome->name }}" width="400" height="480"
+                        <img src="{{ $welcome->getImage() }}" alt="Foto {{ $welcome->name }}" width="400" height="480"
                             fetchpriority="high" class="w-full h-auto object-cover">
                     </div>
                 @endif

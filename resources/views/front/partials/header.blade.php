@@ -57,7 +57,7 @@
             {{-- Brand --}}
             <a href="{{ route('home') }}" class="inline-flex items-center shrink-0">
                 @if (!empty($setting_web?->logo))
-                    <img src="{{ Storage::url($setting_web->logo) }}" alt="Logo {{ $brandName }}"
+                    <img src="{{ $setting_web->getLogo() }}" alt="Logo {{ $brandName }}"
                         class="h-10 sm:h-11 w-auto object-contain"
                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                     <span class="hidden font-serif font-bold text-lg text-emeraldMui-dark tracking-tight">MUI Bukittinggi</span>

@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <link rel="canonical" href="{{ url()->current() }}">
     @if ($favicon)
-        <meta property="og:image" content="{{ Storage::url($favicon) }}">
+        <meta property="og:image" content="{{ \App\Models\SettingWebsite::resolveMediaUrl($favicon) }}">
     @endif
 @endsection
 
@@ -44,7 +44,7 @@
                 @forelse ($list_news as $news)
                     <article class="bg-white border border-line rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 group">
                         <a href="{{ route('news.detail', $news->slug) }}" class="sm:col-span-5 aspect-[16/10] sm:aspect-auto sm:min-h-[210px] overflow-hidden bg-sand">
-                            <img src="{{ $news->thumbnail ? Storage::url($news->thumbnail) : asset('images/default.png') }}"
+                            <img src="{{ $news->getThumbnail() }}"
                                 alt="{{ $news->title }}" width="480" height="320"
                                 @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif
                                 class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
@@ -165,7 +165,7 @@
                         @forelse ($latest_news as $latestItem)
                             <article class="py-3 flex items-start gap-3">
                                 <a href="{{ route('news.detail', $latestItem->slug) }}" class="shrink-0 w-16 h-14 rounded-lg overflow-hidden bg-sand border border-line">
-                                    <img src="{{ $latestItem->thumbnail ? Storage::url($latestItem->thumbnail) : asset('images/default.png') }}"
+                                    <img src="{{ $latestItem->getThumbnail() }}"
                                         alt="{{ $latestItem->title }}" width="64" height="56" loading="lazy" class="w-full h-full object-cover">
                                 </a>
                                 <div class="min-w-0">

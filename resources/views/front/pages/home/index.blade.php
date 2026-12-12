@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ route('home') }}">
     <link rel="canonical" href="{{ route('home') }}">
     @if ($favicon)
-        <meta property="og:image" content="{{ Storage::url($favicon) }}">
+        <meta property="og:image" content="{{ \App\Models\SettingWebsite::resolveMediaUrl($favicon) }}">
     @endif
 @endsection
 
@@ -163,7 +163,7 @@
                         @php $leadNews = $news->first(); @endphp
                         <article class="bg-white border border-line rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,26,20,0.04)] hover:border-emeraldMui transition-colors group">
                             <a href="{{ route('news.detail', $leadNews->slug) }}" class="block aspect-[16/9] overflow-hidden bg-sand">
-                                <img src="{{ $leadNews->thumbnail ? Storage::url($leadNews->thumbnail) : asset('images/default.png') }}"
+                                <img src="{{ $leadNews->getThumbnail() }}"
                                     alt="{{ $leadNews->title }}"
                                     width="840" height="472" loading="lazy"
                                     class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
@@ -195,7 +195,7 @@
                                 @foreach ($news->skip(1) as $item)
                                     <article class="p-4 sm:p-5 flex items-start gap-4 group">
                                         <a href="{{ route('news.detail', $item->slug) }}" class="shrink-0 w-24 sm:w-28 aspect-[4/3] rounded-lg overflow-hidden bg-sand border border-line">
-                                            <img src="{{ $item->thumbnail ? Storage::url($item->thumbnail) : asset('images/default.png') }}"
+                                            <img src="{{ $item->getThumbnail() }}"
                                                 alt="{{ $item->title }}" width="160" height="120" loading="lazy"
                                                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
                                         </a>
@@ -242,7 +242,7 @@
                             @forelse ($fatwas as $fatwa)
                                 <article class="py-3.5 flex items-start gap-3.5 group">
                                     <a href="{{ route('news.detail', $fatwa->slug) }}" class="shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-sand border border-line">
-                                        <img src="{{ $fatwa->thumbnail ? Storage::url($fatwa->thumbnail) : asset('images/default.png') }}"
+                                        <img src="{{ $fatwa->getThumbnail() }}"
                                             alt="{{ $fatwa->title }}" width="64" height="64" loading="lazy"
                                             class="w-full h-full object-cover">
                                     </a>

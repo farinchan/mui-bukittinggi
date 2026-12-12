@@ -11,7 +11,7 @@
     <meta property="og:url" content="{{ route('profile', $profile->slug) }}">
     <link rel="canonical" href="{{ route('profile', $profile->slug) }}">
     @if ($favicon)
-        <meta property="og:image" content="{{ Storage::url($favicon) }}">
+        <meta property="og:image" content="{{ \App\Models\SettingWebsite::resolveMediaUrl($favicon) }}">
     @endif
 @endsection
 
