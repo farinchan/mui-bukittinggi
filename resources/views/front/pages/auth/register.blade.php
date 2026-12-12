@@ -20,13 +20,13 @@
         }
         .select2-container--default.select2-container--focus .select2-selection--multiple {
             outline: none;
-            border-color: #0A5C43;
-            box-shadow: 0 0 0 3px rgba(10, 92, 67, 0.14);
+            border-color: #009140;
+            box-shadow: 0 0 0 3px rgba(0, 145, 64, 0.14);
         }
         .select2-container--default .select2-selection--multiple .select2-selection__choice {
-            background-color: #E6F4EE;
+            background-color: #E6F5EC;
             border: 1px solid #B7DFCE;
-            color: #0A5C43;
+            color: #006B2F;
             border-radius: 0.5rem;
             font-size: 0.78rem;
             font-weight: 600;

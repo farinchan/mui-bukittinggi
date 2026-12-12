@@ -2,7 +2,7 @@
     $footerName = $setting_web?->name ?? 'Majelis Ulama Indonesia Kota Bukittinggi';
 @endphp
 
-<footer class="bg-emeraldMui-dark text-[#D1FAE5] border-t-4 border-brass-warm mt-auto">
+<footer class="bg-emeraldMui-dark text-[#D1FAE5] border-t-4 border-emeraldMui mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
             {{-- Lembaga & Alamat --}}
@@ -70,7 +70,7 @@
                     <input id="footer-subscribe-email" type="email" name="email" required placeholder="nama@email.com"
                         class="mui-input-dark flex-1 min-w-0">
                     <button type="submit"
-                        class="px-5 py-2.5 min-h-[44px] rounded-lg bg-brass-warm text-ink text-sm font-bold hover:bg-[#FDE68A] transition-colors shrink-0">
+                        class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#FDE68A] text-ink text-sm font-bold hover:bg-[#FCD34D] transition-colors shrink-0">
                         Langganan
                     </button>
                 </form>

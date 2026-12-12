@@ -34,7 +34,7 @@
 
                 <div class="p-6 sm:p-10">
                     <div class="flex flex-wrap items-center gap-3 text-xs text-muted">
-                        <span class="px-2.5 py-1 rounded-md bg-emeraldMui-wash text-emeraldMui font-semibold">Agenda MUI</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emeraldMui-wash text-emeraldMui-dark font-semibold">Agenda MUI</span>
                         @if ($event->user)
                             <span>{{ $event->user->name }}</span>
                             <span>&bull;</span>

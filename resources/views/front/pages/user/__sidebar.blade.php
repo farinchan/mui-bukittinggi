@@ -3,7 +3,7 @@
         <img src="{{ Auth::user()->getPhoto() }}" alt="Foto {{ Auth::user()->name }}" width="112" height="112"
             class="w-28 h-28 mx-auto rounded-full object-cover border border-line bg-sand">
         <h2 class="mt-4 font-serif font-bold text-lg text-ink">{{ Auth::user()->name }}</h2>
-        <span class="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui text-xs font-semibold capitalize">
+        <span class="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui-dark text-xs font-semibold capitalize">
             {{ Auth::user()->keanggotaan ?? 'Anggota' }}
         </span>
     </div>

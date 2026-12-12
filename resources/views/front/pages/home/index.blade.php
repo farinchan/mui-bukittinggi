@@ -36,7 +36,7 @@
                                 <div class="absolute inset-x-0 bottom-0 z-20">
                                     <div class="max-w-7xl mx-auto px-14 sm:px-16 lg:px-20 pb-14 sm:pb-12 pt-10">
                                         <div class="max-w-2xl">
-                                            <{{ $headingTag }} class="font-serif font-bold text-xl sm:text-4xl lg:text-[2.65rem] text-white leading-tight">
+                                            <{{ $headingTag }} class="font-serif font-bold text-xl sm:text-4xl lg:text-[2.65rem] text-white leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
                                                 @if (!empty($banner->url))
                                                     <a href="{{ $banner->url }}" class="hover:text-[#FDE68A] transition-colors">
                                                         {{ $banner->title }}
@@ -151,14 +151,14 @@
                             <h2 id="warta-heading" class="font-serif font-bold text-2xl sm:text-3xl text-ink">Warta &amp; Berita</h2>
                             <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
                         </div>
-                        <a href="{{ route('news') }}" class="text-sm font-semibold text-emeraldMui hover:underline">
+                        <a href="{{ route('news') }}" class="text-sm font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
                             Semua Berita
                         </a>
                     </div>
 
                     @if ($news->isNotEmpty())
                         @php $leadNews = $news->first(); @endphp
-                        <article class="bg-white border border-line rounded-2xl overflow-hidden group">
+                        <article class="bg-white border border-line rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(0,107,47,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
                             <a href="{{ route('news.detail', $leadNews->slug) }}" class="block aspect-[16/9] overflow-hidden bg-sand">
                                 <img src="{{ $leadNews->thumbnail ? Storage::url($leadNews->thumbnail) : asset('images/default.png') }}"
                                     alt="{{ $leadNews->title }}"
@@ -168,7 +168,7 @@
                             <div class="p-6">
                                 <div class="flex flex-wrap items-center gap-2.5 text-xs text-muted">
                                     @if ($leadNews->category)
-                                        <span class="px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui font-semibold">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui-dark font-semibold">
                                             {{ $leadNews->category->name }}
                                         </span>
                                     @endif
@@ -188,7 +188,7 @@
                         </article>
 
                         @if ($news->count() > 1)
-                            <div class="bg-white border border-line rounded-2xl divide-y divide-line">
+                            <div class="bg-white border border-line rounded-2xl divide-y divide-line shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
                                 @foreach ($news->skip(1) as $item)
                                     <article class="p-4 sm:p-5 flex items-start gap-4 group">
                                         <a href="{{ route('news.detail', $item->slug) }}" class="shrink-0 w-24 sm:w-28 aspect-[4/3] rounded-lg overflow-hidden bg-sand border border-line">
@@ -198,7 +198,7 @@
                                         </a>
                                         <div class="min-w-0 flex-1">
                                             <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
-                                                <span class="font-semibold text-emeraldMui">{{ $item->category?->name ?? 'Berita' }}</span>
+                                                <span class="font-semibold text-emeraldMui-dark">{{ $item->category?->name ?? 'Berita' }}</span>
                                                 <span>&bull;</span>
                                                 <span>{{ $item->created_at->format('d M Y') }}</span>
                                             </div>
@@ -223,10 +223,10 @@
                 {{-- Kanan: Fatwa MUI + Pengumuman Resmi --}}
                 <div class="lg:col-span-5 space-y-8">
                     {{-- Panel Fatwa --}}
-                    <aside class="bg-white border border-line border-t-4 border-t-emeraldMui rounded-2xl p-6">
+                    <aside class="bg-white border border-line border-t-4 border-t-emeraldMui rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
                         <div class="flex items-end justify-between pb-3 border-b border-line">
                             <h2 class="font-serif font-bold text-xl text-ink">Fatwa MUI</h2>
-                            <a href="{{ route('news.category', 'fatwa') }}" class="text-xs font-semibold text-emeraldMui hover:underline">
+                            <a href="{{ route('news.category', 'fatwa') }}" class="text-xs font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
                                 Indeks Fatwa
                             </a>
                         </div>
@@ -255,14 +255,14 @@
                     </aside>
 
                     {{-- Panel Pengumuman --}}
-                    <aside class="bg-white border border-line rounded-2xl p-6">
+                    <aside class="bg-white border border-line border-t-4 border-t-emeraldMui-dark rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
                         <div class="pb-3 border-b border-line">
                             <h2 class="font-serif font-bold text-xl text-ink">Pengumuman Resmi</h2>
                         </div>
                         <div class="mt-2 divide-y divide-line">
                             @forelse ($pengumumans as $pengumuman)
                                 <article class="py-3.5">
-                                    <span class="text-xs font-semibold text-emeraldMui">
+                                    <span class="text-xs font-semibold text-emeraldMui-dark">
                                         {{ $pengumuman->created_at->locale('id')->translatedFormat('j F Y') }}
                                     </span>
                                     <h3 class="mt-1 font-serif font-semibold text-sm sm:text-base text-ink leading-snug">
@@ -286,7 +286,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                         <div class="md:col-span-4 lg:col-span-3">
-                            <div class="aspect-[4/5] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-line bg-paper">
+                            <div class="aspect-[4/5] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-line bg-paper shadow-[0_12px_30px_rgba(0,107,47,0.10)] ring-1 ring-emeraldMui/15">
                                 <img src="{{ $welcome_speech->image ? $welcome_speech->getImage() : asset('images/default.png') }}"
                                     alt="Foto {{ $welcome_speech->name }}"
                                     width="320" height="400" loading="lazy"
@@ -294,13 +294,13 @@
                             </div>
                         </div>
                         <div class="md:col-span-8 lg:col-span-9 space-y-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-emeraldMui">
+                            <p class="text-xs font-bold uppercase tracking-wider text-emeraldMui-dark">
                                 Sekapur Sirih Ketua MUI Kota Bukittinggi
                             </p>
                             <h2 id="sambutan-heading" class="font-serif font-bold text-2xl sm:text-3xl text-ink">
                                 {{ $welcome_speech->name }}
                             </h2>
-                            <blockquote class="border-l-4 border-emeraldMui pl-4 text-base text-ink leading-relaxed">
+                            <blockquote class="bg-paper rounded-r-xl border-l-4 border-emeraldMui py-4 pl-5 pr-5 text-base text-ink leading-relaxed">
                                 <span class="block text-sm italic text-muted mb-1">Assalamu'alaikum Warahmatullahi Wabarakatuh,</span>
                                 {{ Str::limit(strip_tags($welcome_speech->content), 420, '...') }}
                             </blockquote>
@@ -322,37 +322,76 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 {{-- Agenda Kegiatan --}}
                 <div class="lg:col-span-5">
-                    <div class="pb-3 border-b border-line">
-                        <h3 class="font-serif font-bold text-2xl text-ink">Agenda Kegiatan</h3>
-                        <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
+                    <div class="flex items-end justify-between pb-3 border-b border-line">
+                        <div>
+                            <h3 class="font-serif font-bold text-2xl text-ink">Agenda Kegiatan</h3>
+                            <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
+                        </div>
+                        <span class="text-xs font-medium text-muted">Jadwal MUI</span>
                     </div>
 
-                    <div class="mt-6 space-y-3.5">
+                    <div class="mt-6 bg-white border border-line rounded-2xl shadow-[0_1px_3px_rgba(15,26,20,0.04)] divide-y divide-line overflow-hidden">
                         @forelse ($events as $event)
-                            @php $eventDate = \Carbon\Carbon::parse($event->start); @endphp
-                            <article class="flex items-start gap-4 p-4 rounded-xl bg-white border border-line hover:border-emeraldMui transition-colors">
-                                <div class="shrink-0 w-16 rounded-lg bg-emeraldMui text-white text-center py-2 px-1">
-                                    <span class="block font-serif font-bold text-2xl leading-none text-[#FDE68A]">
-                                        {{ $eventDate->format('d') }}
-                                    </span>
-                                    <span class="block mt-1 text-[11px] font-medium uppercase tracking-wide text-[#D1FAE5]">
-                                        {{ $eventDate->locale('id')->translatedFormat('M Y') }}
-                                    </span>
-                                </div>
-                                <div class="min-w-0">
-                                    <h4 class="font-serif font-bold text-base text-ink leading-snug">
-                                        <a href="{{ route('event.detail', $event->slug) }}" class="hover:text-emeraldMui transition-colors">
+                            @php
+                                $eventStart = \Carbon\Carbon::parse($event->start);
+                                $eventEnd = !empty($event->end) ? \Carbon\Carbon::parse($event->end) : null;
+                                $isToday = $eventStart->isToday();
+                                $isFuture = $eventStart->isFuture();
+                            @endphp
+                            <article class="group p-4 sm:p-5 hover:bg-paper/70 transition-colors">
+                                <a href="{{ route('event.detail', $event->slug) }}" class="flex items-start gap-4">
+                                    {{-- Mini Calendar Leaf --}}
+                                    <div class="shrink-0 w-14 rounded-xl border border-emeraldMui/25 bg-emeraldMui-wash overflow-hidden text-center shadow-[0_1px_2px_rgba(0,107,47,0.06)]">
+                                        <span class="block bg-emeraldMui-dark text-white text-[10px] font-bold uppercase tracking-wider py-0.5">
+                                            {{ $eventStart->locale('id')->translatedFormat('M') }}
+                                        </span>
+                                        <span class="block pt-1 pb-0.5 font-serif font-bold text-xl leading-none text-emeraldMui-dark">
+                                            {{ $eventStart->format('d') }}
+                                        </span>
+                                        <span class="block pb-1.5 text-[10px] font-medium text-muted leading-none">
+                                            {{ $eventStart->format('Y') }}
+                                        </span>
+                                    </div>
+
+                                    {{-- Detail Agenda --}}
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                                            @if ($isToday)
+                                                <span class="px-2 py-0.5 rounded-md bg-emeraldMui-dark text-white font-semibold">Hari Ini</span>
+                                            @elseif ($isFuture)
+                                                <span class="px-2 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui-dark font-semibold">Akan Datang</span>
+                                            @else
+                                                <span class="px-2 py-0.5 rounded-md bg-sand text-muted font-medium">Terlaksana</span>
+                                            @endif
+                                            <span class="inline-flex items-center gap-1 text-muted font-medium">
+                                                <svg class="w-3.5 h-3.5 text-emeraldMui shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                                    <circle cx="12" cy="12" r="9"/>
+                                                    <path d="M12 7v5l3 2"/>
+                                                </svg>
+                                                {{ $eventStart->format('H:i') }}@if($eventEnd && $eventEnd->format('H:i') !== $eventStart->format('H:i')) - {{ $eventEnd->format('H:i') }}@endif WIB
+                                            </span>
+                                        </div>
+
+                                        <h4 class="mt-1.5 font-serif font-bold text-base text-ink group-hover:text-emeraldMui-dark transition-colors leading-snug">
                                             {{ $event->title }}
-                                        </a>
-                                    </h4>
-                                    <p class="mt-1 text-xs text-muted">
-                                        Pukul {{ $eventDate->format('H:i') }} WIB
-                                    </p>
-                                </div>
+                                        </h4>
+
+                                        @if (!empty($event->content))
+                                            <p class="mt-1 text-xs text-muted leading-relaxed line-clamp-2">
+                                                {{ Str::limit(strip_tags($event->content), 90) }}
+                                            </p>
+                                        @endif
+                                    </div>
+
+                                    <svg class="w-4 h-4 text-muted group-hover:text-emeraldMui-dark group-hover:translate-x-0.5 transition-all shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="m9 18 6-6-6-6"/>
+                                    </svg>
+                                </a>
                             </article>
                         @empty
-                            <div class="p-6 rounded-xl bg-white border border-line text-sm text-muted">
-                                Belum ada agenda kegiatan terdekat yang dijadwalkan.
+                            <div class="p-8 text-center">
+                                <p class="font-serif font-semibold text-base text-ink">Belum ada agenda kegiatan terdekat.</p>
+                                <p class="mt-1 text-xs text-muted">Jadwal kegiatan MUI Kota Bukittinggi akan ditampilkan di sini.</p>
                             </div>
                         @endforelse
                     </div>
@@ -365,21 +404,21 @@
                             <h3 class="font-serif font-bold text-2xl text-ink">Kajian Keislaman</h3>
                             <div class="w-12 h-0.5 bg-emeraldMui mt-2"></div>
                         </div>
-                        <a href="{{ route('kajian') }}" class="text-sm font-semibold text-emeraldMui hover:underline">
+                        <a href="{{ route('kajian') }}" class="text-sm font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
                             Semua Kajian
                         </a>
                     </div>
 
                     <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
                         @forelse ($kajians as $kajian)
-                            <article class="bg-white border border-line rounded-xl overflow-hidden flex flex-col group">
+                            <article class="bg-white border border-line rounded-xl overflow-hidden flex flex-col shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(0,107,47,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
                                 <a href="{{ route('kajian.detail', $kajian->slug) }}" class="block aspect-[16/10] overflow-hidden bg-sand">
                                     <img src="{{ $kajian->getThumbnail() }}" alt="{{ $kajian->title }}"
                                         width="480" height="300" loading="lazy"
                                         class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
                                 </a>
                                 <div class="p-5 flex-1 flex flex-col">
-                                    <span class="text-xs font-semibold text-emeraldMui">
+                                    <span class="text-xs font-semibold text-emeraldMui-dark">
                                         {{ $kajian->user?->name ?? 'Ustadz MUI Bukittinggi' }}
                                     </span>
                                     <h4 class="mt-1.5 font-serif font-bold text-base text-ink leading-snug flex-1">
@@ -414,7 +453,7 @@
 
                         <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                             @forelse ($list_album as $album)
-                                <article class="rounded-xl overflow-hidden border border-line bg-paper group">
+                                <article class="rounded-xl overflow-hidden border border-line bg-paper hover:border-emeraldMui/40 hover:shadow-[0_8px_22px_rgba(0,107,47,0.07)] transition-all duration-200 group">
                                     <a href="{{ route('gallery.detail', $album->slug) }}" class="block aspect-[4/3] overflow-hidden bg-sand">
                                         <img src="{{ $album->getThumbnail() }}" alt="{{ $album->title }}"
                                             width="400" height="300" loading="lazy"
@@ -633,10 +672,29 @@
                         { label: 'Isya', time: jadwal.isya },
                     ];
 
-                    gridEl.innerHTML = items.map(function (it) {
-                        return '<div class="bg-paper border border-line rounded-xl px-3 py-2.5 text-center">' +
-                            '<span class="block text-[11px] font-medium text-muted">' + it.label + '</span>' +
-                            '<span class="block mt-0.5 text-sm font-bold text-emeraldMui">' + (it.time || '-') + '</span>' +
+                    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+                    let nextIdx = items.findIndex(function (it) {
+                        if (!it.time || !it.time.includes(':')) return false;
+                        const parts = it.time.split(':');
+                        const mins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+                        return mins >= nowMinutes;
+                    });
+                    if (nextIdx === -1) nextIdx = 0;
+
+                    gridEl.innerHTML = items.map(function (it, idx) {
+                        const isNext = idx === nextIdx;
+                        const boxCls = isNext
+                            ? 'bg-emeraldMui-wash border border-emeraldMui rounded-xl px-3 py-2.5 text-center shadow-[0_2px_8px_rgba(0,145,64,0.10)]'
+                            : 'bg-paper border border-line rounded-xl px-3 py-2.5 text-center';
+                        const labelCls = isNext
+                            ? 'block text-[11px] font-bold text-emeraldMui-dark'
+                            : 'block text-[11px] font-medium text-muted';
+                        const timeCls = isNext
+                            ? 'block mt-0.5 text-sm font-bold text-emeraldMui-dark'
+                            : 'block mt-0.5 text-sm font-bold text-ink';
+                        return '<div class="' + boxCls + '">' +
+                            '<span class="' + labelCls + '">' + it.label + '</span>' +
+                            '<span class="' + timeCls + '">' + (it.time || '-') + '</span>' +
                             '</div>';
                     }).join('');
 

@@ -53,7 +53,7 @@
                             <div class="flex flex-wrap items-center gap-2.5 text-xs text-muted">
                                 @if ($news->category)
                                     <a href="{{ route('news.category', $news->category->slug) }}"
-                                        class="px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui font-semibold">
+                                        class="px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui-dark font-semibold">
                                         {{ $news->category->name }}
                                     </a>
                                 @endif

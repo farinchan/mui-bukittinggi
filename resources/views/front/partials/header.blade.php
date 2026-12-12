@@ -8,7 +8,7 @@
 
 <header class="sticky top-0 z-40 bg-white border-b border-line shadow-[0_1px_3px_rgba(15,26,20,0.05)]">
     {{-- Slim Top Civic & Hijri Date Bar --}}
-    <div id="top-civic-bar" class="bg-emeraldMui text-white text-xs grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-200 ease-out">
+    <div id="top-civic-bar" class="bg-emeraldMui-dark text-white text-xs grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-200 ease-out">
         <div class="overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2 text-[#D1FAE5] min-w-0">
@@ -75,21 +75,21 @@
             {{-- Desktop Navigation --}}
             <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-0.5 text-[13.5px] font-medium">
                 <a href="{{ route('home') }}"
-                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('home') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('home') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                     Beranda
                 </a>
 
                 @if ($navProfiles->isNotEmpty())
                     <div class="relative" data-nav-dropdown>
                         <button type="button" data-nav-dropdown-trigger aria-expanded="false" aria-controls="dropdown-profile"
-                            class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('profile') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                            class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('profile') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                             <span>Profil</span>
                             <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                         </button>
                         <div id="dropdown-profile" class="hidden absolute left-0 mt-2 w-56 rounded-xl bg-white border border-line shadow-lg py-1.5 z-50">
                             @foreach ($navProfiles as $profileItem)
                                 <a href="{{ route('profile', $profileItem->slug) }}"
-                                    class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui transition-colors">
+                                    class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui-dark transition-colors">
                                     {{ $profileItem->name }}
                                 </a>
                             @endforeach
@@ -99,7 +99,7 @@
 
                 <div class="relative" data-nav-dropdown>
                     <button type="button" data-nav-dropdown-trigger aria-expanded="false" aria-controls="dropdown-news"
-                        class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('news') || request()->routeIs('news.detail') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                        class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('news') || request()->routeIs('news.detail') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                         <span>Berita</span>
                         <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                     </button>
@@ -109,7 +109,7 @@
                         </a>
                         @foreach ($navCategories as $categoryItem)
                             <a href="{{ route('news.category', $categoryItem->slug) }}"
-                                class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui transition-colors">
+                                class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui-dark transition-colors">
                                 {{ $categoryItem->name }}
                             </a>
                         @endforeach
@@ -117,31 +117,31 @@
                 </div>
 
                 <a href="{{ route('news.category', 'fatwa') }}"
-                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->is('news/category/fatwa') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->is('news/category/fatwa') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                     Fatwa
                 </a>
 
                 <a href="{{ route('kajian') }}"
-                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('kajian*') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('kajian*') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                     Kajian
                 </a>
 
                 <a href="{{ route('keanggotaan') }}"
-                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('keanggotaan*') || request()->routeIs('ustadz.search') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('keanggotaan*') || request()->routeIs('ustadz.search') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                     Da'i MUI
                 </a>
 
                 @if ($navKomisi->isNotEmpty())
                     <div class="relative" data-nav-dropdown>
                         <button type="button" data-nav-dropdown-trigger aria-expanded="false" aria-controls="dropdown-komisi"
-                            class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('ortom') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                            class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('ortom') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                             <span>Komisi</span>
                             <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                         </button>
                         <div id="dropdown-komisi" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-white border border-line shadow-lg py-1.5 z-50">
                             @foreach ($navKomisi as $komisiItem)
                                 <a href="{{ route('ortom', $komisiItem->slug) }}"
-                                    class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui transition-colors">
+                                    class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui-dark transition-colors">
                                     {{ $komisiItem->name }}
                                 </a>
                             @endforeach
@@ -152,14 +152,14 @@
                 @if ($navKecamatan->isNotEmpty())
                     <div class="relative" data-nav-dropdown>
                         <button type="button" data-nav-dropdown-trigger aria-expanded="false" aria-controls="dropdown-kecamatan"
-                            class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('mui-kecamatan') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                            class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('mui-kecamatan') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                             <span>Kecamatan</span>
                             <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                         </button>
                         <div id="dropdown-kecamatan" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-white border border-line shadow-lg py-1.5 z-50">
                             @foreach ($navKecamatan as $kecItem)
                                 <a href="{{ route('mui-kecamatan', $kecItem->slug) }}"
-                                    class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui transition-colors">
+                                    class="block px-4 py-2 text-sm text-ink hover:bg-emeraldMui-wash hover:text-emeraldMui-dark transition-colors">
                                     {{ $kecItem->name }}
                                 </a>
                             @endforeach
@@ -168,7 +168,7 @@
                 @endif
 
                 <a href="{{ route('contact') }}"
-                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('contact') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
+                    class="px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors {{ request()->routeIs('contact') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand hover:text-emeraldMui' }}">
                     Kontak
                 </a>
             </nav>
@@ -260,7 +260,7 @@
                 </form>
 
                 <nav aria-label="Navigasi Seluler" class="space-y-1 text-base font-medium">
-                    <a href="{{ route('home') }}" class="flex items-center min-h-[44px] px-3 rounded-lg {{ request()->routeIs('home') ? 'bg-emeraldMui-wash text-emeraldMui font-semibold' : 'text-ink hover:bg-sand' }}">Beranda</a>
+                    <a href="{{ route('home') }}" class="flex items-center min-h-[44px] px-3 rounded-lg {{ request()->routeIs('home') ? 'bg-emeraldMui-wash text-emeraldMui-dark font-semibold' : 'text-ink hover:bg-sand' }}">Beranda</a>
 
                     @if ($navProfiles->isNotEmpty())
                         <details class="rounded-lg">

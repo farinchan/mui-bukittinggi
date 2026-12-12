@@ -56,7 +56,7 @@
                                     @endif
                                     <span class="font-medium text-ink truncate">{{ $assetType->name }}</span>
                                 </div>
-                                <span class="px-2 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui text-xs font-bold shrink-0">
+                                <span class="px-2 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui-dark text-xs font-bold shrink-0">
                                     {{ $assetType->assets->count() }}
                                 </span>
                             </li>

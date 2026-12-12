@@ -48,7 +48,7 @@
                                 {{ $ustadz->name }}
                             </a>
                         </h2>
-                        <span class="mt-1 px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui text-xs font-semibold capitalize">
+                        <span class="mt-1 px-2.5 py-0.5 rounded-md bg-emeraldMui-wash text-emeraldMui-dark text-xs font-semibold capitalize">
                             {{ $ustadz->keanggotaan }}
                         </span>
                         @if (!empty($kepakaranLabel))

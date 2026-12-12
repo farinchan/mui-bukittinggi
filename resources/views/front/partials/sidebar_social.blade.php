@@ -43,7 +43,7 @@
         </aside>
     @endif
 
-    <aside class="bg-emeraldMui text-white rounded-xl p-6">
+    <aside class="bg-emeraldMui-dark border-t-4 border-emeraldMui text-white rounded-xl p-6">
         <h3 class="font-serif font-bold text-lg text-[#FDE68A]">Langganan Kabar MUI</h3>
         <p class="mt-2 text-sm text-[#D1FAE5] leading-relaxed">
             Terima pembaruan fatwa, agenda kegiatan, dan kajian keislaman langsung ke email Anda.
@@ -54,7 +54,7 @@
             <input id="sidebar-subscribe-email" type="email" name="email" required placeholder="nama@email.com"
                 class="mui-input-dark">
             <button type="submit"
-                class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-brass-warm text-ink text-sm font-bold hover:bg-[#FDE68A] transition-colors">
+                class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FDE68A] text-ink text-sm font-bold hover:bg-[#FCD34D] transition-colors">
                 Langganan Sekarang
             </button>
         </form>

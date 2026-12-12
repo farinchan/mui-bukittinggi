@@ -9,7 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet">
     <style>
         .tagify { border: 1px solid #85948C; border-radius: 0.625rem; background: #FFFFFF; padding: 0.35rem 0.5rem; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.03); }
-        .tagify--focus { outline: none; border-color: #0A5C43; box-shadow: 0 0 0 3px rgba(10, 92, 67, 0.14); }
+        .tagify--focus { outline: none; border-color: #009140; box-shadow: 0 0 0 3px rgba(0, 145, 64, 0.14); }
     </style>
 @endsection
 

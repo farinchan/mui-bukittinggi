@@ -37,7 +37,7 @@
                         <img src="{{ $user->getPhoto() }}" alt="Foto {{ $user->name }}" width="180" height="180"
                             fetchpriority="high" class="w-40 h-40 mx-auto rounded-full object-cover border border-line bg-sand">
                         <h1 class="mt-4 font-serif font-bold text-2xl text-ink">{{ $user->name }}</h1>
-                        <span class="mt-2 inline-block px-3 py-1 rounded-md bg-emeraldMui-wash text-emeraldMui text-xs font-semibold capitalize">
+                        <span class="mt-2 inline-block px-3 py-1 rounded-md bg-emeraldMui-wash text-emeraldMui-dark text-xs font-semibold capitalize">
                             {{ $user->keanggotaan }}
                         </span>
                     </div>

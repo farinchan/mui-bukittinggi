@@ -30,14 +30,14 @@
                         muted: '#47554E',
                         line: '#D5DFD9',
                         emeraldMui: {
-                            DEFAULT: '#0A5C43',
-                            dark: '#06402F',
-                            wash: '#E6F4EE',
+                            DEFAULT: '#009140',
+                            dark: '#006B2F',
+                            wash: '#E6F5EC',
                         },
                         brass: {
                             DEFAULT: '#0F766E',
-                            warm: '#10B981',
-                            soft: '#E6F4EE',
+                            warm: '#FDE68A',
+                            soft: '#E6F5EC',
                         },
                     },
                     fontFamily: {
@@ -75,7 +75,7 @@
             }
 
             :is(a, button, input[type="checkbox"], input[type="radio"], input[type="file"], input[type="submit"], input[type="button"], input[type="reset"], summary, [tabindex]):focus-visible {
-                outline: 2px solid #0A5C43;
+                outline: 2px solid #009140;
                 outline-offset: 2px;
             }
 
@@ -94,7 +94,7 @@
             top: -100px;
             left: 1rem;
             z-index: 100;
-            background: #0A5C43;
+            background: #009140;
             color: #FFFFFF;
             padding: 0.75rem 1.25rem;
             border-radius: 0.5rem;
@@ -156,8 +156,8 @@
             .mui-select:focus,
             .mui-select:focus-visible {
                 outline: none;
-                border-color: #0A5C43;
-                box-shadow: 0 0 0 3px rgba(10, 92, 67, 0.14);
+                border-color: #009140;
+                box-shadow: 0 0 0 3px rgba(0, 145, 64, 0.14);
             }
             .mui-input[aria-invalid="true"],
             .mui-textarea[aria-invalid="true"],
@@ -212,11 +212,11 @@
         .prose-mui ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.15rem; }
         .prose-mui ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.15rem; }
         .prose-mui li { margin-bottom: 0.4rem; }
-        .prose-mui a { color: #0A5C43; text-decoration: underline; text-underline-offset: 3px; }
-        .prose-mui a:hover { color: #06402F; }
+        .prose-mui a { color: #009140; text-decoration: underline; text-underline-offset: 3px; }
+        .prose-mui a:hover { color: #006B2F; }
         .prose-mui img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1.25rem 0; }
         .prose-mui blockquote {
-            border-left: 3px solid #0A5C43;
+            border-left: 3px solid #009140;
             background: #EDF3F0;
             padding: 0.85rem 1.25rem;
             margin: 1.25rem 0;
