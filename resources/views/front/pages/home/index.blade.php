@@ -223,7 +223,7 @@
                 {{-- Kanan: Fatwa MUI + Pengumuman Resmi --}}
                 <div class="lg:col-span-5 space-y-8">
                     {{-- Panel Fatwa --}}
-                    <aside class="bg-white border border-line border-t-4 border-t-emeraldMui rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
+                    <aside class="bg-white border border-line rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
                         <div class="flex items-end justify-between pb-3 border-b border-line">
                             <h2 class="font-serif font-bold text-xl text-ink">Fatwa MUI</h2>
                             <a href="{{ route('news.category', 'fatwa') }}" class="text-xs font-semibold text-emeraldMui-dark hover:text-emeraldMui hover:underline">
@@ -255,7 +255,7 @@
                     </aside>
 
                     {{-- Panel Pengumuman --}}
-                    <aside class="bg-white border border-line border-t-4 border-t-emeraldMui-dark rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
+                    <aside class="bg-white border border-line rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,26,20,0.04)]">
                         <div class="pb-3 border-b border-line">
                             <h2 class="font-serif font-bold text-xl text-ink">Pengumuman Resmi</h2>
                         </div>
