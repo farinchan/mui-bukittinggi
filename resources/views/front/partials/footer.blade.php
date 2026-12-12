@@ -7,14 +7,15 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
             {{-- Lembaga & Alamat --}}
             <div class="md:col-span-5 space-y-4">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-lg bg-emeraldMui border border-[#FDE68A]/40 text-[#FDE68A] font-serif font-bold text-base flex items-center justify-center shrink-0">
-                        MUI
-                    </span>
-                    <div>
-                        <span class="block font-serif font-bold text-lg text-white leading-tight">MUI Kota Bukittinggi</span>
-                        <span class="block text-xs text-[#FDE68A]">Majelis Ulama Indonesia</span>
-                    </div>
+                <a href="{{ route('home') }}" class="inline-flex items-center shrink-0">
+                    @if (!empty($setting_web?->logo))
+                        <img src="{{ Storage::url($setting_web->logo) }}" alt="Logo {{ $footerName }}"
+                            class="h-12 sm:h-14 w-auto object-contain"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden font-serif font-bold text-xl text-white tracking-tight">MUI Kota Bukittinggi</span>
+                    @else
+                        <span class="font-serif font-bold text-xl text-white tracking-tight">MUI Kota Bukittinggi</span>
+                    @endif
                 </a>
 
                 @if (!empty($setting_web?->about))

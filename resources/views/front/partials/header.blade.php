@@ -55,23 +55,15 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between gap-3 h-16 lg:h-[70px]">
             {{-- Brand --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 min-w-0 shrink-0 group">
+            <a href="{{ route('home') }}" class="inline-flex items-center shrink-0">
                 @if (!empty($setting_web?->logo))
-                    <img src="{{ Storage::url($setting_web->logo) }}" alt="Logo {{ $brandName }}" width="40" height="40"
-                        class="h-10 w-auto max-w-[120px] object-contain"
+                    <img src="{{ Storage::url($setting_web->logo) }}" alt="Logo {{ $brandName }}"
+                        class="h-10 sm:h-11 w-auto object-contain"
                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <span class="hidden w-9 h-9 rounded-lg bg-emeraldMui text-[#FDE68A] font-serif font-bold text-sm items-center justify-center shrink-0">MUI</span>
+                    <span class="hidden font-serif font-bold text-lg text-emeraldMui-dark tracking-tight">MUI Bukittinggi</span>
                 @else
-                    <span class="w-9 h-9 rounded-lg bg-emeraldMui text-[#FDE68A] font-serif font-bold text-sm flex items-center justify-center shrink-0">MUI</span>
+                    <span class="font-serif font-bold text-lg text-emeraldMui-dark tracking-tight">MUI Bukittinggi</span>
                 @endif
-                <div class="hidden sm:block leading-tight">
-                    <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-emeraldMui-dark">
-                        Majelis Ulama Indonesia
-                    </span>
-                    <span class="block font-serif font-bold text-ink text-[15px] tracking-tight group-hover:text-emeraldMui transition-colors">
-                        Kota Bukittinggi
-                    </span>
-                </div>
             </a>
 
             {{-- Desktop Navigation --}}
