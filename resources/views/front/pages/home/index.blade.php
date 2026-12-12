@@ -158,7 +158,7 @@
 
                     @if ($news->isNotEmpty())
                         @php $leadNews = $news->first(); @endphp
-                        <article class="bg-white border border-line rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(0,107,47,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
+                        <article class="bg-white border border-line rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(1,92,69,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
                             <a href="{{ route('news.detail', $leadNews->slug) }}" class="block aspect-[16/9] overflow-hidden bg-sand">
                                 <img src="{{ $leadNews->thumbnail ? Storage::url($leadNews->thumbnail) : asset('images/default.png') }}"
                                     alt="{{ $leadNews->title }}"
@@ -286,7 +286,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                         <div class="md:col-span-4 lg:col-span-3">
-                            <div class="aspect-[4/5] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-line bg-paper shadow-[0_12px_30px_rgba(0,107,47,0.10)] ring-1 ring-emeraldMui/15">
+                            <div class="aspect-[4/5] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-line bg-paper shadow-[0_12px_30px_rgba(1,92,69,0.10)] ring-1 ring-emeraldMui/15">
                                 <img src="{{ $welcome_speech->image ? $welcome_speech->getImage() : asset('images/default.png') }}"
                                     alt="Foto {{ $welcome_speech->name }}"
                                     width="320" height="400" loading="lazy"
@@ -341,7 +341,7 @@
                             <article class="group p-4 sm:p-5 hover:bg-paper/70 transition-colors">
                                 <a href="{{ route('event.detail', $event->slug) }}" class="flex items-start gap-4">
                                     {{-- Mini Calendar Leaf --}}
-                                    <div class="shrink-0 w-14 rounded-xl border border-emeraldMui/25 bg-emeraldMui-wash overflow-hidden text-center shadow-[0_1px_2px_rgba(0,107,47,0.06)]">
+                                    <div class="shrink-0 w-14 rounded-xl border border-emeraldMui/25 bg-emeraldMui-wash overflow-hidden text-center shadow-[0_1px_2px_rgba(1,92,69,0.06)]">
                                         <span class="block bg-emeraldMui-dark text-white text-[10px] font-bold uppercase tracking-wider py-0.5">
                                             {{ $eventStart->locale('id')->translatedFormat('M') }}
                                         </span>
@@ -411,7 +411,7 @@
 
                     <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
                         @forelse ($kajians as $kajian)
-                            <article class="bg-white border border-line rounded-xl overflow-hidden flex flex-col shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(0,107,47,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
+                            <article class="bg-white border border-line rounded-xl overflow-hidden flex flex-col shadow-[0_1px_3px_rgba(15,26,20,0.04)] hover:shadow-[0_10px_28px_rgba(1,92,69,0.08)] hover:border-emeraldMui/40 transition-all duration-200 group">
                                 <a href="{{ route('kajian.detail', $kajian->slug) }}" class="block aspect-[16/10] overflow-hidden bg-sand">
                                     <img src="{{ $kajian->getThumbnail() }}" alt="{{ $kajian->title }}"
                                         width="480" height="300" loading="lazy"
@@ -453,7 +453,7 @@
 
                         <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                             @forelse ($list_album as $album)
-                                <article class="rounded-xl overflow-hidden border border-line bg-paper hover:border-emeraldMui/40 hover:shadow-[0_8px_22px_rgba(0,107,47,0.07)] transition-all duration-200 group">
+                                <article class="rounded-xl overflow-hidden border border-line bg-paper hover:border-emeraldMui/40 hover:shadow-[0_8px_22px_rgba(1,92,69,0.07)] transition-all duration-200 group">
                                     <a href="{{ route('gallery.detail', $album->slug) }}" class="block aspect-[4/3] overflow-hidden bg-sand">
                                         <img src="{{ $album->getThumbnail() }}" alt="{{ $album->title }}"
                                             width="400" height="300" loading="lazy"
@@ -684,7 +684,7 @@
                     gridEl.innerHTML = items.map(function (it, idx) {
                         const isNext = idx === nextIdx;
                         const boxCls = isNext
-                            ? 'bg-emeraldMui-wash border border-emeraldMui rounded-xl px-3 py-2.5 text-center shadow-[0_2px_8px_rgba(0,145,64,0.10)]'
+                            ? 'bg-emeraldMui-wash border border-emeraldMui rounded-xl px-3 py-2.5 text-center shadow-[0_2px_8px_rgba(1,127,95,0.10)]'
                             : 'bg-paper border border-line rounded-xl px-3 py-2.5 text-center';
                         const labelCls = isNext
                             ? 'block text-[11px] font-bold text-emeraldMui-dark'
