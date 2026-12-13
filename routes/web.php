@@ -79,15 +79,48 @@ Route::get('/ustadz', [UstadzController::class, 'search'])->name('ustadz.search'
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
-Route::prefix('management')->middleware(['auth', 'role:admin'])->name('management.')->group(function () {
+Route::prefix('management')->middleware(['auth', 'role:admin|user'])->name('management.')->group(function () {
     Route::get('/', [BackDashboardController::class, 'welcome'])->name('welcome');
-    Route::get('/dashboard', [BackDashboardController::class, 'index'])->name('dashboard');
-    Route::get('/visitor-stat', [BackDashboardController::class, 'visistorStat'])->name('visitor.stat');
 
-    Route::prefix('dashboard')->name('dashboard.')->group(function () {
-        Route::get('/news', [BackDashboardController::class, 'news'])->name('news');
-        Route::get('/stat', [BackDashboardController::class, 'stat'])->name('news.stat');
+    Route::prefix('news')->name('news.')->group(function () {
+        Route::middleware(['role:admin'])->group(function () {
+            Route::get('/category', [BackNewsController::class, 'category'])->name('category');
+            Route::post('/category', [BackNewsController::class, 'categoryStore'])->name('category.store');
+            Route::put('/category/edit/{id}', [BackNewsController::class, 'categoryUpdate'])->name('category.update');
+            Route::delete('/category/delete/{id}', [BackNewsController::class, 'categoryDestroy'])->name('category.destroy');
+        });
+
+        Route::get('/', [BackNewsController::class, 'index'])->name('index');
+        Route::get('/create', [BackNewsController::class, 'create'])->name('create');
+        Route::post('/create', [BackNewsController::class, 'store'])->name('store');
+        Route::get('/edit/{id}', [BackNewsController::class, 'edit'])->name('edit');
+        Route::put('/edit/{id}', [BackNewsController::class, 'update'])->name('update');
+        Route::delete('/delete/{id}', [BackNewsController::class, 'destroy'])->name('destroy');
+
+        Route::get('/comment', [BackNewsController::class, 'comment'])->name('comment');
+        Route::post('/comment/spam/{id}', [BackNewsController::class, 'commentSpam'])->name('comment.spam');
     });
+
+    Route::prefix('kajian')->name('kajian.')->group(function () {
+        Route::get('/', [BackKajianController::class, 'index'])->name('index');
+        Route::get('/create', [BackKajianController::class, 'create'])->name('create');
+        Route::post('/create', [BackKajianController::class, 'store'])->name('store');
+        Route::get('/edit/{id}', [BackKajianController::class, 'edit'])->name('edit');
+        Route::put('/edit/{id}', [BackKajianController::class, 'update'])->name('update');
+        Route::delete('/delete/{id}', [BackKajianController::class, 'destroy'])->name('destroy');
+
+        Route::get('/comment', [BackKajianController::class, 'comment'])->name('comment');
+        Route::post('/comment/spam/{id}', [BackKajianController::class, 'commentSpam'])->name('comment.spam');
+    });
+
+    Route::middleware(['role:admin'])->group(function () {
+        Route::get('/dashboard', [BackDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/visitor-stat', [BackDashboardController::class, 'visistorStat'])->name('visitor.stat');
+
+        Route::prefix('dashboard')->name('dashboard.')->group(function () {
+            Route::get('/news', [BackDashboardController::class, 'news'])->name('news');
+            Route::get('/stat', [BackDashboardController::class, 'stat'])->name('news.stat');
+        });
 
     Route::prefix('event')->name('event.')->group(function () {
         Route::get('/', [BackEventController::class, 'index'])->name('index');
@@ -122,35 +155,6 @@ Route::prefix('management')->middleware(['auth', 'role:admin'])->name('managemen
         Route::get('/edit/{id}', [BackPengumumanController::class, 'edit'])->name('edit');
         Route::put('/edit/{id}', [BackPengumumanController::class, 'update'])->name('update');
         Route::delete('/delete/{id}', [BackPengumumanController::class, 'destroy'])->name('destroy');
-    });
-
-    Route::prefix('news')->name('news.')->group(function () {
-        Route::get('/category', [BackNewsController::class, 'category'])->name('category');
-        Route::post('/category', [BackNewsController::class, 'categoryStore'])->name('category.store');
-        Route::put('/category/edit/{id}', [BackNewsController::class, 'categoryUpdate'])->name('category.update');
-        Route::delete('/category/delete/{id}', [BackNewsController::class, 'categoryDestroy'])->name('category.destroy');
-
-        Route::get('/', [BackNewsController::class, 'index'])->name('index');
-        Route::get('/create', [BackNewsController::class, 'create'])->name('create');
-        Route::post('/create', [BackNewsController::class, 'store'])->name('store');
-        Route::get('/edit/{id}', [BackNewsController::class, 'edit'])->name('edit');
-        Route::put('/edit/{id}', [BackNewsController::class, 'update'])->name('update');
-        Route::delete('/delete/{id}', [BackNewsController::class, 'destroy'])->name('destroy');
-
-        Route::get('/comment', [BackNewsController::class, 'comment'])->name('comment');
-        Route::post('/comment/spam/{id}', [BackNewsController::class, 'commentSpam'])->name('comment.spam');
-    });
-
-    Route::prefix('kajian')->name('kajian.')->group(function () {
-        Route::get('/', [BackKajianController::class, 'index'])->name('index');
-        Route::get('/create', [BackKajianController::class, 'create'])->name('create');
-        Route::post('/create', [BackKajianController::class, 'store'])->name('store');
-        Route::get('/edit/{id}', [BackKajianController::class, 'edit'])->name('edit');
-        Route::put('/edit/{id}', [BackKajianController::class, 'update'])->name('update');
-        Route::delete('/delete/{id}', [BackKajianController::class, 'destroy'])->name('destroy');
-
-        Route::get('/comment', [BackKajianController::class, 'comment'])->name('comment');
-        Route::post('/comment/spam/{id}', [BackKajianController::class, 'commentSpam'])->name('comment.spam');
     });
 
     Route::prefix('gallery')->name('gallery.')->group(function () {
@@ -236,5 +240,6 @@ Route::prefix('management')->middleware(['auth', 'role:admin'])->name('managemen
         Route::delete('/delete/{id}', [BackMuiKecamatanController::class, 'destroy'])->name('destroy');
 
         Route::post('/upload', [BackMuiKecamatanController::class, 'upload'])->name('upload');
+    });
     });
 });

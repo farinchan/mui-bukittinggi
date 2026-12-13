@@ -197,7 +197,7 @@
                 {{-- Desktop Auth Actions --}}
                 <div class="hidden xl:flex items-center gap-2">
                     @auth
-                        <a href="{{ Auth::user()->hasRole('admin') ? route('management.dashboard') : route('home') }}"
+                        <a href="{{ Auth::user()->hasRole('admin') ? route('management.dashboard') : (Auth::user()->hasRole('user') ? route('management.welcome') : route('home')) }}"
                             class="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-lg bg-emeraldMui text-white text-xs font-semibold hover:bg-emeraldMui-dark transition-colors">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <circle cx="12" cy="8" r="4"/>
@@ -320,7 +320,7 @@
 
                 <div class="pt-4 border-t border-line flex flex-col gap-2.5">
                     @auth
-                        <a href="{{ Auth::user()->hasRole('admin') ? route('management.dashboard') : route('home') }}"
+                        <a href="{{ Auth::user()->hasRole('admin') ? route('management.dashboard') : (Auth::user()->hasRole('user') ? route('management.welcome') : route('home')) }}"
                             class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-emeraldMui text-white text-sm font-semibold">
                             Akun: {{ Auth::user()->name }}
                         </a>

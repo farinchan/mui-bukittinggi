@@ -17,6 +17,7 @@
                         <span class="menu-title">Welcome</span>
                     </a>
                 </div>
+                @role('admin')
                 <div data-kt-menu-trigger="click"
                     class="menu-item menu-accordion @if (request()->routeIs('management.dashboard') || request()->routeIs('management.dashboard.*')) here show @endif"><span
                         class="menu-link"><span class="menu-icon"><i class="ki-duotone ki-element-11 fs-2"><span
@@ -44,12 +45,14 @@
                         </div>
                     </div>
                 </div>
+                @endrole
 
                 <div class="menu-item pt-5">
                     <div class="menu-content"><span class="menu-heading fw-bold text-uppercase fs-7">Post</span>
                     </div>
                 </div>
 
+                @role('admin')
                 <div class="menu-item">
                     <a class="menu-link @if (request()->routeIs('management.pengumuman.index')) active @endif"
                         href="{{ route('management.pengumuman.index') }}">
@@ -76,6 +79,7 @@
                         <span class="menu-title">Agenda</span>
                     </a>
                 </div>
+                @endrole
 
                 <div data-kt-menu-trigger="click"
                     class="menu-item menu-accordion @if (request()->routeIs('management.news.*')) here show @endif">
@@ -92,6 +96,7 @@
                         <span class="menu-arrow"></span>
                     </span>
                     <div class="menu-sub menu-sub-accordion">
+                        @role('admin')
                         <div class="menu-item">
                             <a class="menu-link @if (request()->routeIs('management.news.category')) active @endif"
                                 href="{{ route('management.news.category') }}">
@@ -101,6 +106,7 @@
                                 <span class="menu-title">Kategori</span>
                             </a>
                         </div>
+                        @endrole
                         <div class="menu-item">
                             <a class="menu-link @if (request()->routeIs('management.news.index')) active @endif"
                                 href="{{ route('management.news.index') }}">
@@ -156,6 +162,7 @@
                     </div>
                 </div>
 
+                @role('admin')
                 <div data-kt-menu-trigger="click"
                     class="menu-item menu-accordion @if (request()->routeIs('management.gallery.*')) here show @endif">
                     <span class="menu-link">
@@ -448,6 +455,7 @@
                         </div>
                     </div>
                 </div>
+                @endrole
 
 
                 {{-- <div class="menu-item">

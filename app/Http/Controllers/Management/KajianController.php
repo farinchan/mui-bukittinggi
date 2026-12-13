@@ -16,11 +16,15 @@ class KajianController extends Controller
 {
     public function index()
     {
+        $list_kajian = Auth::user()->hasRole('admin')
+            ? Kajian::all()
+            : Kajian::where('user_id', Auth::id())->get();
+
         $data = [
             'title' => 'Kajian',
             'menu' => 'kajian',
             'sub_menu' => 'kajian',
-            'list_kajian' => Kajian::all(),
+            'list_kajian' => $list_kajian,
         ];
 
         return view('management.pages.kajian.index', $data);
@@ -83,11 +87,16 @@ class KajianController extends Controller
 
     public function edit($id)
     {
+        $kajian = Kajian::findOrFail($id);
+        if (!Auth::user()->hasRole('admin') && (int) $kajian->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses ke kajian ini.');
+        }
+
         $data = [
             'title' => 'Edit Kajian',
             'menu' => 'kajian',
             'sub_menu' => 'kajian',
-            'kajian' => Kajian::findOrFail($id),
+            'kajian' => $kajian,
         ];
 
         return view('management.pages.kajian.edit', $data);
@@ -95,6 +104,11 @@ class KajianController extends Controller
 
     public function update(Request $request, $id)
     {
+        $kajian = Kajian::findOrFail($id);
+        if (!Auth::user()->hasRole('admin') && (int) $kajian->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses untuk mengubah kajian ini.');
+        }
+
         $validator = Validator::make($request->all(), [
             'title' => 'required',
             'content' => 'required',
@@ -113,17 +127,14 @@ class KajianController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $kajian = Kajian::findOrFail($id);
         $kajian->title = $request->title;
         $kajian->content = $request->content;
-        $kajian->tags = $request->tags ? implode(", ", array_column(json_decode($request->tags), 'value')) : null;
+        $kajian->tags = $request->tags ? implode(", ", array_column(json_decode($request->tags) ?? [], 'value')) : null;
         $kajian->status = $request->status;
         $kajian->slug = Str::slug($request->title).'-'. rand(1000, 9999);
-        $kajian->status = $request->status;
         $kajian->meta_title = $request->title;
         $kajian->meta_description = Str::limit(strip_tags($request->content), 160);
-        $kajian->meta_keywords = $request->tags ? implode(", ", array_column(json_decode($request->tags), 'value')) : null;
-        $kajian->user_id = Auth::user()->id;
+        $kajian->meta_keywords = $request->tags ? implode(", ", array_column(json_decode($request->tags) ?? [], 'value')) : null;
 
         if ($request->hasFile('thumbnail')) {
             $thumbnail = $request->file('thumbnail');
@@ -140,7 +151,13 @@ class KajianController extends Controller
     public function destroy($id)
     {
         $kajian = Kajian::findOrFail($id);
-        Storage::delete('public/' . $kajian->thumbnail);
+        if (!Auth::user()->hasRole('admin') && (int) $kajian->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses untuk menghapus kajian ini.');
+        }
+
+        if ($kajian->thumbnail) {
+            Storage::delete('public/' . $kajian->thumbnail);
+        }
         $kajian->delete();
 
         Alert::success('Berhasil', 'Kajian berhasil dihapus');
@@ -149,11 +166,15 @@ class KajianController extends Controller
 
     public function comment()
     {
+        $comments = Auth::user()->hasRole('admin')
+            ? KajianComment::all()
+            : KajianComment::whereHas('kajian', fn ($q) => $q->where('user_id', Auth::id()))->get();
+
         $data = [
             'title' => 'Komentar Kajian',
             'menu' => 'kajian',
             'sub_menu' => 'comment',
-            'comments' => KajianComment::all(),
+            'comments' => $comments,
         ];
 
         return view('management.pages.kajian.comment', $data);
@@ -161,7 +182,11 @@ class KajianController extends Controller
 
     public function commentSpam($id)
     {
-        $kajian = KajianComment::findOrFail($id);
+        $kajian = KajianComment::with('kajian')->findOrFail($id);
+        if (!Auth::user()->hasRole('admin') && (int) $kajian->kajian?->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses ke komentar ini.');
+        }
+
         $kajian->status = 'spam';
         $kajian->save();
 

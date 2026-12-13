@@ -12,9 +12,11 @@
                             Kelola konten warta, fatwa, pengumuman, agenda kegiatan, kajian keislaman, keanggotaan da'i, serta pengaturan portal resmi Majelis Ulama Indonesia Kota Bukittinggi.
                         </p>
                         <div class="d-flex flex-wrap gap-3">
-                            <a href="{{ route('management.dashboard') }}" class="btn btn-primary">
-                                Buka Dashboard Statistik
-                            </a>
+                            @role('admin')
+                                <a href="{{ route('management.dashboard') }}" class="btn btn-primary">
+                                    Buka Dashboard Statistik
+                                </a>
+                            @endrole
                             <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer" class="btn btn-light">
                                 Lihat Halaman Depan
                             </a>
@@ -35,6 +37,7 @@
                         </div>
                     </a>
                 </div>
+                @role('admin')
                 <div class="col-md-4">
                     <a href="{{ route('management.event.index') }}" class="card card-flush h-100 hover-elevate-up">
                         <div class="card-body">
@@ -43,6 +46,7 @@
                         </div>
                     </a>
                 </div>
+                @endrole
                 <div class="col-md-4">
                     <a href="{{ route('management.kajian.index') }}" class="card card-flush h-100 hover-elevate-up">
                         <div class="card-body">

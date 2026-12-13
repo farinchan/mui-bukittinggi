@@ -94,11 +94,15 @@ class NewsController extends Controller
 
     public function index()
     {
+        $list_news = Auth::user()->hasRole('admin')
+            ? News::all()
+            : News::where('user_id', Auth::id())->get();
+
         $data = [
             'title' => 'Berita',
             'menu' => 'Berita',
             'sub_menu' => 'Berita',
-            'list_news' => News::all()
+            'list_news' => $list_news,
         ];
 
         return view('management.pages.news.index', $data);
@@ -111,7 +115,6 @@ class NewsController extends Controller
             'menu' => 'Berita',
             'sub_menu' => 'Berita',
             'categories' => NewsCategory::all(),
-            'news' => News::all()
         ];
 
         return view('management.pages.news.create', $data);
@@ -148,7 +151,9 @@ class NewsController extends Controller
         $news->status = $request->status;
         $news->meta_title = $request->title;
         $news->meta_description = Str::limit(strip_tags($request->content), 150);
-        $news->meta_keywords = implode(", ", array_column(json_decode($request->meta_keywords), 'value'));
+        $news->meta_keywords = $request->meta_keywords
+            ? implode(", ", array_column(json_decode($request->meta_keywords) ?? [], 'value'))
+            : null;
 
         if ($request->hasFile('thumbnail')) {
             $thumbnail = $request->file('thumbnail');
@@ -164,12 +169,17 @@ class NewsController extends Controller
 
     public function edit($id)
     {
+        $news = News::findOrFail($id);
+        if (!Auth::user()->hasRole('admin') && (int) $news->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses ke berita ini.');
+        }
+
         $data = [
             'title' => 'Edit Berita',
             'menu' => 'Berita',
             'sub_menu' => 'Berita',
             'categories' => NewsCategory::all(),
-            'news' => News::find($id)
+            'news' => $news,
         ];
 
         return view('management.pages.news.edit', $data);
@@ -177,6 +187,11 @@ class NewsController extends Controller
 
     public function update(Request $request, $id)
     {
+        $news = News::findOrFail($id);
+        if (!Auth::user()->hasRole('admin') && (int) $news->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses untuk mengubah berita ini.');
+        }
+
         $validator = Validator::make($request->all(), [
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'title' => 'required',
@@ -197,16 +212,16 @@ class NewsController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $news = News::find($id);
         $news->title = $request->title;
         $news->slug = Str::slug($request->title) . '-' . rand(1000, 9999);
         $news->content = $request->content;
         $news->category_id = $request->category_id;
-        $news->user_id = Auth::user()->id;
         $news->status = $request->status;
         $news->meta_title = $request->title;
         $news->meta_description = Str::limit(strip_tags($request->content), 150);
-        $news->meta_keywords = implode(", ", array_column(json_decode($request->meta_keywords), 'value'));;
+        $news->meta_keywords = $request->meta_keywords
+            ? implode(", ", array_column(json_decode($request->meta_keywords) ?? [], 'value'))
+            : null;
 
         if ($request->hasFile('thumbnail')) {
             $thumbnail = $request->file('thumbnail');
@@ -222,7 +237,11 @@ class NewsController extends Controller
 
     public function destroy($id)
     {
-        $news = News::find($id);
+        $news = News::findOrFail($id);
+        if (!Auth::user()->hasRole('admin') && (int) $news->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses untuk menghapus berita ini.');
+        }
+
         $news->delete();
 
         Alert::success('Sukses', 'Berita berhasil dihapus');
@@ -231,11 +250,17 @@ class NewsController extends Controller
 
     public function comment()
     {
+        $comments = Auth::user()->hasRole('admin')
+            ? NewsComment::with('news')->get()
+            : NewsComment::with('news')
+                ->whereHas('news', fn ($q) => $q->where('user_id', Auth::id()))
+                ->get();
+
         $data = [
             'title' => 'Komentar Berita',
             'menu' => 'Berita',
             'sub_menu' => 'Komentar',
-            'comments' => NewsComment::with('news')->get()
+            'comments' => $comments,
         ];
 
         return view('management.pages.news.comment', $data);
@@ -243,7 +268,11 @@ class NewsController extends Controller
 
     public function commentSpam($id)
     {
-        $comment = NewsComment::find($id);
+        $comment = NewsComment::with('news')->findOrFail($id);
+        if (!Auth::user()->hasRole('admin') && (int) $comment->news?->user_id !== (int) Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses ke komentar ini.');
+        }
+
         $comment->status = 'spam';
         $comment->save();
 
