@@ -13,9 +13,6 @@ use App\Http\Controllers\Front\ContactController;
 use App\Http\Controllers\Front\UstadzController;
 use App\Http\Controllers\Front\OrtomController;
 use App\Http\Controllers\Front\PengumumanController;
-use App\Http\Controllers\Front\User\KajianController as UserKajianController;
-use App\Http\Controllers\Front\User\ProfileController as UserProfileController;
-use App\Http\Controllers\Front\User\DashboardController as UserDashboardController;
 
 use App\Http\Controllers\Back\DashboardController as BackDashboardController;
 use App\Http\Controllers\Back\EventController as BackEventController;
@@ -81,25 +78,6 @@ Route::get('/mui-kecamatan/{slug}', [MuiKecamatanController::class, 'kecamatan']
 Route::get('/ustadz', [UstadzController::class, 'search'])->name('ustadz.search');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
-
-Route::prefix('user')->middleware(['auth', 'role:user'])->name('user.')->group(function () {
-    Route::get('/dashboard', [UserDashboardController::class, 'dashboard'])->name('dashboard');
-
-    Route::get('/kajian', [UserKajianController::class, 'kajian'])->name('kajian');
-    Route::get('/kajian/create', [UserKajianController::class, 'kajianCreate'])->name('kajian.create');
-    Route::post('/kajian/create', [UserKajianController::class, 'kajianStore'])->name('kajian.store');
-    Route::get('/kajian/edit/{id}', [UserKajianController::class, 'kajianEdit'])->name('kajian.edit');
-    Route::put('/kajian/edit/{id}', [UserKajianController::class, 'kajianUpdate'])->name('kajian.update');
-    Route::delete('/kajian/delete/{id}', [UserKajianController::class, 'kajianDestroy'])->name('kajian.destroy');
-
-
-    Route::get('/profile', [UserProfileController::class, 'profile'])->name('profile');
-    Route::get('/profile/edit', [UserProfileController::class, 'profileEdit'])->name('profile.edit');
-    Route::put('/profile/edit', [UserProfileController::class, 'profileUpdate'])->name('profile.update');
-
-});
-
-
 
 Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
     Route::get('/dashboard', [BackDashboardController::class, 'index'])->name('dashboard');
