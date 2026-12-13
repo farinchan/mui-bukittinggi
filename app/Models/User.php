@@ -55,6 +55,20 @@ class User extends Authenticatable
         return static::resolveMediaUrl($this->photo, 'https://ui-avatars.com/api/?background=015C45&color=fff&name=' . urlencode($this->name));
     }
 
+    public function formatListAttribute(?string $value): string
+    {
+        if (empty($value)) {
+            return '-';
+        }
+
+        $decoded = json_decode($value, true);
+        if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+            return count($decoded) > 0 ? implode(', ', $decoded) : '-';
+        }
+
+        return $value;
+    }
+
     public function kajian()
     {
         return $this->hasMany(Kajian::class);

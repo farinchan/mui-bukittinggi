@@ -131,7 +131,7 @@
                                         <div class="symbol symbol-circle symbol-50px overflow-hidden me-3">
                                             <a href="#">
                                                 <div class="symbol-label">
-                                                    <img src="@if ($user->photo) {{ Storage::url($user->photo) }} @else https://ui-avatars.com/api/?background=000C32&color=fff&name={{ $user->name }} @endif"
+                                                    <img src="{{ $user->getPhoto() }}"
                                                         alt="{{ $user->name }}" width="50px" />
                                                 </div>
                                             </a>
@@ -146,8 +146,8 @@
                                         <div class="d-flex flex-column">
                                             <ul>
                                                 <li><span class="fw-bold">Pekerjaan:
-                                                    </span>{{ implode(', ', json_decode($user->job) ?? []) }}</li>
-                                                <li><span class="fw-bold">Kepakaran: </span>{{ $user->kepakaran }}</li>
+                                                    </span>{{ $user->formatListAttribute($user->job) }}</li>
+                                                <li><span class="fw-bold">Kepakaran: </span>{{ $user->formatListAttribute($user->kepakaran) }}</li>
                                             </ul>
                                         </div>
                                     </td>
@@ -222,92 +222,93 @@
     @endforeach
 
     @foreach ($users as $user)
-        <div class="modal fade" tabindex="-1" id="view_user{{ $user->id }}">
-            <div class="modal-dialog modal-lg">
+        <div class="modal fade" tabindex="-1" id="view_user{{ $user->id }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h3 class="modal-title">Lihat Pendaftar</h3>
-
-                        <!--begin::Close-->
-                        <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <i class="ki-duotone ki-cross fs-1"><span class="path1"></span><span
-                                    class="path2"></span></i>
-                        </div>
-                        <!--end::Close-->
+                        <h3 class="modal-title fw-bold">Detail Pendaftar</h3>
+                        <button type="button" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="ki-duotone ki-cross fs-1"><span class="path1"></span><span class="path2"></span></i>
+                        </button>
                     </div>
 
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-lg-3">
-                                <div class="mb-10 text-end me-3">
-                                    <div class="image-input image-input-outline">
-                                        <div class="image-input-wrapper w-125px h-125px"
-                                            style="background-image: url({{ Storage::url($user->photo) }})"></div>
-                                    </div>
+                    <div class="modal-body p-6 p-lg-8">
+                        <div class="row g-6 align-items-start">
+                            <div class="col-md-4 text-center border-end-md border-gray-200">
+                                <div class="symbol symbol-125px symbol-circle mb-4 mx-auto border border-gray-200">
+                                    <img src="{{ $user->getPhoto() }}" alt="Foto {{ $user->name }}" class="object-fit-cover" />
                                 </div>
-
+                                <h4 class="fs-5 fw-bold text-gray-900 mb-1">{{ $user->name }}</h4>
+                                <p class="text-muted fs-7 mb-3">{{ $user->email }}</p>
+                                <div class="d-flex flex-wrap justify-content-center gap-2">
+                                    <span class="badge badge-light-success text-capitalize">{{ $user->keanggotaan ?? 'anggota' }}</span>
+                                    @if ($user->status == 1)
+                                        <span class="badge badge-light-primary">Aktif</span>
+                                    @else
+                                        <span class="badge badge-light-warning">Menunggu Aktivasi</span>
+                                    @endif
+                                </div>
                             </div>
-                            <div class="col-lg-8">
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Nama</label>
-                                    <input type="email" class="form-control form-control-solid"
-                                        value="{{ $user->name }}" readonly />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Email</label>
-                                    <input type="email" class="form-control form-control-solid"
-                                        value="{{ $user->email }}" readonly />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Nomor Telepon</label>
-                                    <input type="email" class="form-control form-control-solid"
-                                        value="{{ $user->phone }}" readonly />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Jenis Kelamin</label>
-                                    <input type="email" class="form-control form-control-solid"
-                                        value="{{ $user->gender }}" readonly />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Tempat, Tanggal Lahir</label>
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <input type="email" class="form-control form-control-solid"
-                                                value="{{ $user->place_of_birth }}" readonly />
-                                        </div>
-                                        <div class="col-md-8">
-                                            <input type="email" class="form-control form-control-solid"
-                                                value="{{ $user->birth_date?->format('d F Y') }}" readonly />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Alamat</label>
-                                    <textarea class="form-control form-control-solid" rows="3" readonly>{{ $user->address }}</textarea>
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Pekerjaan</label>
-                                    <input type="email" class="form-control form-control-solid"
-                                        value="{{ implode(', ', json_decode($user->job) ?? []) }}" readonly />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Keanggotaan</label>
-                                    <input type="email" class="form-control form-control-solid"
-                                        value="{{ $user->keanggotaan }}" readonly />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="exampleFormControlInput1" class="form-label">Kepakaran</label>
-                                    <input type="email" class="form-control form-control-solid"
-                                        value="{{ $user->kepakaran }}" readonly />
-                                </div>
 
+                            <div class="col-md-8">
+                                @php
+                                    $wilayah = collect([$user->village, $user->district, $user->city, $user->province])->filter()->implode(', ');
+                                @endphp
+                                <div class="table-responsive">
+                                    <table class="table table-row-dashed table-row-gray-200 align-middle gs-0 gy-3 mb-0 fs-7">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-muted fw-semibold w-150px">No. Telepon</td>
+                                                <td class="text-gray-900 fw-semibold">{{ $user->phone ?: '-' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted fw-semibold">Jenis Kelamin</td>
+                                                <td class="text-gray-900 fw-semibold">{{ $user->gender ?: '-' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted fw-semibold">Tempat, Tgl Lahir</td>
+                                                <td class="text-gray-900 fw-semibold">
+                                                    {{ $user->place_of_birth ?: '-' }}{{ $user->birth_date ? ', ' . \Carbon\Carbon::parse($user->birth_date)->locale('id')->translatedFormat('j F Y') : '' }}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted fw-semibold">Pekerjaan</td>
+                                                <td class="text-gray-900 fw-semibold">{{ $user->formatListAttribute($user->job) }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted fw-semibold">Kepakaran</td>
+                                                <td class="text-gray-900 fw-semibold">{{ $user->formatListAttribute($user->kepakaran) }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted fw-semibold">Alamat</td>
+                                                <td class="text-gray-900 fw-semibold">
+                                                    {{ $user->address ?: '-' }}
+                                                    @if ($wilayah)
+                                                        <span class="text-muted fw-normal d-block mt-1">{{ $wilayah }}</span>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted fw-semibold">Waktu Mendaftar</td>
+                                                <td class="text-gray-900 fw-semibold">{{ $user->created_at?->locale('id')->translatedFormat('j F Y, H:i') }} WIB</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <div class="modal-footer justify-content-between">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Tutup</button>
+                        @if ($user->status == 0)
+                            <form action="{{ route('management.user.register.approve', $user->id) }}" method="POST" class="d-inline">
+                                @csrf
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-check me-2"></i>Aktifkan Pendaftar
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </div>
             </div>

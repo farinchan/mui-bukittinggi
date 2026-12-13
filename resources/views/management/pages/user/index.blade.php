@@ -145,7 +145,7 @@
                                         <div class="symbol symbol-circle symbol-50px overflow-hidden me-3">
                                             <a href="#">
                                                 <div class="symbol-label">
-                                                    <img src="@if ($user->photo) {{ Storage::url($user->photo) }} @else https://ui-avatars.com/api/?background=000C32&color=fff&name={{ $user->name }} @endif"
+                                                    <img src="{{ $user->getPhoto() }}"
                                                         alt="{{ $user->name }}"
                                                         width="50px" />
                                                 </div>
@@ -161,8 +161,8 @@
                                         <div class="d-flex flex-column">
                                             <ul>
                                                 <li><span class="fw-bold">Pekerjaan:
-                                                    </span>{{ implode(', ', json_decode($user->job) ?? []) }}</li>
-                                                <li><span class="fw-bold">Kepakaran: </span>{{ $user->kepakaran }}</li>
+                                                    </span>{{ $user->formatListAttribute($user->job) }}</li>
+                                                <li><span class="fw-bold">Kepakaran: </span>{{ $user->formatListAttribute($user->kepakaran) }}</li>
                                             </ul>
                                         </div>
                                     </td>
