@@ -7,8 +7,8 @@
 <div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
     <!--begin::Logo image-->
     <a href="{{ route("management.dashboard") }}">
-        <img alt="Logo" src="{{ asset("images/Logo_hp.png") }}" class="h-50px app-sidebar-logo-default" />
-        <img alt="Logo" src="{{ asset("images/Logo_hp.png") }}" class="h-30px app-sidebar-logo-minimize" />
+        <img alt="Logo" src="{{ asset("images/Logo_hp.png") }}" class="h-50px app-sidebar-logo-default" loading="lazy" />
+        <img alt="Logo" src="{{ asset("images/Logo_hp.png") }}" class="h-30px app-sidebar-logo-minimize" loading="lazy" />
     </a>
     <!--end::Logo image-->
     <!--begin::Sidebar toggle-->

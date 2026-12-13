@@ -66,7 +66,7 @@
         <!--begin::Menu wrapper-->
         <div class="cursor-pointer symbol symbol-35px" data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
             data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
-            <img src="{{ Auth::user()->getPhoto() }}" class="rounded-3" alt="user" />
+            <img src="{{ Auth::user()->getPhoto() }}" class="rounded-3" alt="user" loading="lazy" />
         </div>
         @include('management/partials/menus/_user-account-menu')
         <!--end::Menu wrapper-->

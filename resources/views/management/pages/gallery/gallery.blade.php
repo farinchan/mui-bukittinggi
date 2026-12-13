@@ -187,7 +187,7 @@
 
                     <div class="modal-body">
                         @if ($gallery->type == 'foto')
-                            <img src="{{ $gallery->getFoto() }}" class="img-fluid" alt="{{ $gallery->title }}">
+                            <img src="{{ $gallery->getFoto() }}" class="img-fluid" alt="{{ $gallery->title }}" loading="lazy">
                         @else
                        
                             <iframe width="100%" height="500" src="{{ $gallery->getvideo() }}" title="{{ $gallery->title }}"

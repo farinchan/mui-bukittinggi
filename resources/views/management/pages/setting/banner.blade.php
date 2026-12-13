@@ -31,7 +31,7 @@
                                 onclick="$('#banner').click()">
                                 <div class="card-body">
                                     <img src="{{ asset('images/default.png') }}" id="banner_preview" class="rounded"
-                                        alt="" style="height: 200px; width: auto; margin: auto; display: block;" />
+                                        alt="" style="height: 200px; width: auto; margin: auto; display: block;" loading="lazy" />
                                 </div>
                             </div>
                             <input type="file" style="display: none" id="banner" name="image" accept="image/*"
@@ -89,7 +89,7 @@
                                         <div class="card-body">
                                             <img src="{{ Storage::url($banner->image) }}"
                                                 id="banner_preview{{ $banner->id }}" class="rounded" alt=""
-                                                style="height: 200px; margin: auto; display: block; object-fit: cover;" />
+                                                style="height: 200px; margin: auto; display: block; object-fit: cover;" loading="lazy" />
                                         </div>
                                     </div>
                                     <input type="file" style="display: none" id="banner{{ $banner->id }}"

@@ -132,7 +132,7 @@
                                             <a href="#">
                                                 <div class="symbol-label">
                                                     <img src="{{ $user->getPhoto() }}"
-                                                        alt="{{ $user->name }}" width="50px" />
+                                                        alt="{{ $user->name }}" width="50px" loading="lazy" />
                                                 </div>
                                             </a>
                                         </div>
@@ -236,7 +236,7 @@
                         <div class="row g-6 align-items-start">
                             <div class="col-md-4 text-center border-end-md border-gray-200">
                                 <div class="symbol symbol-125px symbol-circle mb-4 mx-auto border border-gray-200">
-                                    <img src="{{ $user->getPhoto() }}" alt="Foto {{ $user->name }}" class="object-fit-cover" />
+                                    <img src="{{ $user->getPhoto() }}" alt="Foto {{ $user->name }}" class="object-fit-cover" loading="lazy" />
                                 </div>
                                 <h4 class="fs-5 fw-bold text-gray-900 mb-1">{{ $user->name }}</h4>
                                 <p class="text-muted fs-7 mb-3">{{ $user->email }}</p>

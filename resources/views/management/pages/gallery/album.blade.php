@@ -119,8 +119,7 @@
                             >
                                 <div class="card-body">
                                     <img src="https://muhammadiyahbukittinggi.org/back/media/svg/files/blank-image.svg" id="thumbnail_preview"
-                                        class="rounded" alt="" style="height: 200px; width: auto; margin: auto; display: block;"
-                                        />
+                                        class="rounded" alt="" style="height: 200px; width: auto; margin: auto; display: block;" loading="lazy" />
                                 </div>
                             </div>
                             <input type="file" style="display: none" id="thumbnail" name="thumbnail" accept="image/*"
@@ -174,8 +173,7 @@
                                 <div class="card card-custom card-stretch" style="cursor: pointer;" onclick="$('#edit_thumbnail').click()">
                                     <div class="card-body">
                                         <img src="{{ $album->getThumbnail() }}" id="edit_thumbnail_preview"
-                                            class="rounded" alt="" style="height: 200px; width: auto; margin: auto; display: block;"
-                                            />
+                                            class="rounded" alt="" style="height: 200px; width: auto; margin: auto; display: block;" loading="lazy" />
                                     </div>
                                 </div>
                                 <input type="file" style="display: none" id="edit_thumbnail" name="thumbnail" accept="image/*"

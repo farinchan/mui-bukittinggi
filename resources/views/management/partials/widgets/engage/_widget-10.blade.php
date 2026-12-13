@@ -30,8 +30,8 @@
         </div>
         <!--begin::Wrapper-->
         <!--begin::Illustration-->
-        <img class="mx-auto h-150px h-lg-200px  theme-light-show" src="assets/media/illustrations/misc/upgrade.svg" alt=""/>
-        <img class="mx-auto h-150px h-lg-200px  theme-dark-show" src="assets/media/illustrations/misc/upgrade-dark.svg" alt=""/>
+        <img class="mx-auto h-150px h-lg-200px  theme-light-show" src="assets/media/illustrations/misc/upgrade.svg" alt="" loading="lazy" />
+        <img class="mx-auto h-150px h-lg-200px  theme-dark-show" src="assets/media/illustrations/misc/upgrade-dark.svg" alt="" loading="lazy" />
         <!--end::Illustration-->
     </div>
     <!--end::Body-->

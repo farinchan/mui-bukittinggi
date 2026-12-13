@@ -22,9 +22,9 @@
         <!--end::Input-->
         <!--begin::Card logos-->
         <div class="position-absolute translate-middle-y top-50 end-0 me-5">
-            <img src="assets/media/svg/card-logos/visa.svg" alt="" class="h-25px"/>
-            <img src="assets/media/svg/card-logos/mastercard.svg" alt="" class="h-25px"/>
-            <img src="assets/media/svg/card-logos/american-express.svg" alt="" class="h-25px"/>
+            <img src="assets/media/svg/card-logos/visa.svg" alt="" class="h-25px" loading="lazy" />
+            <img src="assets/media/svg/card-logos/mastercard.svg" alt="" class="h-25px" loading="lazy" />
+            <img src="assets/media/svg/card-logos/american-express.svg" alt="" class="h-25px" loading="lazy" />
         </div>
         <!--end::Card logos-->
     </div>

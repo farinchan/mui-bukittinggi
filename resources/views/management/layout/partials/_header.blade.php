@@ -21,7 +21,7 @@
                     $settingWebsite = $settingWebsite->first();
                 @endphp
                 <img alt="Logo" src="{{ Storage::url($settingWebsite->logo)
-                 }}" class="h-50px" />
+                 }}" class="h-50px" loading="lazy" />
             </a>
         </div>
         <!--end::Mobile logo-->

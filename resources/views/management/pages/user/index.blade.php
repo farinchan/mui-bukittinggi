@@ -147,7 +147,7 @@
                                                 <div class="symbol-label">
                                                     <img src="{{ $user->getPhoto() }}"
                                                         alt="{{ $user->name }}"
-                                                        width="50px" />
+                                                        width="50px" loading="lazy" />
                                                 </div>
                                             </a>
                                         </div>

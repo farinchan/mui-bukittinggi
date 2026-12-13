@@ -130,7 +130,7 @@
         <div class="d-flex flex-column align-items-start">
             <!--begin::User-->
             <div class="d-flex align-items-center mb-2">
-                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg"/></div><!--end::Avatar-->
+                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg" loading="lazy" /></div><!--end::Avatar-->
                     <!--begin::Details-->
                     <div class="ms-3">
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary me-1">Brian Cox</a>
@@ -159,7 +159,7 @@
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary ms-1">You</a>
                     </div>
                     <!--end::Details-->
-                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg"/></div><!--end::Avatar-->
+                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg" loading="lazy" /></div><!--end::Avatar-->
             </div>
             <!--end::User-->
             <!--begin::Text-->
@@ -176,7 +176,7 @@
         <div class="d-flex flex-column align-items-start">
             <!--begin::User-->
             <div class="d-flex align-items-center mb-2">
-                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg"/></div><!--end::Avatar-->
+                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg" loading="lazy" /></div><!--end::Avatar-->
                     <!--begin::Details-->
                     <div class="ms-3">
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary me-1">Brian Cox</a>
@@ -205,7 +205,7 @@
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary ms-1">You</a>
                     </div>
                     <!--end::Details-->
-                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg"/></div><!--end::Avatar-->
+                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg" loading="lazy" /></div><!--end::Avatar-->
             </div>
             <!--end::User-->
             <!--begin::Text-->
@@ -222,7 +222,7 @@
         <div class="d-flex flex-column align-items-start">
             <!--begin::User-->
             <div class="d-flex align-items-center mb-2">
-                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg"/></div><!--end::Avatar-->
+                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg" loading="lazy" /></div><!--end::Avatar-->
                     <!--begin::Details-->
                     <div class="ms-3">
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary me-1">Brian Cox</a>
@@ -251,7 +251,7 @@
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary ms-1">You</a>
                     </div>
                     <!--end::Details-->
-                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg"/></div><!--end::Avatar-->
+                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg" loading="lazy" /></div><!--end::Avatar-->
             </div>
             <!--end::User-->
             <!--begin::Text-->
@@ -268,7 +268,7 @@
         <div class="d-flex flex-column align-items-start">
             <!--begin::User-->
             <div class="d-flex align-items-center mb-2">
-                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg"/></div><!--end::Avatar-->
+                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg" loading="lazy" /></div><!--end::Avatar-->
                     <!--begin::Details-->
                     <div class="ms-3">
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary me-1">Brian Cox</a>
@@ -297,7 +297,7 @@
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary ms-1">You</a>
                     </div>
                     <!--end::Details-->
-                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg"/></div><!--end::Avatar-->
+                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-1.jpg" loading="lazy" /></div><!--end::Avatar-->
             </div>
             <!--end::User-->
             <!--begin::Text-->
@@ -314,7 +314,7 @@
         <div class="d-flex flex-column align-items-start">
             <!--begin::User-->
             <div class="d-flex align-items-center mb-2">
-                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg"/></div><!--end::Avatar-->
+                                    <!--begin::Avatar--><div class="symbol  symbol-35px symbol-circle "><img alt="Pic" src="assets/media/avatars/300-25.jpg" loading="lazy" /></div><!--end::Avatar-->
                     <!--begin::Details-->
                     <div class="ms-3">
                         <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary me-1">Brian Cox</a>

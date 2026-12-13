@@ -35,9 +35,9 @@
                                 </h1>
                                 <div class="py-10 text-center">
                                     <img src="{{ asset("assets-management/media/svg/illustrations/easy/1.svg") }}"
-                                        class="theme-light-show w-200px" alt="">
+                                        class="theme-light-show w-200px" alt="" loading="lazy">
                                     <img src="/metronic8/demo1/assets/media/svg/illustrations/easy/1-dark.svg"
-                                        class="theme-dark-show w-200px" alt="">
+                                        class="theme-dark-show w-200px" alt="" loading="lazy">
                                 </div>
                             </div>
                             <div class="text-center mb-1">
@@ -81,7 +81,7 @@
                         <div class="card-body d-flex justify-content-between align-items-start flex-column">
                             <div class="m-0">
                                 <img src="/metronic8/demo1/assets/media/svg/brand-logos/dribbble-icon-1.svg"
-                                    class="w-35px" alt="">
+                                    class="w-35px" alt="" loading="lazy">
                             </div>
                             <div class="d-flex flex-column my-7">
                                 <span class="fw-semibold fs-3x text-gray-800 lh-1 ls-n2">84k</span>
@@ -102,7 +102,7 @@
                         <div class="card-body d-flex justify-content-between align-items-start flex-column">
                             <div class="m-0">
                                 <img src="/metronic8/demo1/assets/media/svg/brand-logos/twitter.svg" class="w-35px"
-                                    alt="">
+                                    alt="" loading="lazy">
                             </div>
                             <div class="d-flex flex-column my-7">
                                 <span class="fw-semibold fs-3x text-gray-800 lh-1 ls-n2">570k</span>

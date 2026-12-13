@@ -37,7 +37,7 @@
                                 <div class="d-flex align-items-center">
                                     <!--begin::Avatar-->
                                     <div class="symbol symbol-35px symbol-circle">
-                                                                                    <img alt="Pic" src="assets/media/avatars/300-6.jpg"/>
+                                                                                    <img alt="Pic" src="assets/media/avatars/300-6.jpg" loading="lazy" />
                                                                             </div>
                                     <!--end::Avatar-->
                                     <!--begin::Details-->
@@ -112,7 +112,7 @@
                                 <div class="d-flex align-items-center">
                                     <!--begin::Avatar-->
                                     <div class="symbol symbol-35px symbol-circle">
-                                                                                    <img alt="Pic" src="assets/media/avatars/300-1.jpg"/>
+                                                                                    <img alt="Pic" src="assets/media/avatars/300-1.jpg" loading="lazy" />
                                                                             </div>
                                     <!--end::Avatar-->
                                     <!--begin::Details-->
@@ -149,7 +149,7 @@
                                 <div class="d-flex align-items-center">
                                     <!--begin::Avatar-->
                                     <div class="symbol symbol-35px symbol-circle">
-                                                                                    <img alt="Pic" src="assets/media/avatars/300-5.jpg"/>
+                                                                                    <img alt="Pic" src="assets/media/avatars/300-5.jpg" loading="lazy" />
                                                                             </div>
                                     <!--end::Avatar-->
                                     <!--begin::Details-->
@@ -186,7 +186,7 @@
                                 <div class="d-flex align-items-center">
                                     <!--begin::Avatar-->
                                     <div class="symbol symbol-35px symbol-circle">
-                                                                                    <img alt="Pic" src="assets/media/avatars/300-25.jpg"/>
+                                                                                    <img alt="Pic" src="assets/media/avatars/300-25.jpg" loading="lazy" />
                                                                             </div>
                                     <!--end::Avatar-->
                                     <!--begin::Details-->
@@ -261,7 +261,7 @@
                                 <div class="d-flex align-items-center">
                                     <!--begin::Avatar-->
                                     <div class="symbol symbol-35px symbol-circle">
-                                                                                    <img alt="Pic" src="assets/media/avatars/300-9.jpg"/>
+                                                                                    <img alt="Pic" src="assets/media/avatars/300-9.jpg" loading="lazy" />
                                                                             </div>
                                     <!--end::Avatar-->
                                     <!--begin::Details-->
@@ -374,7 +374,7 @@
                                 <div class="d-flex align-items-center">
                                     <!--begin::Avatar-->
                                     <div class="symbol symbol-35px symbol-circle">
-                                                                                    <img alt="Pic" src="assets/media/avatars/300-23.jpg"/>
+                                                                                    <img alt="Pic" src="assets/media/avatars/300-23.jpg" loading="lazy" />
                                                                             </div>
                                     <!--end::Avatar-->
                                     <!--begin::Details-->
@@ -449,7 +449,7 @@
                                 <div class="d-flex align-items-center">
                                     <!--begin::Avatar-->
                                     <div class="symbol symbol-35px symbol-circle">
-                                                                                    <img alt="Pic" src="assets/media/avatars/300-12.jpg"/>
+                                                                                    <img alt="Pic" src="assets/media/avatars/300-12.jpg" loading="lazy" />
                                                                             </div>
                                     <!--end::Avatar-->
                                     <!--begin::Details-->

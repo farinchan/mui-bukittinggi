@@ -6,7 +6,7 @@
         <div class="menu-content d-flex align-items-center px-3">
             <!--begin::Avatar-->
             <div class="symbol symbol-50px me-5">
-                <img alt="Logo" src="{{ Auth::user()->getPhoto() }}" />
+                <img alt="Logo" src="{{ Auth::user()->getPhoto() }}" loading="lazy" />
             </div>
             <!--end::Avatar-->
             <!--begin::Username-->
@@ -137,7 +137,7 @@
                 Language
                 <span class="fs-8 rounded bg-light px-3 py-2 position-absolute translate-middle-y top-50 end-0">
                     English <img class="w-15px h-15px rounded-1 ms-2" src="assets/media/flags/united-states.svg"
-                        alt="" />
+                        alt="" loading="lazy" />
                 </span>
             </span>
         </a>
@@ -147,7 +147,7 @@
             <div class="menu-item px-3">
                 <a href="?page=account/settings" class="menu-link d-flex px-5 active">
                     <span class="symbol symbol-20px me-4">
-                        <img class="rounded-1" src="assets/media/flags/united-states.svg" alt="" />
+                        <img class="rounded-1" src="assets/media/flags/united-states.svg" alt="" loading="lazy" />
                     </span>
                     English
                 </a>
@@ -157,7 +157,7 @@
             <div class="menu-item px-3">
                 <a href="?page=account/settings" class="menu-link d-flex px-5">
                     <span class="symbol symbol-20px me-4">
-                        <img class="rounded-1" src="assets/media/flags/spain.svg" alt="" />
+                        <img class="rounded-1" src="assets/media/flags/spain.svg" alt="" loading="lazy" />
                     </span>
                     Spanish
                 </a>
@@ -167,7 +167,7 @@
             <div class="menu-item px-3">
                 <a href="?page=account/settings" class="menu-link d-flex px-5">
                     <span class="symbol symbol-20px me-4">
-                        <img class="rounded-1" src="assets/media/flags/germany.svg" alt="" />
+                        <img class="rounded-1" src="assets/media/flags/germany.svg" alt="" loading="lazy" />
                     </span>
                     German
                 </a>
@@ -177,7 +177,7 @@
             <div class="menu-item px-3">
                 <a href="?page=account/settings" class="menu-link d-flex px-5">
                     <span class="symbol symbol-20px me-4">
-                        <img class="rounded-1" src="assets/media/flags/japan.svg" alt="" />
+                        <img class="rounded-1" src="assets/media/flags/japan.svg" alt="" loading="lazy" />
                     </span>
                     Japanese
                 </a>
@@ -187,7 +187,7 @@
             <div class="menu-item px-3">
                 <a href="?page=account/settings" class="menu-link d-flex px-5">
                     <span class="symbol symbol-20px me-4">
-                        <img class="rounded-1" src="assets/media/flags/france.svg" alt="" />
+                        <img class="rounded-1" src="assets/media/flags/france.svg" alt="" loading="lazy" />
                     </span>
                     French
                 </a>

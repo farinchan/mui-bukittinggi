@@ -33,7 +33,7 @@
                         </div>
                     </div>
                     <div class="text-center flex-shrink-0">
-                        <img src="{{ asset('assets-management/media/svg/illustrations/easy/1.svg') }}" class="w-175px" alt="Ilustrasi Selamat Datang">
+                        <img src="{{ asset('assets-management/media/svg/illustrations/easy/1.svg') }}" class="w-175px" alt="Ilustrasi Selamat Datang" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -100,7 +100,7 @@
                         <div class="card-body pt-4">
                             <div class="d-flex align-items-center gap-4 mb-5 pb-5 border-bottom border-gray-200">
                                 <div class="symbol symbol-60px symbol-circle">
-                                    <img src="{{ $user->getPhoto() }}" alt="Foto {{ $user->name }}">
+                                    <img src="{{ $user->getPhoto() }}" alt="Foto {{ $user->name }}" loading="lazy">
                                 </div>
                                 <div class="min-w-0">
                                     <div class="fs-5 fw-bold text-gray-900 text-truncate">{{ $user->name }}</div>

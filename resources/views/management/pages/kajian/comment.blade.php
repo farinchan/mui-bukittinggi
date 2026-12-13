@@ -73,7 +73,7 @@
                                                     <a href="#">
                                                         <div class="symbol-label">
                                                             <img src="@if ($comment->user->photo) {{ Storage::url($comment->user->photo) }} @else https://ui-avatars.com/api/?background=000C32&color=fff&name={{ $comment->user->name }} @endif"
-                                                                alt="{{ $comment->user->name }}" width="50px" />
+                                                                alt="{{ $comment->user->name }}" width="50px" loading="lazy" />
                                                         </div>
                                                     </a>
                                                 @else
