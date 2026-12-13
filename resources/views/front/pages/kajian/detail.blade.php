@@ -3,7 +3,7 @@
 @section('seo')
     @php
         $kajianUrl = route('kajian.detail', $kajian->slug);
-        $kajianImageUrl = $image ? \App\Models\Kajian::resolveMediaUrl($image) : null;
+        $kajianImageUrl = $image ? \App\Models\Kajian::resolveAbsoluteMediaUrl($image) : null;
     @endphp
     <title>{{ $title }} | {{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}</title>
     <meta name="description" content="{{ $meta_description }}">

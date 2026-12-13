@@ -3,7 +3,7 @@
 @section('seo')
     @php
         $newsUrl = route('news.detail', $news->slug);
-        $newsImageUrl = $image ? \App\Models\News::resolveMediaUrl($image) : null;
+        $newsImageUrl = $image ? \App\Models\News::resolveAbsoluteMediaUrl($image) : null;
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $meta_description }}">

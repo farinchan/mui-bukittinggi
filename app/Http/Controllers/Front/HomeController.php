@@ -28,10 +28,10 @@ class HomeController extends Controller
     {
         $setting_web = SettingWebsite::first();
         $data = [
-            'title' => "Home | " . $setting_web->name,
-            'meta_description' => strip_tags($setting_web->about),
-            'meta_keywords' => 'Home, Muhammadiyah, Bukittinggi',
-            'favicon' => $setting_web->favicon,
+            'title' => "Beranda | " . ($setting_web?->name ?? 'MUI Kota Bukittinggi'),
+            'meta_description' => \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) $setting_web?->about))), 160),
+            'meta_keywords' => 'MUI Kota Bukittinggi, Majelis Ulama Indonesia, Bukittinggi, Fatwa, Kajian, Berita Islam',
+            'favicon' => $setting_web?->favicon,
             'setting_web' => $setting_web,
 
             'banner_list' => SettingBanner::latest()->get(),

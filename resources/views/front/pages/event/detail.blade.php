@@ -4,7 +4,7 @@
     @php
         $eventUrl = route('event.detail', $event->slug);
         $eventDesc = Str::limit(strip_tags($event->content), 160);
-        $eventImageUrl = $event->image ? $event->getThumbnail() : null;
+        $eventImageUrl = $event->image ? \App\Models\Event::resolveAbsoluteMediaUrl($event->image) : null;
     @endphp
     <title>{{ $event->title }} | {{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}</title>
     <meta name="description" content="{{ $eventDesc }}">

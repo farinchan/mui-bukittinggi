@@ -4,7 +4,8 @@
     @php
         $memberTitle = ($user?->name ? $user->name . ' | ' : '') . ($setting_web?->name ?? 'MUI Kota Bukittinggi');
         $memberUrl = url()->current();
-        $memberPhoto = $user && method_exists($user, 'getPhoto') ? $user->getPhoto() : null;
+        $rawPhoto = $user && method_exists($user, 'getPhoto') ? $user->getPhoto() : null;
+        $memberPhoto = $rawPhoto ? (str_starts_with($rawPhoto, 'http') ? $rawPhoto : url($rawPhoto)) : null;
     @endphp
     <title>{{ $memberTitle }}</title>
     <meta name="description" content="{{ $meta_description }}">

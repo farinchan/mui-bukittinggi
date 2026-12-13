@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="{{ $meta_description }}">
     <link rel="canonical" href="{{ route('ustadz.search') }}">
     @if ($favicon)
-        @php $ustadzOgImg = \App\Models\SettingWebsite::resolveMediaUrl($favicon); @endphp
+        @php $ustadzOgImg = \App\Models\SettingWebsite::resolveAbsoluteMediaUrl($favicon); @endphp
         <meta property="og:image" content="{{ $ustadzOgImg }}">
         <meta name="twitter:image" content="{{ $ustadzOgImg }}">
     @endif

@@ -12,9 +12,22 @@
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $meta_description }}">
     <link rel="canonical" href="{{ route('home') }}">
-    @if ($favicon)
-        @php $homeOgImg = \App\Models\SettingWebsite::resolveMediaUrl($favicon); @endphp
+    @php
+        $homeOgImg = null;
+        if (isset($banner_list) && $banner_list->isNotEmpty() && $banner_list->first()->image) {
+            $homeOgImg = \App\Models\SettingBanner::resolveAbsoluteMediaUrl($banner_list->first()->image);
+        } elseif (!empty($setting_web?->logo)) {
+            $homeOgImg = \App\Models\SettingWebsite::resolveAbsoluteMediaUrl($setting_web->logo);
+        } elseif ($favicon) {
+            $homeOgImg = \App\Models\SettingWebsite::resolveAbsoluteMediaUrl($favicon);
+        }
+    @endphp
+    @if ($homeOgImg)
         <meta property="og:image" content="{{ $homeOgImg }}">
+        @if (str_starts_with($homeOgImg, 'https://'))
+            <meta property="og:image:secure_url" content="{{ $homeOgImg }}">
+        @endif
+        <meta property="og:image:alt" content="{{ $title }}">
         <meta name="twitter:image" content="{{ $homeOgImg }}">
     @endif
 @endsection

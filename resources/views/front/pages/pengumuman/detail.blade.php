@@ -3,7 +3,7 @@
 @section('seo')
     @php
         $pengumumanUrl = route('pengumuman.detail', $pengumuman->slug);
-        $pengumumanImageUrl = $pengumuman->image ? $pengumuman->getImage() : null;
+        $pengumumanImageUrl = $pengumuman->image ? \App\Models\Pengumuman::resolveAbsoluteMediaUrl($pengumuman->image) : null;
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $meta_description }}">

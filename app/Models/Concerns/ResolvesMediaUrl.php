@@ -18,4 +18,18 @@ trait ResolvesMediaUrl
 
         return Storage::url($value);
     }
+
+    public static function resolveAbsoluteMediaUrl(?string $value, ?string $default = null): ?string
+    {
+        $url = static::resolveMediaUrl($value, $default);
+        if (empty($url)) {
+            return null;
+        }
+
+        if (preg_match('#^https?://#i', $url) === 1) {
+            return $url;
+        }
+
+        return url($url);
+    }
 }
