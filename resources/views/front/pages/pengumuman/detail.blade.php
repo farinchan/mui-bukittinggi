@@ -1,6 +1,10 @@
 @extends('front.app')
 
 @section('seo')
+    @php
+        $pengumumanUrl = route('pengumuman.detail', $pengumuman->slug);
+        $pengumumanImageUrl = $pengumuman->image ? $pengumuman->getImage() : null;
+    @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $meta_description }}">
     <meta name="keywords" content="{{ $meta_keywords }}">
@@ -8,12 +12,50 @@
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $meta_description }}">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="{{ route('pengumuman.detail', $pengumuman->slug) }}">
-    <link rel="canonical" href="{{ route('pengumuman.detail', $pengumuman->slug) }}">
-    @if ($pengumuman->image)
-        <meta property="og:image" content="{{ $pengumuman->getImage() }}">
+    <meta property="og:url" content="{{ $pengumumanUrl }}">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $meta_description }}">
+    <link rel="canonical" href="{{ $pengumumanUrl }}">
+    @if ($pengumuman->created_at)
+        <meta property="article:published_time" content="{{ $pengumuman->created_at->toIso8601String() }}">
+    @endif
+    @if ($pengumuman->updated_at)
+        <meta property="article:modified_time" content="{{ $pengumuman->updated_at->toIso8601String() }}">
+    @endif
+    @if ($pengumumanImageUrl)
+        <meta property="og:image" content="{{ $pengumumanImageUrl }}">
+        <meta property="og:image:alt" content="{{ $pengumuman->title }}">
+        <meta name="twitter:image" content="{{ $pengumumanImageUrl }}">
     @endif
 @endsection
+
+@push('schema')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Article',
+                    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $pengumumanUrl],
+                    'headline' => $pengumuman->title,
+                    'description' => $meta_description,
+                    'image' => $pengumumanImageUrl ? [$pengumumanImageUrl] : null,
+                    'datePublished' => $pengumuman->created_at?->toIso8601String(),
+                    'dateModified' => $pengumuman->updated_at?->toIso8601String(),
+                    'publisher' => ['@id' => route('home') . '#organization'],
+                    'inLanguage' => 'id-ID',
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => $pengumuman->title, 'item' => $pengumumanUrl],
+                    ],
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
 
 @section('content')
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">

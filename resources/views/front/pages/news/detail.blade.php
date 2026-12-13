@@ -1,6 +1,10 @@
 @extends('front.app')
 
 @section('seo')
+    @php
+        $newsUrl = route('news.detail', $news->slug);
+        $newsImageUrl = $image ? \App\Models\News::resolveMediaUrl($image) : null;
+    @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $meta_description }}">
     <meta name="keywords" content="{{ $meta_keywords }}">
@@ -8,12 +12,60 @@
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $meta_description }}">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="{{ route('news.detail', $news->slug) }}">
-    <link rel="canonical" href="{{ route('news.detail', $news->slug) }}">
-    @if ($image)
-        <meta property="og:image" content="{{ \App\Models\News::resolveMediaUrl($image) }}">
+    <meta property="og:url" content="{{ $newsUrl }}">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $meta_description }}">
+    <link rel="canonical" href="{{ $newsUrl }}">
+    @if ($news->created_at)
+        <meta property="article:published_time" content="{{ $news->created_at->toIso8601String() }}">
+    @endif
+    @if ($news->updated_at)
+        <meta property="article:modified_time" content="{{ $news->updated_at->toIso8601String() }}">
+    @endif
+    @if ($news->category)
+        <meta property="article:section" content="{{ $news->category->name }}">
+    @endif
+    @if ($newsImageUrl)
+        <meta property="og:image" content="{{ $newsImageUrl }}">
+        <meta property="og:image:alt" content="{{ $news->title }}">
+        <meta name="twitter:image" content="{{ $newsImageUrl }}">
     @endif
 @endsection
+
+@push('schema')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'NewsArticle',
+                    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $newsUrl],
+                    'headline' => $news->title,
+                    'description' => $meta_description,
+                    'image' => $newsImageUrl ? [$newsImageUrl] : null,
+                    'datePublished' => $news->created_at?->toIso8601String(),
+                    'dateModified' => $news->updated_at?->toIso8601String(),
+                    'author' => [
+                        '@type' => 'Person',
+                        'name' => $news->user?->name ?? ($setting_web?->name ?? 'MUI Kota Bukittinggi'),
+                    ],
+                    'publisher' => ['@id' => route('home') . '#organization'],
+                    'articleSection' => $news->category?->name,
+                    'inLanguage' => 'id-ID',
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => array_values(array_filter([
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Berita', 'item' => route('news')],
+                        $news->category ? ['@type' => 'ListItem', 'position' => 3, 'name' => $news->category->name, 'item' => route('news.category', $news->category->slug)] : null,
+                        ['@type' => 'ListItem', 'position' => $news->category ? 4 : 3, 'name' => $news->title, 'item' => $newsUrl],
+                    ])),
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
 
 @section('content')
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">

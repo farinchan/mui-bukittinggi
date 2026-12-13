@@ -1,5 +1,9 @@
 @extends('front.app')
 
+@if (request()->filled('q'))
+    @section('robots', 'noindex, follow')
+@endif
+
 @section('seo')
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $meta_description }}">
@@ -9,9 +13,13 @@
     <meta property="og:description" content="{{ $meta_description }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ route('ustadz.search') }}">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $meta_description }}">
     <link rel="canonical" href="{{ route('ustadz.search') }}">
     @if ($favicon)
-        <meta property="og:image" content="{{ \App\Models\SettingWebsite::resolveMediaUrl($favicon) }}">
+        @php $ustadzOgImg = \App\Models\SettingWebsite::resolveMediaUrl($favicon); @endphp
+        <meta property="og:image" content="{{ $ustadzOgImg }}">
+        <meta name="twitter:image" content="{{ $ustadzOgImg }}">
     @endif
 @endsection
 

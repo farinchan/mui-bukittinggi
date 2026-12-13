@@ -9,9 +9,13 @@
     <meta property="og:description" content="{{ $meta_description }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ route('home') }}">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $meta_description }}">
     <link rel="canonical" href="{{ route('home') }}">
     @if ($favicon)
-        <meta property="og:image" content="{{ \App\Models\SettingWebsite::resolveMediaUrl($favicon) }}">
+        @php $homeOgImg = \App\Models\SettingWebsite::resolveMediaUrl($favicon); @endphp
+        <meta property="og:image" content="{{ $homeOgImg }}">
+        <meta name="twitter:image" content="{{ $homeOgImg }}">
     @endif
 @endsection
 

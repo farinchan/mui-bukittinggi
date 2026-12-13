@@ -1,6 +1,10 @@
 @extends('front.app')
 
 @section('seo')
+    @php
+        $kajianUrl = route('kajian.detail', $kajian->slug);
+        $kajianImageUrl = $image ? \App\Models\Kajian::resolveMediaUrl($image) : null;
+    @endphp
     <title>{{ $title }} | {{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}</title>
     <meta name="description" content="{{ $meta_description }}">
     <meta name="keywords" content="{{ $meta_keywords }}">
@@ -8,12 +12,55 @@
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $meta_description }}">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="{{ route('kajian.detail', $kajian->slug) }}">
-    <link rel="canonical" href="{{ route('kajian.detail', $kajian->slug) }}">
-    @if ($image)
-        <meta property="og:image" content="{{ \App\Models\Kajian::resolveMediaUrl($image) }}">
+    <meta property="og:url" content="{{ $kajianUrl }}">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $meta_description }}">
+    <link rel="canonical" href="{{ $kajianUrl }}">
+    @if ($kajian->created_at)
+        <meta property="article:published_time" content="{{ $kajian->created_at->toIso8601String() }}">
+    @endif
+    @if ($kajian->updated_at)
+        <meta property="article:modified_time" content="{{ $kajian->updated_at->toIso8601String() }}">
+    @endif
+    @if ($kajianImageUrl)
+        <meta property="og:image" content="{{ $kajianImageUrl }}">
+        <meta property="og:image:alt" content="{{ $kajian->title }}">
+        <meta name="twitter:image" content="{{ $kajianImageUrl }}">
     @endif
 @endsection
+
+@push('schema')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Article',
+                    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $kajianUrl],
+                    'headline' => $kajian->title,
+                    'description' => $meta_description,
+                    'image' => $kajianImageUrl ? [$kajianImageUrl] : null,
+                    'datePublished' => $kajian->created_at?->toIso8601String(),
+                    'dateModified' => $kajian->updated_at?->toIso8601String(),
+                    'author' => [
+                        '@type' => 'Person',
+                        'name' => $kajian->user?->name ?? ($setting_web?->name ?? 'MUI Kota Bukittinggi'),
+                    ],
+                    'publisher' => ['@id' => route('home') . '#organization'],
+                    'inLanguage' => 'id-ID',
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Kajian', 'item' => route('kajian')],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $kajian->title, 'item' => $kajianUrl],
+                    ],
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
 
 @section('content')
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">

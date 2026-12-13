@@ -1,9 +1,12 @@
 @extends('front.app')
 
+@section('robots', 'noindex, nofollow')
+
 @section('seo')
     <title>Masuk Akun | {{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}</title>
     <meta name="description" content="Masuk ke portal anggota Majelis Ulama Indonesia Kota Bukittinggi.">
     <meta name="keywords" content="Login, Masuk, MUI Kota Bukittinggi">
+    <link rel="canonical" href="{{ route('login') }}">
 @endsection
 
 @section('content')

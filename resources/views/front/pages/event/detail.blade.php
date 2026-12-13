@@ -1,19 +1,55 @@
 @extends('front.app')
 
 @section('seo')
+    @php
+        $eventUrl = route('event.detail', $event->slug);
+        $eventDesc = Str::limit(strip_tags($event->content), 160);
+        $eventImageUrl = $event->image ? $event->getThumbnail() : null;
+    @endphp
     <title>{{ $event->title }} | {{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}</title>
-    <meta name="description" content="{{ Str::limit(strip_tags($event->content), 160) }}">
+    <meta name="description" content="{{ $eventDesc }}">
     <meta name="keywords" content="{{ $event->meta_keywords ?? $event->title }}">
 
     <meta property="og:title" content="{{ $event->title }}">
-    <meta property="og:description" content="{{ Str::limit(strip_tags($event->content), 160) }}">
+    <meta property="og:description" content="{{ $eventDesc }}">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="{{ route('event.detail', $event->slug) }}">
-    <link rel="canonical" href="{{ route('event.detail', $event->slug) }}">
-    @if ($event->image)
-        <meta property="og:image" content="{{ $event->getThumbnail() }}">
+    <meta property="og:url" content="{{ $eventUrl }}">
+    <meta name="twitter:title" content="{{ $event->title }}">
+    <meta name="twitter:description" content="{{ $eventDesc }}">
+    <link rel="canonical" href="{{ $eventUrl }}">
+    @if ($eventImageUrl)
+        <meta property="og:image" content="{{ $eventImageUrl }}">
+        <meta property="og:image:alt" content="{{ $event->title }}">
+        <meta name="twitter:image" content="{{ $eventImageUrl }}">
     @endif
 @endsection
+
+@push('schema')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Event',
+                    'name' => $event->title,
+                    'description' => $eventDesc,
+                    'image' => $eventImageUrl ? [$eventImageUrl] : null,
+                    'startDate' => $event->start ? \Carbon\Carbon::parse($event->start)->toIso8601String() : $event->created_at?->toIso8601String(),
+                    'endDate' => $event->end ? \Carbon\Carbon::parse($event->end)->toIso8601String() : null,
+                    'organizer' => ['@id' => route('home') . '#organization'],
+                    'url' => $eventUrl,
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => $event->title, 'item' => $eventUrl],
+                    ],
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
 
 @section('content')
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">

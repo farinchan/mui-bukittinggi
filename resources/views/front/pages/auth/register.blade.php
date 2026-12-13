@@ -1,9 +1,12 @@
 @extends('front.app')
 
+@section('robots', 'noindex, nofollow')
+
 @section('seo')
     <title>Pendaftaran Anggota | {{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}</title>
     <meta name="description" content="Formulir pendaftaran keanggotaan dan da'i Majelis Ulama Indonesia Kota Bukittinggi.">
     <meta name="keywords" content="Daftar, Pendaftaran Anggota, MUI Kota Bukittinggi">
+    <link rel="canonical" href="{{ route('register') }}">
 @endsection
 
 @section('styles')

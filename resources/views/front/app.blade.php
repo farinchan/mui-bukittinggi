@@ -5,14 +5,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')">
+    <meta name="author" content="{{ $setting_web?->name ?? 'Majelis Ulama Indonesia Kota Bukittinggi' }}">
+    <meta name="theme-color" content="#017F5F">
+    <meta property="og:site_name" content="{{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
     @yield('seo')
     @php
         $appFavicon = isset($setting_web) && $setting_web?->favicon
             ? $setting_web->getFavicon()
             : asset('favicon.ico');
+        $appLogo = isset($setting_web) && $setting_web?->logo
+            ? $setting_web->getLogo()
+            : $appFavicon;
+        $orgSameAs = array_values(array_filter([
+            $setting_web?->facebook ?? null,
+            $setting_web?->instagram ?? null,
+            $setting_web?->twitter ?? null,
+            $setting_web?->youtube ?? null,
+        ], fn ($url) => is_string($url) && str_starts_with($url, 'http')));
     @endphp
     <link rel="icon" href="{{ $appFavicon }}" type="image/png">
     <link rel="shortcut icon" href="{{ $appFavicon }}">
+    <link rel="apple-touch-icon" href="{{ $appFavicon }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ route('seo.sitemap') }}">
+    <link rel="alternate" type="application/rss+xml" title="RSS Berita {{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}" href="{{ route('seo.rss') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,6 +256,49 @@
     </style>
 
     @yield('styles')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Organization',
+                    '@id' => route('home') . '#organization',
+                    'name' => $setting_web?->name ?? 'Majelis Ulama Indonesia Kota Bukittinggi',
+                    'url' => route('home'),
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => $appLogo,
+                    ],
+                    'email' => $setting_web?->email ?: null,
+                    'telephone' => $setting_web?->phone ?: null,
+                    'address' => (!empty($setting_web?->address) && $setting_web->address !== '-') ? [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => $setting_web->address,
+                        'addressLocality' => 'Bukittinggi',
+                        'addressRegion' => 'Sumatera Barat',
+                        'addressCountry' => 'ID',
+                    ] : null,
+                    'sameAs' => $orgSameAs,
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => route('home') . '#website',
+                    'url' => route('home'),
+                    'name' => $setting_web?->name ?? 'Majelis Ulama Indonesia Kota Bukittinggi',
+                    'inLanguage' => 'id-ID',
+                    'publisher' => [
+                        '@id' => route('home') . '#organization',
+                    ],
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => route('news') . '?q={search_term_string}',
+                        'query-input' => 'required name=search_term_string',
+                    ],
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+    @stack('schema')
 </head>
 
 <body class="min-h-screen flex flex-col bg-paper text-ink selection:bg-emeraldMui selection:text-white">

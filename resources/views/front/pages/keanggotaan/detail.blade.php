@@ -1,15 +1,54 @@
 @extends('front.app')
 
 @section('seo')
-    <title>{{ $user?->name ? $user->name . ' | ' : '' }}{{ $setting_web?->name ?? 'MUI Kota Bukittinggi' }}</title>
+    @php
+        $memberTitle = ($user?->name ? $user->name . ' | ' : '') . ($setting_web?->name ?? 'MUI Kota Bukittinggi');
+        $memberUrl = url()->current();
+        $memberPhoto = $user && method_exists($user, 'getPhoto') ? $user->getPhoto() : null;
+    @endphp
+    <title>{{ $memberTitle }}</title>
     <meta name="description" content="{{ $meta_description }}">
     <meta name="keywords" content="{{ $meta_keywords }}">
     <meta property="og:title" content="{{ $user?->name ?? $title }}">
     <meta property="og:description" content="{{ $meta_description }}">
     <meta property="og:type" content="profile">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:url" content="{{ $memberUrl }}">
+    <meta name="twitter:title" content="{{ $user?->name ?? $title }}">
+    <meta name="twitter:description" content="{{ $meta_description }}">
+    <link rel="canonical" href="{{ $memberUrl }}">
+    @if ($memberPhoto)
+        <meta property="og:image" content="{{ $memberPhoto }}">
+        <meta name="twitter:image" content="{{ $memberPhoto }}">
+    @endif
 @endsection
+
+@if ($user)
+    @push('schema')
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'Person',
+                        'name' => $user->name,
+                        'description' => $meta_description,
+                        'image' => $memberPhoto,
+                        'url' => $memberUrl,
+                        'worksFor' => ['@id' => route('home') . '#organization'],
+                    ],
+                    [
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => [
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => "Da'i & Keanggotaan", 'item' => route('keanggotaan')],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => $user->name, 'item' => $memberUrl],
+                        ],
+                    ],
+                ],
+            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+        </script>
+    @endpush
+@endif
 
 @section('content')
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">

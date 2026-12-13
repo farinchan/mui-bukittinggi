@@ -13,6 +13,7 @@ use App\Http\Controllers\Front\ContactController;
 use App\Http\Controllers\Front\UstadzController;
 use App\Http\Controllers\Front\OrtomController;
 use App\Http\Controllers\Front\PengumumanController;
+use App\Http\Controllers\Front\SeoController;
 
 use App\Http\Controllers\Management\DashboardController as BackDashboardController;
 use App\Http\Controllers\Management\EventController as BackEventController;
@@ -33,6 +34,10 @@ use App\Http\Controllers\Management\ActivityLogController as BackActivityLogCont
 use App\Http\Controllers\Front\EventController;
 use App\Http\Controllers\Front\GalleryController;
 use App\Http\Controllers\Front\MuiKecamatanController;
+
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+Route::get('/feed.xml', [SeoController::class, 'rss'])->name('seo.rss');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/visit', [HomeController::class, 'vistWebsite'])->name('visit.ajax');
