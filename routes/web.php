@@ -88,6 +88,7 @@ Route::prefix('management')->middleware(['auth', 'role:admin|user'])->name('mana
             Route::post('/category', [BackNewsController::class, 'categoryStore'])->name('category.store');
             Route::put('/category/edit/{id}', [BackNewsController::class, 'categoryUpdate'])->name('category.update');
             Route::delete('/category/delete/{id}', [BackNewsController::class, 'categoryDestroy'])->name('category.destroy');
+            Route::post('/validate/{id}', [BackNewsController::class, 'validateNews'])->name('validate');
         });
 
         Route::get('/', [BackNewsController::class, 'index'])->name('index');
@@ -102,6 +103,10 @@ Route::prefix('management')->middleware(['auth', 'role:admin|user'])->name('mana
     });
 
     Route::prefix('kajian')->name('kajian.')->group(function () {
+        Route::middleware(['role:admin'])->group(function () {
+            Route::post('/validate/{id}', [BackKajianController::class, 'validateKajian'])->name('validate');
+        });
+
         Route::get('/', [BackKajianController::class, 'index'])->name('index');
         Route::get('/create', [BackKajianController::class, 'create'])->name('create');
         Route::post('/create', [BackKajianController::class, 'store'])->name('store');

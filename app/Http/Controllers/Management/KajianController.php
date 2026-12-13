@@ -16,9 +16,10 @@ class KajianController extends Controller
 {
     public function index()
     {
+        $query = Kajian::with(['user', 'validator']);
         $list_kajian = Auth::user()->hasRole('admin')
-            ? Kajian::all()
-            : Kajian::where('user_id', Auth::id())->get();
+            ? $query->get()
+            : $query->where('user_id', Auth::id())->get();
 
         $data = [
             'title' => 'Kajian',
@@ -43,12 +44,14 @@ class KajianController extends Controller
 
     public function store(Request $request)
     {
+        $isAdmin = Auth::user()->hasRole('admin');
+
         $validator = Validator::make($request->all(), [
             'title' => 'required',
             'content' => 'required',
             'tags' => 'nullable',
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'status' => 'required|in:draft,published,archived',
+            'status' => $isAdmin ? 'required|in:draft,published,archived' : 'nullable',
         ], [
             'required' => ':attribute wajib diisi',
             'image' => ':attribute harus berupa gambar',
@@ -64,13 +67,14 @@ class KajianController extends Controller
         $kajian = new Kajian();
         $kajian->title = $request->title;
         $kajian->content = $request->content;
-        $kajian->tags = $request->tags ? implode(", ", array_column(json_decode($request->tags), 'value')) : null;
-        $kajian->status = $request->status;
+        $kajian->tags = $request->tags ? implode(", ", array_column(json_decode($request->tags) ?? [], 'value')) : null;
+        $kajian->status = $isAdmin ? $request->status : 'draft';
+        $kajian->validated_by = ($isAdmin && $kajian->status === 'published') ? Auth::id() : null;
+        $kajian->validated_at = ($isAdmin && $kajian->status === 'published') ? now() : null;
         $kajian->slug = Str::slug($request->title).'-'. rand(1000, 9999);
-        $kajian->status = $request->status;
         $kajian->meta_title = $request->title;
         $kajian->meta_description = Str::limit(strip_tags($request->content), 160);
-        $kajian->meta_keywords = $request->tags ? implode(", ", array_column(json_decode($request->tags), 'value')) : null;
+        $kajian->meta_keywords = $request->tags ? implode(", ", array_column(json_decode($request->tags) ?? [], 'value')) : null;
         $kajian->user_id = Auth::user()->id;
 
         if ($request->hasFile('thumbnail')) {
@@ -81,7 +85,7 @@ class KajianController extends Controller
 
         $kajian->save();
 
-        Alert::success('Berhasil', 'Kajian berhasil ditambahkan');
+        Alert::success('Berhasil', $isAdmin ? 'Kajian berhasil ditambahkan' : 'Kajian berhasil diajukan dan menunggu validasi admin');
         return redirect()->route('management.kajian.index');
     }
 
@@ -104,8 +108,9 @@ class KajianController extends Controller
 
     public function update(Request $request, $id)
     {
+        $isAdmin = Auth::user()->hasRole('admin');
         $kajian = Kajian::findOrFail($id);
-        if (!Auth::user()->hasRole('admin') && (int) $kajian->user_id !== (int) Auth::id()) {
+        if (!$isAdmin && (int) $kajian->user_id !== (int) Auth::id()) {
             abort(403, 'Anda tidak memiliki akses untuk mengubah kajian ini.');
         }
 
@@ -114,7 +119,7 @@ class KajianController extends Controller
             'content' => 'required',
             'tags' => 'nullable',
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'status' => 'required|in:draft,published,archived',
+            'status' => $isAdmin ? 'required|in:draft,published,archived' : 'nullable',
         ], [
             'required' => ':attribute wajib diisi',
             'image' => ':attribute harus berupa gambar',
@@ -130,7 +135,14 @@ class KajianController extends Controller
         $kajian->title = $request->title;
         $kajian->content = $request->content;
         $kajian->tags = $request->tags ? implode(", ", array_column(json_decode($request->tags) ?? [], 'value')) : null;
-        $kajian->status = $request->status;
+        $kajian->status = $isAdmin ? $request->status : 'draft';
+        if ($isAdmin && $kajian->status === 'published') {
+            $kajian->validated_by = $kajian->validated_by ?? Auth::id();
+            $kajian->validated_at = $kajian->validated_at ?? now();
+        } elseif (!$isAdmin) {
+            $kajian->validated_by = null;
+            $kajian->validated_at = null;
+        }
         $kajian->slug = Str::slug($request->title).'-'. rand(1000, 9999);
         $kajian->meta_title = $request->title;
         $kajian->meta_description = Str::limit(strip_tags($request->content), 160);
@@ -144,7 +156,31 @@ class KajianController extends Controller
 
         $kajian->save();
 
-        Alert::success('Berhasil', 'Kajian berhasil di update');
+        Alert::success('Berhasil', $isAdmin ? 'Kajian berhasil di update' : 'Kajian berhasil diperbarui dan menunggu validasi admin');
+        return redirect()->route('management.kajian.index');
+    }
+
+    public function validateKajian(Request $request, $id)
+    {
+        abort_unless(Auth::user()->hasRole('admin'), 403);
+
+        $kajian = Kajian::findOrFail($id);
+        $action = $request->input('action', 'publish');
+
+        if ($action === 'reject') {
+            $kajian->status = 'archived';
+            $kajian->validated_by = Auth::id();
+            $kajian->validated_at = now();
+            $kajian->save();
+            Alert::success('Berhasil', 'Kajian ditolak dan diarsipkan');
+        } else {
+            $kajian->status = 'published';
+            $kajian->validated_by = Auth::id();
+            $kajian->validated_at = now();
+            $kajian->save();
+            Alert::success('Berhasil', 'Kajian berhasil divalidasi dan dipublikasikan');
+        }
+
         return redirect()->route('management.kajian.index');
     }
 

@@ -94,9 +94,10 @@ class NewsController extends Controller
 
     public function index()
     {
+        $query = News::with(['user', 'category', 'validator']);
         $list_news = Auth::user()->hasRole('admin')
-            ? News::all()
-            : News::where('user_id', Auth::id())->get();
+            ? $query->get()
+            : $query->where('user_id', Auth::id())->get();
 
         $data = [
             'title' => 'Berita',
@@ -122,12 +123,14 @@ class NewsController extends Controller
 
     public function store(Request $request)
     {
+        $isAdmin = Auth::user()->hasRole('admin');
+
         $validator = Validator::make($request->all(), [
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'title' => 'required',
             'content' => 'required',
             'category_id' => 'required',
-            'status' => 'required',
+            'status' => $isAdmin ? 'required|in:draft,published,archived' : 'nullable',
             'meta_keywords' => 'nullable',
         ],[
             'image' => 'File harus berupa gambar',
@@ -148,7 +151,9 @@ class NewsController extends Controller
         $news->content = $request->content;
         $news->category_id = $request->category_id;
         $news->user_id = Auth::user()->id;
-        $news->status = $request->status;
+        $news->status = $isAdmin ? $request->status : 'draft';
+        $news->validated_by = ($isAdmin && $news->status === 'published') ? Auth::id() : null;
+        $news->validated_at = ($isAdmin && $news->status === 'published') ? now() : null;
         $news->meta_title = $request->title;
         $news->meta_description = Str::limit(strip_tags($request->content), 150);
         $news->meta_keywords = $request->meta_keywords
@@ -163,7 +168,7 @@ class NewsController extends Controller
 
         $news->save();
 
-        Alert::success('Sukses', 'Berita berhasil ditambahkan');
+        Alert::success('Sukses', $isAdmin ? 'Berita berhasil ditambahkan' : 'Berita berhasil diajukan dan menunggu validasi admin');
         return redirect()->route('management.news.index');
     }
 
@@ -187,8 +192,9 @@ class NewsController extends Controller
 
     public function update(Request $request, $id)
     {
+        $isAdmin = Auth::user()->hasRole('admin');
         $news = News::findOrFail($id);
-        if (!Auth::user()->hasRole('admin') && (int) $news->user_id !== (int) Auth::id()) {
+        if (!$isAdmin && (int) $news->user_id !== (int) Auth::id()) {
             abort(403, 'Anda tidak memiliki akses untuk mengubah berita ini.');
         }
 
@@ -197,7 +203,7 @@ class NewsController extends Controller
             'title' => 'required',
             'content' => 'required',
             'category_id' => 'required',
-            'status' => 'required',
+            'status' => $isAdmin ? 'required|in:draft,published,archived' : 'nullable',
             'meta_keywords' => 'nullable',
         ],[
             'image' => 'File harus berupa gambar',
@@ -216,7 +222,14 @@ class NewsController extends Controller
         $news->slug = Str::slug($request->title) . '-' . rand(1000, 9999);
         $news->content = $request->content;
         $news->category_id = $request->category_id;
-        $news->status = $request->status;
+        $news->status = $isAdmin ? $request->status : 'draft';
+        if ($isAdmin && $news->status === 'published') {
+            $news->validated_by = $news->validated_by ?? Auth::id();
+            $news->validated_at = $news->validated_at ?? now();
+        } elseif (!$isAdmin) {
+            $news->validated_by = null;
+            $news->validated_at = null;
+        }
         $news->meta_title = $request->title;
         $news->meta_description = Str::limit(strip_tags($request->content), 150);
         $news->meta_keywords = $request->meta_keywords
@@ -231,7 +244,31 @@ class NewsController extends Controller
 
         $news->save();
 
-        Alert::success('Sukses', 'Berita berhasil diubah');
+        Alert::success('Sukses', $isAdmin ? 'Berita berhasil diubah' : 'Berita berhasil diperbarui dan menunggu validasi admin');
+        return redirect()->route('management.news.index');
+    }
+
+    public function validateNews(Request $request, $id)
+    {
+        abort_unless(Auth::user()->hasRole('admin'), 403);
+
+        $news = News::findOrFail($id);
+        $action = $request->input('action', 'publish');
+
+        if ($action === 'reject') {
+            $news->status = 'archived';
+            $news->validated_by = Auth::id();
+            $news->validated_at = now();
+            $news->save();
+            Alert::success('Sukses', 'Berita ditolak dan diarsipkan');
+        } else {
+            $news->status = 'published';
+            $news->validated_by = Auth::id();
+            $news->validated_at = now();
+            $news->save();
+            Alert::success('Sukses', 'Berita berhasil divalidasi dan dipublikasikan');
+        }
+
         return redirect()->route('management.news.index');
     }
 

@@ -13,9 +13,18 @@ class Kajian extends Model
     protected $table = 'kajian';
     protected $guarded = ['id', 'created_at', 'updated_at'];
 
+    protected $casts = [
+        'validated_at' => 'datetime',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function validator()
+    {
+        return $this->belongsTo(User::class, 'validated_by');
     }
 
     public function kajianViewer()

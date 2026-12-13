@@ -65,23 +65,30 @@
                             </div>
                         </div>
                         <div class="card-body pt-0">
-                            <select name="status" class="form-select mb-2" data-control="select2" data-hide-search="true"
-                                data-placeholder="Select an option" id="kt_ecommerce_add_category_status_select" required>
-                                <option></option>
-                                <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>Published
-                                </option>
-                                <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
-                                <option value="archived" {{ old('status') == 'archived' ? 'selected' : '' }}>Archived
-                                </option>
-                            </select>
-                            @error('status')
-                                <div class="text-danger fs-7">{{ $message }}</div>
-                            @enderror
-                            <div class="text-muted fs-7">
-                                Set Status Kajian, <code>Published</code> untuk mempublikasikan Kajian, <code>Draft</code>
-                                untuk menyimpan Kajian sebagai draft, <code>Archived</code> untuk menyimpan Kajian sebagai
-                                arsip
-                            </div>
+                            @role('admin')
+                                <select name="status" class="form-select mb-2" data-control="select2" data-hide-search="true"
+                                    data-placeholder="Select an option" id="kt_ecommerce_add_category_status_select" required>
+                                    <option></option>
+                                    <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>Published
+                                    </option>
+                                    <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                                    <option value="archived" {{ old('status') == 'archived' ? 'selected' : '' }}>Archived
+                                    </option>
+                                </select>
+                                @error('status')
+                                    <div class="text-danger fs-7">{{ $message }}</div>
+                                @enderror
+                                <div class="text-muted fs-7">
+                                    Set Status Kajian, <code>Published</code> untuk mempublikasikan Kajian, <code>Draft</code>
+                                    untuk menyimpan Kajian sebagai draft, <code>Archived</code> untuk menyimpan Kajian sebagai
+                                    arsip
+                                </div>
+                            @else
+                                <input type="hidden" name="status" value="draft">
+                                <div class="alert alert-warning mb-0 fs-7">
+                                    Kajian yang Anda buat akan berstatus <strong>Menunggu Validasi</strong> dan baru tampil di website setelah disetujui oleh Admin.
+                                </div>
+                            @endrole
                         </div>
                     </div>
                 </div>

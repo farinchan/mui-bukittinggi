@@ -84,9 +84,14 @@
                                         @if ($kajian->status == 'published')
                                             <div class="badge badge-light-success">Published</div>
                                         @elseif ($kajian->status == 'draft')
-                                            <div class="badge badge-light-primary">Draft</div>
+                                            <div class="badge badge-light-warning">Menunggu Validasi</div>
                                         @else
                                             <div class="badge badge-light-danger">Archived</div>
+                                        @endif
+                                        @if ($kajian->validator)
+                                            <span class="d-block text-muted fs-8 mt-1">
+                                                Validator: {{ $kajian->validator->name }}
+                                            </span>
                                         @endif
                                     </td>
                                     <td class="text-end">
@@ -94,8 +99,32 @@
                                             class="btn btn-sm btn-light btn-flex btn-center btn-active-light-primary"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">Actions
                                             <i class="ki-duotone ki-down fs-5 ms-1"></i></a>
-                                        <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
+                                        <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-175px py-4"
                                             data-kt-menu="true">
+                                            @role('admin')
+                                                @if ($kajian->status !== 'published')
+                                                    <div class="menu-item px-3">
+                                                        <form action="{{ route('management.kajian.validate', $kajian->id) }}" method="POST">
+                                                            @csrf
+                                                            <input type="hidden" name="action" value="publish">
+                                                            <button type="submit" class="menu-link px-3 w-100 border-0 bg-transparent text-start text-success fw-semibold">
+                                                                Validasi &amp; Publish
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                @endif
+                                                @if ($kajian->status === 'draft')
+                                                    <div class="menu-item px-3">
+                                                        <form action="{{ route('management.kajian.validate', $kajian->id) }}" method="POST">
+                                                            @csrf
+                                                            <input type="hidden" name="action" value="reject">
+                                                            <button type="submit" class="menu-link px-3 w-100 border-0 bg-transparent text-start text-danger">
+                                                                Tolak / Arsipkan
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                @endif
+                                            @endrole
                                             <div class="menu-item px-3">
                                                 <a href="{{ route("management.kajian.edit", $kajian->id) }}" class="menu-link px-3">Edit</a>
                                             </div>
