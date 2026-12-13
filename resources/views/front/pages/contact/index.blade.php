@@ -49,6 +49,11 @@
                 <h2 class="font-serif font-bold text-2xl text-ink pb-3 border-b border-line">Kirim Pesan</h2>
                 <form action="{{ route('message') }}" method="POST" class="mt-6 space-y-5">
                     @csrf
+                    <input type="hidden" name="_form_ts" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) now()->timestamp) }}">
+                    <div class="hidden" aria-hidden="true">
+                        <label for="contact-website-url">Website</label>
+                        <input id="contact-website-url" type="text" name="website_url" value="" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="contact-name" class="mui-label">Nama Lengkap</label>
@@ -78,13 +83,15 @@
                         @error('message')<p class="mui-error">{{ $message }}</p>@enderror
                     </div>
 
-                    <div>
-                        {!! NoCaptcha::renderJs() !!}
-                        {!! NoCaptcha::display() !!}
-                        @error('g-recaptcha-response')
-                            <p class="mt-1 text-xs text-red-700">{{ $message }}</p>
-                        @enderror
-                    </div>
+                    @if (config('captcha.sitekey') && config('captcha.secret'))
+                        <div>
+                            {!! NoCaptcha::renderJs() !!}
+                            {!! NoCaptcha::display() !!}
+                            @error('g-recaptcha-response')
+                                <p class="mui-error">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @endif
 
                     <button type="submit"
                         class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-emeraldMui text-white text-sm font-semibold hover:bg-emeraldMui-dark transition-colors">

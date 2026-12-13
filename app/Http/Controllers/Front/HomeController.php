@@ -15,6 +15,7 @@ use App\Models\SettingWebsite;
 use App\Models\Subscriber;
 use App\Models\Visitor;
 use App\Models\WelcomeSpeech;
+use App\Support\FormSecurity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Jenssegers\Agent\Facades\Agent;
@@ -51,32 +52,27 @@ class HomeController extends Controller
         return view('front.pages.home.index', $data);
     }
 
-    public function message()
+    public function message(Request $request)
     {
-        $validator = Validator::make(request()->all(), [
-            'name' => 'required',
-            'email' => 'required|email',
-            'subject' => 'required',
-            'message' => 'required',
-            'g-recaptcha-response' => 'required|captcha',
-        ],[
-            'required' => 'Kolom :attribute harus diisi',
-            'email' => 'Format email tidak valid',
-            'g-recaptcha-response.required' => 'Captcha harus diisi',
-            'g-recaptcha-response.captcha' => 'Captcha tidak valid',
-        ]);
-
-        if ($validator->fails()) {
-            Alert::error('Gagal', 'Pesan gagal dikirim');
-            return redirect()->back()->withErrors($validator)->withInput();
+        $result = FormSecurity::validateAndSanitizeMessage($request);
+        if (!$result['ok']) {
+            if (isset($result['validator'])) {
+                Alert::error('Gagal', 'Pesan gagal dikirim');
+                return redirect()->back()->withErrors($result['validator'])->withInput();
+            }
+            Alert::error('Gagal', $result['error']);
+            return redirect()->back()->withInput();
         }
 
-        $data = request()->all();
-        ContactUs::create($data);
+        ContactUs::create([
+            'name' => $result['name'],
+            'email' => $result['email'],
+            'subject' => $result['subject'],
+            'message' => $result['message'],
+        ]);
 
         Alert::success('Berhasil', 'Pesan berhasil dikirim');
         return redirect()->back();
-
     }
 
     public function subscribe()

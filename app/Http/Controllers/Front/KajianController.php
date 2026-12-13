@@ -7,7 +7,7 @@ use App\Models\Kajian;
 use App\Models\KajianComment;
 use App\Models\KajianViewer;
 use App\Models\SettingWebsite;
-use App\Support\CommentGuard;
+use App\Support\FormSecurity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -85,7 +85,7 @@ class KajianController extends Controller
 
     public function comment(Request $request, $slug)
     {
-        $result = CommentGuard::validateAndSanitize($request);
+        $result = FormSecurity::validateAndSanitizeComment($request);
         if (!$result['ok']) {
             if (isset($result['validator'])) {
                 Alert::error('Error', $result['validator']->errors()->all());

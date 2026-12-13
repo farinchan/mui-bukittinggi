@@ -8,7 +8,7 @@ use App\Models\NewsCategory;
 use App\Models\NewsComment;
 use App\Models\NewsViewer;
 use App\Models\SettingWebsite;
-use App\Support\CommentGuard;
+use App\Support\FormSecurity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -133,7 +133,7 @@ class NewsController extends Controller
 
     public function comment(Request $request, $slug)
     {
-        $result = CommentGuard::validateAndSanitize($request);
+        $result = FormSecurity::validateAndSanitizeComment($request);
         if (!$result['ok']) {
             if (isset($result['validator'])) {
                 Alert::error('Error', $result['validator']->errors()->all());

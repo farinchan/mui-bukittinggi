@@ -35,7 +35,7 @@ use App\Http\Controllers\Front\MuiKecamatanController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/visit', [HomeController::class, 'vistWebsite'])->name('visit.ajax');
-Route::post('/message', [HomeController::class, 'message'])->name('message');
+Route::post('/message', [HomeController::class, 'message'])->middleware('throttle:5,1')->name('message');
 Route::Post('/subscribe', [HomeController::class, 'subscribe'])->name('subscribe');
 
 Route::get('/welcome', [HomeController::class, 'welcomeSpeech'])->name('welcome.speech');
