@@ -56,7 +56,7 @@ Route::get('/profile/{slug}', [ProfileController::class, 'profile'])->name('prof
 
 Route::get('/news', [NewsController::class, 'news'])->name('news');
 Route::get('/news/{slug}', [NewsController::class, 'detail'])->name('news.detail');
-Route::post('/news/comment/{id}', [NewsController::class, 'comment'])->name('news.comment');
+Route::post('/news/comment/{id}', [NewsController::class, 'comment'])->middleware('throttle:5,1')->name('news.comment');
 Route::get('/news/category/{slug}', [NewsController::class, 'category'])->name('news.category');
 
 Route::get('/event/{slug}', [EventController::class, 'detail'])->name('event.detail');
@@ -65,7 +65,7 @@ Route::get('/gallery/{slug}', [GalleryController::class, 'detail'])->name('galle
 
 Route::get('/kajian', [KajianController::class, 'kajian'])->name('kajian');
 Route::get('/kajian/{slug}', [KajianController::class, 'detail'])->name('kajian.detail');
-Route::post('/kajian/comment/{id}', [KajianController::class, 'comment'])->name('kajian.comment');
+Route::post('/kajian/comment/{id}', [KajianController::class, 'comment'])->middleware('throttle:5,1')->name('kajian.comment');
 
 Route::get('/asset', [AssetController::class, 'asset'])->name('asset');
 

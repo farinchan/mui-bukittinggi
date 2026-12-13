@@ -163,6 +163,11 @@
 
                     <form action="{{ route('kajian.comment', $kajian->slug) }}" method="POST" class="pt-6 border-t border-line space-y-4">
                         @csrf
+                        <input type="hidden" name="_form_ts" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) now()->timestamp) }}">
+                        <div class="hidden" aria-hidden="true">
+                            <label for="kajian-website-url">Website</label>
+                            <input id="kajian-website-url" type="text" name="website_url" value="" tabindex="-1" autocomplete="off">
+                        </div>
                         <h3 class="font-serif font-bold text-lg text-ink">Tulis Komentar</h3>
 
                         @guest
@@ -188,6 +193,18 @@
                                 @error('comment') aria-invalid="true" @enderror class="mui-textarea">{{ old('comment') }}</textarea>
                             @error('comment')<p class="mui-error">{{ $message }}</p>@enderror
                         </div>
+
+                        @guest
+                            @if (config('captcha.sitekey') && config('captcha.secret'))
+                                <div>
+                                    {!! NoCaptcha::renderJs() !!}
+                                    {!! NoCaptcha::display() !!}
+                                    @error('g-recaptcha-response')
+                                        <p class="mui-error">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            @endif
+                        @endguest
 
                         <button type="submit"
                             class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-emeraldMui text-white text-sm font-semibold hover:bg-emeraldMui-dark transition-colors">

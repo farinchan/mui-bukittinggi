@@ -166,6 +166,11 @@
 
                     <form action="{{ route('news.comment', $news->slug) }}" method="POST" class="pt-6 border-t border-line space-y-4">
                         @csrf
+                        <input type="hidden" name="_form_ts" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) now()->timestamp) }}">
+                        <div class="hidden" aria-hidden="true">
+                            <label for="news-website-url">Website</label>
+                            <input id="news-website-url" type="text" name="website_url" value="" tabindex="-1" autocomplete="off">
+                        </div>
                         <h3 class="font-serif font-bold text-lg text-ink">Tulis Komentar</h3>
 
                         @guest
@@ -193,13 +198,15 @@
                         </div>
 
                         @guest
-                            <div>
-                                {!! NoCaptcha::renderJs() !!}
-                                {!! NoCaptcha::display() !!}
-                                @error('g-recaptcha-response')
-                                    <p class="mt-1 text-xs text-red-700">{{ $message }}</p>
-                                @enderror
-                            </div>
+                            @if (config('captcha.sitekey') && config('captcha.secret'))
+                                <div>
+                                    {!! NoCaptcha::renderJs() !!}
+                                    {!! NoCaptcha::display() !!}
+                                    @error('g-recaptcha-response')
+                                        <p class="mui-error">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            @endif
                         @endguest
 
                         <button type="submit"

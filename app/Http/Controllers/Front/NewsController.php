@@ -8,6 +8,7 @@ use App\Models\NewsCategory;
 use App\Models\NewsComment;
 use App\Models\NewsViewer;
 use App\Models\SettingWebsite;
+use App\Support\CommentGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -132,51 +133,26 @@ class NewsController extends Controller
 
     public function comment(Request $request, $slug)
     {
-        if (Auth::check()) {
-            $validator = Validator::make($request->all(), [
-                'comment' => 'required',
-            ], [
-                'comment.required' => 'Komentar harus diisi',
-            ]);
-
-            if ($validator->fails()) {
-                Alert::error('Error', $validator->errors()->all());
-                return redirect()->back()->withInput()->withErrors($validator);
+        $result = CommentGuard::validateAndSanitize($request);
+        if (!$result['ok']) {
+            if (isset($result['validator'])) {
+                Alert::error('Error', $result['validator']->errors()->all());
+                return redirect()->back()->withInput()->withErrors($result['validator']);
             }
-        } else {
-            $validator = Validator::make($request->all(), [
-                'name' => 'required',
-                'email' => 'required|email',
-                'comment' => 'required',
-                'g-recaptcha-response' => 'required|captcha',
-            ], [
-                'name.required' => 'Nama harus diisi',
-                'email.required' => 'Email harus diisi',
-                'email.email' => 'Email tidak valid',
-                'comment.required' => 'Komentar harus diisi',
-                'g-recaptcha-response.required' => 'Captcha harus diisi',
-                'g-recaptcha-response.captcha' => 'Captcha tidak valid',
-            ]);
-
-            if ($validator->fails()) {
-                Alert::error('Error', $validator->errors()->all());
-                return redirect()->back()->withInput()->withErrors($validator);
-            }
+            Alert::error('Error', $result['error']);
+            return redirect()->back()->withInput();
         }
 
-        $news = News::where('slug', $slug)->firstOrFail();
+        $news = News::where('slug', $slug)->where('status', 'published')->firstOrFail();
 
         $comment = new NewsComment();
         $comment->news_id = $news->id;
         if (Auth::check()) {
-            $comment->user_id = Auth::user()->id;
-            $comment->name = Auth::user()->name;
-            $comment->email = Auth::user()->email;
-        } else {
-            $comment->name = $request->name;
-            $comment->email = $request->email;
+            $comment->user_id = Auth::id();
         }
-        $comment->comment = $request->comment;
+        $comment->name = $result['name'];
+        $comment->email = $result['email'];
+        $comment->comment = $result['comment'];
         $comment->save();
 
         Alert::success('Success', 'Komentar berhasil di posting');
