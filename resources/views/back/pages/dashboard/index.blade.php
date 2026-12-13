@@ -42,8 +42,8 @@
                             </div>
                             <div class="text-center mb-1">
                                <p>
-                                Selamat datang di halaman admin MUI Kab.Agam <br>
-                                Dashboard ini adalah tempat untuk melihat data dan statistik dari website MUI Kab.Agam
+                                Selamat datang di halaman admin MUI Kota Bukittinggi <br>
+                                Dashboard ini adalah tempat untuk melihat data dan statistik dari website MUI Kota Bukittinggi
                                </p>
                             </div>
                         </div>

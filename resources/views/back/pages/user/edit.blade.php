@@ -193,9 +193,9 @@
                                 <select name="keanggotaan" class="form-select mb-2" required>
                                     <option value="" disabled selected>Pilih Keanggotaan</option>
                                         <option value="anggota" @if ($user->keanggotaan == 'anggota') selected @endif>
-                                            Anggota MUI Agam</option>
+                                            Anggota MUI Bukittinggi</option>
                                         <option value="pengurus" @if ($user->keanggotaan == 'pengurus') selected @endif>
-                                            Pengurus MUI Agam</option>
+                                            Pengurus MUI Bukittinggi</option>
                                 </select>
                                 @error('keanggotaan')
                                     <div class="text-danger fs-7">{{ $message }}</div>
