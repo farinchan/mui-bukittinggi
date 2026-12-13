@@ -59,7 +59,7 @@
                                         <div class="d-flex align-items-center">
                                             <a href="#" class="symbol symbol-50px">
                                                 <span class="symbol-label"
-                                                    style="background-image:url( @if($news->thumbnail) {{ Storage::url($news->thumbnail) }} @else {{ asset('management/media/svg/files/blank-image.svg') }} @endif);"></span>
+                                                    style="background-image:url( @if($news->thumbnail) {{ Storage::url($news->thumbnail) }} @else {{ asset('assets-management/media/svg/files/blank-image.svg') }} @endif);"></span>
                                             </a>
                                             <div class="ms-5">
                                                 <a href="#" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
@@ -145,5 +145,5 @@
     @endforeach
 @endsection
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/ecommerce/catalog/products.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/ecommerce/catalog/products.js') }}"></script>
 @endsection

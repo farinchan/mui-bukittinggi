@@ -41,7 +41,7 @@
     </div>
 @endsection
 @section('scripts')
-    <script src="{{ asset('management/plugins/custom/ckeditor/ckeditor-document.bundle.js') }}"></script>
+    <script src="{{ asset('assets-management/plugins/custom/ckeditor/ckeditor-document.bundle.js') }}"></script>
 
     <script>
         DecoupledEditor

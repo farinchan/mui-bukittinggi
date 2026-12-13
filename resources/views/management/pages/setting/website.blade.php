@@ -55,7 +55,7 @@
                                     </div>
                                     <div class="col-md-9">
                                         <div class="image-input image-input-outline" data-kt-image-input="true"
-                                            style="background-image: url('{{ asset('management/media/svg/avatars/blank.svg') }}')">
+                                            style="background-image: url('{{ asset('assets-management/media/svg/avatars/blank.svg') }}')">
                                             <div class="image-input-wrapper w-125px h-125px "
                                                 style="background-image: url('{{ Storage::url( $setting->logo) }}')">
                                             </div>
@@ -107,7 +107,7 @@
                                     </div>
                                     <div class="col-md-9">
                                         <div class="image-input image-input-outline" data-kt-image-input="true"
-                                            style="background-image: url('{{ asset('management/media/svg/avatars/blank.svg') }}')">
+                                            style="background-image: url('{{ asset('assets-management/media/svg/avatars/blank.svg') }}')">
                                             <div class="image-input-wrapper w-125px h-125px "
                                                 style="background-image: url('{{ Storage::url($setting->favicon) }}')">
                                             </div>

@@ -34,7 +34,7 @@
                                     <span class="fw-bolder">{{ Auth::user()->name }}</span>
                                 </h1>
                                 <div class="py-10 text-center">
-                                    <img src="{{ asset("management/media/svg/illustrations/easy/1.svg") }}"
+                                    <img src="{{ asset("assets-management/media/svg/illustrations/easy/1.svg") }}"
                                         class="theme-light-show w-200px" alt="">
                                     <img src="/metronic8/demo1/assets/media/svg/illustrations/easy/1-dark.svg"
                                         class="theme-dark-show w-200px" alt="">

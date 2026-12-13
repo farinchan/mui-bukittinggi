@@ -134,5 +134,5 @@
     </div>
 @endsection
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/ecommerce/sales/listing.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/ecommerce/sales/listing.js') }}"></script>
 @endsection

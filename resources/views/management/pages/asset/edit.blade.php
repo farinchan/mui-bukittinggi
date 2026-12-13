@@ -27,7 +27,7 @@
                         <div class="card-body text-center pt-0">
                             <style>
                                 .image-input-placeholder {
-                                    background-image: url("@if ($asset->image) {{ Storage::url($asset->image) }} @else {{ asset('management/media/svg/files/blank-image.svg') }} @endif");    
+                                    background-image: url("@if ($asset->image) {{ Storage::url($asset->image) }} @else {{ asset('assets-management/media/svg/files/blank-image.svg') }} @endif");    
                                 }
                             </style>
                             <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"

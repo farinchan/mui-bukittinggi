@@ -108,7 +108,7 @@
 
 
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/ecommerce/catalog/inbox.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/ecommerce/catalog/inbox.js') }}"></script>
     {{-- <script>
         $(document).ready(function() {
             $('#kt_ecommerce_category_table').DataTable({

@@ -249,7 +249,7 @@
 
 
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>
     <script src="{{ asset('vendor/iconpicker/js/universal-icon-picker.min.js') }}"></script>
     <script>
         $(document).ready(function() {

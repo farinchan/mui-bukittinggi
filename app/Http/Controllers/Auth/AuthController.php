@@ -43,11 +43,8 @@ class AuthController extends Controller
                 Alert::error('Error', 'Akun anda belum aktif, silahkan cek email anda untuk aktivasi akun');
                 return redirect()->back();
             }else{
-                if (Auth::user()->hasRole('admin')) {
-                    return redirect()->route('management.dashboard');
-                }else{
-                    return redirect()->route('home');
-                }
+                    return redirect()->route('management.welcome');
+               
             }
         }
 

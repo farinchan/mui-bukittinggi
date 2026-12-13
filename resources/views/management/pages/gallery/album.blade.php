@@ -241,7 +241,7 @@
 
 
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>
     <script>
         $('#thumbnail').change(function() {
             const file = this.files[0];

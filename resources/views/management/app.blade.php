@@ -30,12 +30,12 @@
     <!--begin::Fonts(mandatory for all pages)-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" /> <!--end::Fonts-->
     <!--begin::Vendor Stylesheets(used for this page only)-->
-    <link href="{{ asset('management/plugins/custom/fullcalendar/fullcalendar.bundle.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('management/plugins/custom/datatables/datatables.bundle.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets-management/plugins/custom/fullcalendar/fullcalendar.bundle.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets-management/plugins/custom/datatables/datatables.bundle.css')}}" rel="stylesheet" type="text/css" />
     <!--end::Vendor Stylesheets-->
     <!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
-    <link href="{{ asset('management/plugins/global/plugins.bundle.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('management/css/style.bundle.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets-management/plugins/global/plugins.bundle.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets-management/css/style.bundle.css')}}" rel="stylesheet" type="text/css" />
     @yield('styles')
     <!--end::Global Stylesheets Bundle-->
     <script>
@@ -90,11 +90,11 @@
         var hostUrl = "assets/";
     </script>
     <!--begin::Global Javascript Bundle(mandatory for all pages)-->
-    <script src="{{ asset('management/plugins/global/plugins.bundle.js')}}"></script>
-    <script src="{{ asset('management/js/scripts.bundle.js')}}"></script>
+    <script src="{{ asset('assets-management/plugins/global/plugins.bundle.js')}}"></script>
+    <script src="{{ asset('assets-management/js/scripts.bundle.js')}}"></script>
     <!--end::Global Javascript Bundle-->
     <!--begin::Vendors Javascript(used for this page only)-->
-    {{-- <script src="{{ asset('management/plugins/custom/fullcalendar/fullcalendar.bundle.js')}}"></script>
+    {{-- <script src="{{ asset('assets-management/plugins/custom/fullcalendar/fullcalendar.bundle.js')}}"></script>
     <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
     <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
     <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
@@ -106,16 +106,16 @@
     <script src="https://cdn.amcharts.com/lib/5/geodata/usaLow.js"></script>
     <script src="https://cdn.amcharts.com/lib/5/geodata/worldTimeZonesLow.js"></script>
     <script src="https://cdn.amcharts.com/lib/5/geodata/worldTimeZoneAreasLow.js"></script> --}}
-    <script src="{{ asset('management/plugins/custom/datatables/datatables.bundle.js')}}"></script>
+    <script src="{{ asset('assets-management/plugins/custom/datatables/datatables.bundle.js')}}"></script>
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
-    <script src="{{ asset('management/js/widgets.bundle.js')}}"></script>
-    <script src="{{ asset('management/js/custom/widgets.js')}}"></script>
-    {{-- <script src="{{ asset('management/js/custom/apps/chat/chat.js')}}"></script>
-    <script src="{{ asset('management/js/custom/utilities/modals/upgrade-plan.js')}}"></script>
-    <script src="{{ asset('management/js/custom/utilities/modals/create-app.js')}}"></script>
-    <script src="{{ asset('management/js/custom/utilities/modals/new-target.js')}}"></script>
-    <script src="{{ asset('management/js/custom/utilities/modals/users-search.js')}}"></script> --}}
+    <script src="{{ asset('assets-management/js/widgets.bundle.js')}}"></script>
+    <script src="{{ asset('assets-management/js/custom/widgets.js')}}"></script>
+    {{-- <script src="{{ asset('assets-management/js/custom/apps/chat/chat.js')}}"></script>
+    <script src="{{ asset('assets-management/js/custom/utilities/modals/upgrade-plan.js')}}"></script>
+    <script src="{{ asset('assets-management/js/custom/utilities/modals/create-app.js')}}"></script>
+    <script src="{{ asset('assets-management/js/custom/utilities/modals/new-target.js')}}"></script>
+    <script src="{{ asset('assets-management/js/custom/utilities/modals/users-search.js')}}"></script> --}}
     <!--end::Custom Javascript-->
     <!--end::Javascript-->
     @yield('scripts')

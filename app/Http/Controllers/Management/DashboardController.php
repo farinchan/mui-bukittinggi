@@ -16,6 +16,17 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+    public function welcome()
+    {
+        $data = [
+            'title' => 'Welcome',
+            'menu' => 'welcome',
+            'sub_menu' => '',
+        ];
+
+        return view('management.pages.welcome', $data);
+    }
+
     public function index()
     {
         $data = [

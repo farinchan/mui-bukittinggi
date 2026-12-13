@@ -246,6 +246,6 @@
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/user-management/users/list/table.js') }}"></script>
-    <script src="{{ asset('management/js/custom/apps/user-management/users/list/add.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/user-management/users/list/table.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/user-management/users/list/add.js') }}"></script>
 @endsection

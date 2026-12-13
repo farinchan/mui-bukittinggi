@@ -80,6 +80,7 @@ Route::get('/ustadz', [UstadzController::class, 'search'])->name('ustadz.search'
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
 Route::prefix('management')->middleware(['auth', 'role:admin'])->name('management.')->group(function () {
+    Route::get('/', [BackDashboardController::class, 'welcome'])->name('welcome');
     Route::get('/dashboard', [BackDashboardController::class, 'index'])->name('dashboard');
     Route::get('/visitor-stat', [BackDashboardController::class, 'visistorStat'])->name('visitor.stat');
 

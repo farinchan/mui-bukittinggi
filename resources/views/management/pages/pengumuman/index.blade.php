@@ -51,7 +51,7 @@
                                         <div class="d-flex">
                                             <a href="#" class="symbol symbol-50px">
                                                 <span class="symbol-label"
-                                                    style="background-image:url({{ $pengumuman->image ? Storage::url($pengumuman->image) : asset('management/media/pengumuman.png') }});"></span>
+                                                    style="background-image:url({{ $pengumuman->image ? Storage::url($pengumuman->image) : asset('assets-management/media/pengumuman.png') }});"></span>
                                             </a>
                                             <div class="ms-5">
                                                 <a href="#" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
@@ -162,5 +162,5 @@
 
 
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>
 @endsection

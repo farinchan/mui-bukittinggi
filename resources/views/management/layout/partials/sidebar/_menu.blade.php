@@ -5,6 +5,18 @@
             data-kt-scroll-wrappers="#kt_app_sidebar_menu" data-kt-scroll-offset="5px" data-kt-scroll-save-state="true">
             <div class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-6" id="#kt_app_sidebar_menu"
                 data-kt-menu="true" data-kt-menu-expand="false">
+                <div class="menu-item">
+                    <a class="menu-link @if (request()->routeIs('management.welcome')) active @endif"
+                        href="{{ route('management.welcome') }}">
+                        <span class="menu-icon">
+                            <i class="ki-duotone ki-home-2 fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                        </span>
+                        <span class="menu-title">Welcome</span>
+                    </a>
+                </div>
                 <div data-kt-menu-trigger="click"
                     class="menu-item menu-accordion @if (request()->routeIs('management.dashboard') || request()->routeIs('management.dashboard.*')) here show @endif"><span
                         class="menu-link"><span class="menu-icon"><i class="ki-duotone ki-element-11 fs-2"><span

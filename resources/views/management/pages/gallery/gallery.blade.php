@@ -299,7 +299,7 @@
     @endforeach
 @endsection
 @section('scripts')
-    <script src="{{ asset('management/js/custom/apps/ecommerce/catalog/products.js') }}"></script>
+    <script src="{{ asset('assets-management/js/custom/apps/ecommerce/catalog/products.js') }}"></script>
     <script>
         $(document).ready(function() {
             $('#type').change(function() {
