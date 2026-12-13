@@ -82,17 +82,19 @@ class SeoController extends Controller
                     $pushUrl(route('kajian.detail', $item->slug), $item->updated_at?->toAtomString(), 'weekly', '0.8', $img, $item->title);
                 });
 
-            // Pengumuman Terbit
+            // Pengumuman Aktif
             Pengumuman::query()
-                ->where('status', 'published')
+                ->where('is_active', true)
                 ->latest('updated_at')
-                ->get(['slug', 'updated_at'])
+                ->get(['slug', 'title', 'image', 'updated_at'])
                 ->each(function ($item) use ($pushUrl) {
-                    $pushUrl(route('pengumuman.detail', $item->slug), $item->updated_at?->toAtomString(), 'weekly', '0.7');
+                    $img = $item->image ? $item->getImage() : null;
+                    $pushUrl(route('pengumuman.detail', $item->slug), $item->updated_at?->toAtomString(), 'weekly', '0.7', $img, $item->title);
                 });
 
-            // Agenda / Event
+            // Agenda / Event Aktif
             Event::query()
+                ->where('is_active', true)
                 ->latest('updated_at')
                 ->get(['slug', 'title', 'image', 'updated_at'])
                 ->each(function ($item) use ($pushUrl) {
