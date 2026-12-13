@@ -44,7 +44,7 @@ class Event extends Model
 
     public function getThumbnail()
     {
-        return static::resolveMediaUrl($this->image, asset('back/media/svg/files/blank-image.svg'));
+        return static::resolveMediaUrl($this->image, asset('management/media/svg/files/blank-image.svg'));
     }
 
     public function getFile()

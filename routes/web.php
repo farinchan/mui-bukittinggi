@@ -14,21 +14,21 @@ use App\Http\Controllers\Front\UstadzController;
 use App\Http\Controllers\Front\OrtomController;
 use App\Http\Controllers\Front\PengumumanController;
 
-use App\Http\Controllers\Back\DashboardController as BackDashboardController;
-use App\Http\Controllers\Back\EventController as BackEventController;
-use App\Http\Controllers\Back\UserController as BackUserController;
-use App\Http\Controllers\Back\NewsController as BackNewsController;
-use App\Http\Controllers\Back\PengumumanController as BackPengumumanController;
-use App\Http\Controllers\Back\KajianController as BackKajianController;
-use App\Http\Controllers\Back\GalleryController as BackGalleryController;
-use App\Http\Controllers\Back\WelcomeSpeechController as BackWelcomeSpeechController;
-use App\Http\Controllers\Back\AssetController as BackAssetController;
-use App\Http\Controllers\Back\LetterController as BackLetterController;
-use App\Http\Controllers\Back\inboxController as BackInboxController;
-use App\Http\Controllers\Back\SettingController as BackSettingController;
-use App\Http\Controllers\Back\ProfileController as BackProfileController;
-use App\Http\Controllers\Back\OrtomController as BackOrtomController;
-use App\Http\Controllers\Back\MuiKecamatanController as BackMuiKecamatanController;
+use App\Http\Controllers\Management\DashboardController as BackDashboardController;
+use App\Http\Controllers\Management\EventController as BackEventController;
+use App\Http\Controllers\Management\UserController as BackUserController;
+use App\Http\Controllers\Management\NewsController as BackNewsController;
+use App\Http\Controllers\Management\PengumumanController as BackPengumumanController;
+use App\Http\Controllers\Management\KajianController as BackKajianController;
+use App\Http\Controllers\Management\GalleryController as BackGalleryController;
+use App\Http\Controllers\Management\WelcomeSpeechController as BackWelcomeSpeechController;
+use App\Http\Controllers\Management\AssetController as BackAssetController;
+use App\Http\Controllers\Management\LetterController as BackLetterController;
+use App\Http\Controllers\Management\inboxController as BackInboxController;
+use App\Http\Controllers\Management\SettingController as BackSettingController;
+use App\Http\Controllers\Management\ProfileController as BackProfileController;
+use App\Http\Controllers\Management\OrtomController as BackOrtomController;
+use App\Http\Controllers\Management\MuiKecamatanController as BackMuiKecamatanController;
 use App\Http\Controllers\Front\EventController;
 use App\Http\Controllers\Front\GalleryController;
 use App\Http\Controllers\Front\MuiKecamatanController;
@@ -79,7 +79,7 @@ Route::get('/ustadz', [UstadzController::class, 'search'])->name('ustadz.search'
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
-Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
+Route::prefix('management')->middleware(['auth', 'role:admin'])->name('management.')->group(function () {
     Route::get('/dashboard', [BackDashboardController::class, 'index'])->name('dashboard');
     Route::get('/visitor-stat', [BackDashboardController::class, 'visistorStat'])->name('visitor.stat');
 

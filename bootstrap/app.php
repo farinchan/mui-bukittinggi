@@ -18,21 +18,19 @@ return Application::configure(basePath: dirname(__DIR__))
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         ]);
         $middleware->validateCsrfTokens(except: [
-            'admin/setting/*',
-            'admin/news/*',
-            'admin/kajian/*',
-            'admin/gallery/*',
-            'admin/profile/*',
-            'admin/profile',
-            'admin/ortom/*',
-            'admin/ortom',
-            'admin/user/*',
+            'management/setting/*',
+            'management/news/*',
+            'management/kajian/*',
+            'management/gallery/*',
+            'management/profile/*',
+            'management/profile',
+            'management/ortom/*',
+            'management/ortom',
+            'management/user/*',
             'message',
             'subscribe',
-            'user/kajian/*',
-            'user/profile',
-            '/admin/mui-kecamatan/upload',
-            '/admin/komisi/upload'
+            '/management/mui-kecamatan/upload',
+            '/management/komisi/upload'
 
         ]);
     })
