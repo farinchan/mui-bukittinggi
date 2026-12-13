@@ -128,7 +128,16 @@ class ActivityLogController extends Controller
                 })
                 ->editColumn('log_name', function (Activity $activity) {
                     $module = $activity->log_name ?: class_basename((string) $activity->subject_type);
-                    $html = '<span class="badge badge-light-dark">' . e($module) . '</span>';
+
+                    return '<span class="badge badge-light-dark">' . e($module) . '</span>';
+                })
+                ->editColumn('subject_type', function (Activity $activity) {
+                    if (!$activity->subject_type) {
+                        return '<span class="text-muted fs-8">-</span>';
+                    }
+
+                    $modelName = class_basename($activity->subject_type);
+                    $html = '<span class="badge badge-light-info fw-bold">' . e($modelName) . '</span>';
 
                     if ($activity->subject_id) {
                         $html .= '<span class="text-muted fs-8 d-block mt-1">ID #' . e((string) $activity->subject_id) . '</span>';
@@ -151,7 +160,7 @@ class ActivityLogController extends Controller
                         . 'Lihat'
                         . '</button>';
                 })
-                ->rawColumns(['created_at', 'causer', 'event', 'log_name', 'detail'])
+                ->rawColumns(['created_at', 'causer', 'event', 'log_name', 'subject_type', 'detail'])
                 ->make(true);
         }
 

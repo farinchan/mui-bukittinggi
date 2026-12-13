@@ -456,17 +456,29 @@
                         </div>
                     </div>
                 </div>
-                <div class="menu-item">
-                    <a class="menu-link @if (request()->routeIs('management.activity-log.*')) active @endif"
-                        href="{{ route('management.activity-log.index') }}">
+                <div data-kt-menu-trigger="click"
+                    class="menu-item menu-accordion @if (request()->routeIs('management.activity-log.*')) here show @endif">
+                    <span class="menu-link">
                         <span class="menu-icon">
                             <i class="ki-duotone ki-security-user fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                         </span>
-                        <span class="menu-title">Activity Log</span>
-                    </a>
+                        <span class="menu-title">Logs</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a class="menu-link @if (request()->routeIs('management.activity-log.*')) active @endif"
+                                href="{{ route('management.activity-log.index') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Activity</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
                 @endrole
 

@@ -41,9 +41,9 @@
                             <label class="form-label fs-7 fw-semibold text-muted" for="filter_event">Aksi</label>
                             <select id="filter_event" class="form-select form-select-solid">
                                 <option value="">Semua Aksi</option>
-                                <option value="created">Dibuat (Created)</option>
-                                <option value="updated">Diperbarui (Updated)</option>
-                                <option value="deleted">Dihapus (Deleted)</option>
+                                <option value="created" @selected(request('event') === 'created')>Dibuat (Created)</option>
+                                <option value="updated" @selected(request('event') === 'updated')>Diperbarui (Updated)</option>
+                                <option value="deleted" @selected(request('event') === 'deleted')>Dihapus (Deleted)</option>
                             </select>
                         </div>
                         <div class="col-md-3">
@@ -70,7 +70,8 @@
                                     <th class="min-w-150px">Waktu</th>
                                     <th class="min-w-180px">Pelaku</th>
                                     <th class="min-w-100px">Aksi</th>
-                                    <th class="min-w-130px">Modul</th>
+                                    <th class="min-w-120px">Modul</th>
+                                    <th class="min-w-130px">Model</th>
                                     <th class="min-w-220px">Deskripsi</th>
                                     <th class="text-end min-w-90px">Detail</th>
                                 </tr>
@@ -134,6 +135,7 @@
                     { data: 'causer', name: 'causer', orderable: false, searchable: false },
                     { data: 'event', name: 'event' },
                     { data: 'log_name', name: 'log_name' },
+                    { data: 'subject_type', name: 'subject_type' },
                     { data: 'description', name: 'description' },
                     { data: 'detail', name: 'detail', orderable: false, searchable: false, className: 'text-end' }
                 ],
