@@ -83,6 +83,8 @@ Route::prefix('management')->middleware(['auth', 'role:admin|user'])->name('mana
     Route::get('/', [BackDashboardController::class, 'welcome'])->name('welcome');
     Route::get('/profile-saya', [BackDashboardController::class, 'myProfile'])->name('my-profile');
     Route::put('/profile-saya', [BackDashboardController::class, 'myProfileUpdate'])->name('my-profile.update');
+    Route::delete('/sessions/{sessionId}', [BackDashboardController::class, 'destroySession'])->name('sessions.destroy');
+    Route::delete('/sessions', [BackDashboardController::class, 'destroyOtherSessions'])->name('sessions.destroy-others');
 
     Route::prefix('news')->name('news.')->group(function () {
         Route::middleware(['role:admin'])->group(function () {

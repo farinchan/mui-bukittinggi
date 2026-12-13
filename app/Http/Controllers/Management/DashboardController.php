@@ -17,19 +17,72 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Jenssegers\Agent\Agent;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class DashboardController extends Controller
 {
     public function welcome()
     {
+        $currentSessionId = session()->getId();
+        $sessions = collect();
+
+        if (config('session.driver') === 'database') {
+            $sessions = DB::table(config('session.table', 'sessions'))
+                ->where('user_id', Auth::id())
+                ->orderByDesc('last_activity')
+                ->get()
+                ->map(function ($row) use ($currentSessionId) {
+                    $agent = new Agent();
+                    $agent->setUserAgent($row->user_agent ?? '');
+
+                    return (object) [
+                        'id' => $row->id,
+                        'ip_address' => $row->ip_address ?: '-',
+                        'browser' => $agent->browser() ?: 'Browser',
+                        'platform' => $agent->platform() ?: 'Perangkat',
+                        'is_mobile' => $agent->isMobile(),
+                        'is_current' => $row->id === $currentSessionId,
+                        'last_active' => Carbon::createFromTimestamp($row->last_activity)->locale('id')->diffForHumans(),
+                    ];
+                });
+        }
+
         $data = [
             'title' => 'Welcome',
             'menu' => 'welcome',
             'sub_menu' => '',
+            'sessions' => $sessions,
         ];
 
         return view('management.pages.welcome', $data);
+    }
+
+    public function destroySession(string $sessionId)
+    {
+        if ($sessionId === session()->getId()) {
+            Alert::error('Error', 'Sesi yang sedang aktif tidak dapat dikeluarkan dari sini.');
+            return redirect()->route('management.welcome');
+        }
+
+        DB::table(config('session.table', 'sessions'))
+            ->where('id', $sessionId)
+            ->where('user_id', Auth::id())
+            ->delete();
+
+        Alert::success('Sukses', 'Sesi perangkat berhasil dikeluarkan.');
+        return redirect()->route('management.welcome');
+    }
+
+    public function destroyOtherSessions()
+    {
+        DB::table(config('session.table', 'sessions'))
+            ->where('user_id', Auth::id())
+            ->where('id', '!=', session()->getId())
+            ->delete();
+
+        Alert::success('Sukses', 'Semua sesi perangkat lain berhasil dikeluarkan.');
+        return redirect()->route('management.welcome');
     }
 
     public function myProfile()
