@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+
+use Spatie\Activitylog\LogOptions;
+use App\Traits\HasActivityLogDescription;
+use Spatie\Activitylog\Traits\LogsActivity;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, HasRoles, ResolvesMediaUrl;
+    use HasFactory, Notifiable, HasRoles, ResolvesMediaUrl, LogsActivity, HasActivityLogDescription;
 
     /**
      * The attributes that are mass assignable.
@@ -72,5 +76,16 @@ class User extends Authenticatable
     public function kajian()
     {
         return $this->hasMany(Kajian::class);
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('Pengguna')
+            ->logAll()
+            ->logExcept(['password', 'remember_token', 'created_at', 'updated_at'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn (string $eventName) => $this->buildActivityDescription('Pengguna', $eventName));
     }
 }

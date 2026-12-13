@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+
+use Spatie\Activitylog\LogOptions;
+use App\Traits\HasActivityLogDescription;
+use Spatie\Activitylog\Traits\LogsActivity;
 use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Gallery extends Model
 {
-    use HasFactory, ResolvesMediaUrl;
+    use HasFactory, ResolvesMediaUrl, LogsActivity, HasActivityLogDescription;
 
     protected $table = 'gallery';
 
@@ -54,5 +58,14 @@ class Gallery extends Model
         return url('/') . Storage::url($this->foto);
     }
 
-
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('Galeri')
+            ->logAll()
+            ->logExcept(['created_at', 'updated_at'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn (string $eventName) => $this->buildActivityDescription('Galeri', $eventName));
+    }
 }

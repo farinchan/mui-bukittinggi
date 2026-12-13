@@ -456,6 +456,18 @@
                         </div>
                     </div>
                 </div>
+                <div class="menu-item">
+                    <a class="menu-link @if (request()->routeIs('management.activity-log.*')) active @endif"
+                        href="{{ route('management.activity-log.index') }}">
+                        <span class="menu-icon">
+                            <i class="ki-duotone ki-security-user fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                        </span>
+                        <span class="menu-title">Activity Log</span>
+                    </a>
+                </div>
                 @endrole
 
 

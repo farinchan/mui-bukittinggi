@@ -6,20 +6,26 @@ use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Spatie\Activitylog\LogOptions;
+use App\Traits\HasActivityLogDescription;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 class Event extends Model
 {
 
-    use HasFactory, LogsActivity, ResolvesMediaUrl;
+    use HasFactory, LogsActivity, ResolvesMediaUrl, HasActivityLogDescription;
 
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-        ->logFillable()
-        ->logOnlyDirty()
-        ->setDescriptionForEvent(fn (string $eventName) => "This model has been {$eventName}");
+            ->useLogName('Agenda')
+            ->logAll()
+            ->logExcept(['created_at', 'updated_at'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn (string $eventName) => $this->buildActivityDescription('Agenda', $eventName));
     }
+
+
 
     protected $table = 'event';
     protected $fillable = [

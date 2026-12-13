@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
+
+use Spatie\Activitylog\LogOptions;
+use App\Traits\HasActivityLogDescription;
+use Spatie\Activitylog\Traits\LogsActivity;
 use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class News extends Model
 {
-    use HasFactory, ResolvesMediaUrl;
+    use HasFactory, ResolvesMediaUrl, LogsActivity, HasActivityLogDescription;
 
     protected $table = 'news';
     protected $guarded = ['id', 'created_at', 'updated_at'];
@@ -46,5 +50,15 @@ class News extends Model
     {
         return static::resolveMediaUrl($this->thumbnail, asset('images/default.png'));
     }
-    
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('Berita')
+            ->logAll()
+            ->logExcept(['created_at', 'updated_at'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn (string $eventName) => $this->buildActivityDescription('Berita', $eventName));
+    }
 }

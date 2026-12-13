@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+
+use Spatie\Activitylog\LogOptions;
+use App\Traits\HasActivityLogDescription;
+use Spatie\Activitylog\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Letter extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity, HasActivityLogDescription;
 
     protected $table = 'letter';
 
@@ -31,5 +35,16 @@ class Letter extends Model
     public function getTanggalSurat()
     {
         return date('d F Y', strtotime($this->tanggal_surat));
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('Surat Menyurat')
+            ->logAll()
+            ->logExcept(['created_at', 'updated_at'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn (string $eventName) => $this->buildActivityDescription('Surat Menyurat', $eventName));
     }
 }

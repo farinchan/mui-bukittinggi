@@ -29,6 +29,7 @@ use App\Http\Controllers\Management\SettingController as BackSettingController;
 use App\Http\Controllers\Management\ProfileController as BackProfileController;
 use App\Http\Controllers\Management\OrtomController as BackOrtomController;
 use App\Http\Controllers\Management\MuiKecamatanController as BackMuiKecamatanController;
+use App\Http\Controllers\Management\ActivityLogController as BackActivityLogController;
 use App\Http\Controllers\Front\EventController;
 use App\Http\Controllers\Front\GalleryController;
 use App\Http\Controllers\Front\MuiKecamatanController;
@@ -124,6 +125,8 @@ Route::prefix('management')->middleware(['auth', 'role:admin|user'])->name('mana
 
     Route::middleware(['role:admin'])->group(function () {
         Route::get('/dashboard', [BackDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/activity-log', [BackActivityLogController::class, 'index'])->name('activity-log.index');
+        Route::get('/activity-log/{id}', [BackActivityLogController::class, 'show'])->name('activity-log.show');
         Route::get('/visitor-stat', [BackDashboardController::class, 'visistorStat'])->name('visitor.stat');
 
         Route::prefix('dashboard')->name('dashboard.')->group(function () {
