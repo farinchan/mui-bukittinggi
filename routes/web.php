@@ -35,15 +35,15 @@ use App\Http\Controllers\Front\MuiKecamatanController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/visit', [HomeController::class, 'vistWebsite'])->name('visit.ajax');
-Route::post('/message', [HomeController::class, 'message'])->middleware('throttle:5,1')->name('message');
+Route::post('/message', [HomeController::class, 'message'])->middleware('throttle:form-submit')->name('message');
 Route::Post('/subscribe', [HomeController::class, 'subscribe'])->name('subscribe');
 
 Route::get('/welcome', [HomeController::class, 'welcomeSpeech'])->name('welcome.speech');
 
 Route::get('/login', [AuthController::class, 'login'])->name('login');
-Route::post('/login', [AuthController::class, 'loginProcess'])->middleware('throttle:10,1')->name('login.process');
+Route::post('/login', [AuthController::class, 'loginProcess'])->middleware('throttle:login-submit')->name('login.process');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
-Route::post('/register', [AuthController::class, 'registerProcess'])->middleware('throttle:5,1')->name('register.process');
+Route::post('/register', [AuthController::class, 'registerProcess'])->middleware('throttle:register-submit')->name('register.process');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgot.password');
 Route::post('/forgot-password', [AuthController::class, 'forgotPasswordProcess'])->name('forgot.password.process');
@@ -56,7 +56,7 @@ Route::get('/profile/{slug}', [ProfileController::class, 'profile'])->name('prof
 
 Route::get('/news', [NewsController::class, 'news'])->name('news');
 Route::get('/news/{slug}', [NewsController::class, 'detail'])->name('news.detail');
-Route::post('/news/comment/{id}', [NewsController::class, 'comment'])->middleware('throttle:5,1')->name('news.comment');
+Route::post('/news/comment/{id}', [NewsController::class, 'comment'])->middleware('throttle:form-submit')->name('news.comment');
 Route::get('/news/category/{slug}', [NewsController::class, 'category'])->name('news.category');
 
 Route::get('/event/{slug}', [EventController::class, 'detail'])->name('event.detail');
@@ -65,7 +65,7 @@ Route::get('/gallery/{slug}', [GalleryController::class, 'detail'])->name('galle
 
 Route::get('/kajian', [KajianController::class, 'kajian'])->name('kajian');
 Route::get('/kajian/{slug}', [KajianController::class, 'detail'])->name('kajian.detail');
-Route::post('/kajian/comment/{id}', [KajianController::class, 'comment'])->middleware('throttle:5,1')->name('kajian.comment');
+Route::post('/kajian/comment/{id}', [KajianController::class, 'comment'])->middleware('throttle:form-submit')->name('kajian.comment');
 
 Route::get('/asset', [AssetController::class, 'asset'])->name('asset');
 

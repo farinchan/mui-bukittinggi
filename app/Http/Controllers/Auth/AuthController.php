@@ -54,7 +54,7 @@ class AuthController extends Controller
         }
 
         $email = trim(strtolower((string) $request->input('email')));
-        $throttleKey = 'login:' . $email . '|' . $request->ip();
+        $throttleKey = 'login-attempts:' . $email . '|' . $request->ip();
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
