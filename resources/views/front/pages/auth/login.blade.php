@@ -17,6 +17,11 @@
 
             <form method="POST" action="{{ route('login.process') }}" class="mt-6 space-y-5">
                 @csrf
+                <input type="hidden" name="_form_ts" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) now()->timestamp) }}">
+                <div class="hidden" aria-hidden="true">
+                    <label for="login-website-url">Website</label>
+                    <input id="login-website-url" type="text" name="website_url" value="" tabindex="-1" autocomplete="off">
+                </div>
 
                 <div>
                     <label for="login-email" class="mui-label">Alamat Email</label>
@@ -49,6 +54,16 @@
                         Kendala masuk? Hubungi sekretariat
                     </a>
                 </div>
+
+                @if (config('captcha.sitekey') && config('captcha.secret'))
+                    <div>
+                        {!! NoCaptcha::renderJs() !!}
+                        {!! NoCaptcha::display() !!}
+                        @error('g-recaptcha-response')
+                            <p class="mui-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endif
 
                 <button type="submit"
                     class="w-full min-h-[44px] px-5 py-2.5 rounded-lg bg-emeraldMui text-white text-sm font-semibold hover:bg-emeraldMui-dark transition-colors">

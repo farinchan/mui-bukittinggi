@@ -41,7 +41,7 @@ Route::Post('/subscribe', [HomeController::class, 'subscribe'])->name('subscribe
 Route::get('/welcome', [HomeController::class, 'welcomeSpeech'])->name('welcome.speech');
 
 Route::get('/login', [AuthController::class, 'login'])->name('login');
-Route::post('/login', [AuthController::class, 'loginProcess'])->name('login.process');
+Route::post('/login', [AuthController::class, 'loginProcess'])->middleware('throttle:10,1')->name('login.process');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/register', [AuthController::class, 'registerProcess'])->middleware('throttle:5,1')->name('register.process');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');

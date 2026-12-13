@@ -12,7 +12,7 @@ class FormSecurity
     /**
      * Check honeypot and minimum fill-time traps.
      */
-    public static function checkBotTraps(Request $request): ?string
+    public static function checkBotTraps(Request $request, int $minSeconds = 2): ?string
     {
         if ($request->filled('website_url')) {
             return 'Permintaan ditolak oleh sistem keamanan.';
@@ -20,7 +20,7 @@ class FormSecurity
 
         try {
             $ts = (int) Crypt::decryptString((string) $request->input('_form_ts'));
-            if (now()->timestamp - $ts < 2) {
+            if (now()->timestamp - $ts < $minSeconds) {
                 return 'Pengiriman terlalu cepat. Silakan coba beberapa detik lagi.';
             }
         } catch (\Throwable $e) {

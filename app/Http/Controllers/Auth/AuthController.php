@@ -9,6 +9,7 @@ use App\Support\FormSecurity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Str;
@@ -26,30 +27,59 @@ class AuthController extends Controller
 
     public function loginProcess(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'email' => 'required|email',
-            'password' => 'required'
+        if ($trapError = FormSecurity::checkBotTraps($request, 1)) {
+            Alert::error('Error', $trapError);
+            return redirect()->back()->withInput($request->only('email'));
+        }
+
+        $rules = [
+            'email' => 'required|email:rfc|max:150',
+            'password' => 'required|string|max:100',
+        ];
+        if (config('captcha.secret') && config('captcha.sitekey')) {
+            $rules['g-recaptcha-response'] = 'required|captcha';
+        }
+
+        $validator = Validator::make($request->all(), $rules, [
+            'email.required' => 'Email harus diisi',
+            'email.email' => 'Format email tidak valid',
+            'password.required' => 'Kata sandi harus diisi',
+            'g-recaptcha-response.required' => 'Captcha harus diisi',
+            'g-recaptcha-response.captcha' => 'Captcha tidak valid',
         ]);
 
         if ($validator->fails()) {
             Alert::error('Error', $validator->errors()->all());
-            return redirect()->back();
+            return redirect()->back()->withInput($request->only('email'))->withErrors($validator);
         }
 
-        $credentials = $request->only('email', 'password');
+        $email = trim(strtolower((string) $request->input('email')));
+        $throttleKey = 'login:' . $email . '|' . $request->ip();
 
-        if (Auth::attempt($credentials)) {
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            Alert::error('Error', "Terlalu banyak percobaan masuk. Silakan coba lagi dalam {$seconds} detik.");
+            return redirect()->back()->withInput($request->only('email'));
+        }
+
+        if (Auth::attempt(['email' => $email, 'password' => (string) $request->input('password')])) {
+            RateLimiter::clear($throttleKey);
+            $request->session()->regenerate();
+
             if (Auth::user()->status == 0) {
                 Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
                 Alert::error('Error', 'Akun anda belum aktif, silahkan cek email anda untuk aktivasi akun');
                 return redirect()->back();
-            }else{
-                    return redirect()->route('management.welcome');
             }
+
+            return redirect()->route('management.welcome');
         }
 
+        RateLimiter::hit($throttleKey, 60);
         Alert::error('Error', 'Email atau password salah');
-        return redirect()->back()->withInput()->withErrors($validator);
+        return redirect()->back()->withInput($request->only('email'));
     }
 
     public function register()
@@ -160,9 +190,11 @@ class AuthController extends Controller
         return redirect()->route('login');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect()->route('home');
     }
 
