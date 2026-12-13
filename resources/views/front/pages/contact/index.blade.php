@@ -83,15 +83,7 @@
                         @error('message')<p class="mui-error">{{ $message }}</p>@enderror
                     </div>
 
-                    @if (config('captcha.sitekey') && config('captcha.secret'))
-                        <div>
-                            {!! NoCaptcha::renderJs() !!}
-                            {!! NoCaptcha::display() !!}
-                            @error('g-recaptcha-response')
-                                <p class="mui-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    @endif
+                    @include('front.partials.turnstile', ['action' => 'contact'])
 
                     <button type="submit"
                         class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-emeraldMui text-white text-sm font-semibold hover:bg-emeraldMui-dark transition-colors">

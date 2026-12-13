@@ -36,21 +36,21 @@ class AuthController extends Controller
             'email' => 'required|email:rfc|max:150',
             'password' => 'required|string|max:100',
         ];
-        if (config('captcha.secret') && config('captcha.sitekey')) {
-            $rules['g-recaptcha-response'] = 'required|captcha';
-        }
 
         $validator = Validator::make($request->all(), $rules, [
             'email.required' => 'Email harus diisi',
             'email.email' => 'Format email tidak valid',
             'password.required' => 'Kata sandi harus diisi',
-            'g-recaptcha-response.required' => 'Captcha harus diisi',
-            'g-recaptcha-response.captcha' => 'Captcha tidak valid',
         ]);
 
         if ($validator->fails()) {
             Alert::error('Error', $validator->errors()->all());
             return redirect()->back()->withInput($request->only('email'))->withErrors($validator);
+        }
+
+        if ($turnstileError = FormSecurity::verifyTurnstile($request, 'login')) {
+            Alert::error('Error', $turnstileError);
+            return redirect()->back()->withInput($request->only('email'));
         }
 
         $email = trim(strtolower((string) $request->input('email')));
@@ -120,9 +120,6 @@ class AuthController extends Controller
             'email' => 'required|email:rfc|max:150|unique:users,email',
             'password' => 'required|string|min:8|max:100',
         ];
-        if (config('captcha.secret') && config('captcha.sitekey')) {
-            $rules['g-recaptcha-response'] = 'required|captcha';
-        }
 
         $validator = Validator::make($request->all(), $rules, [
             'max' => 'Ukuran atau panjang :attribute melebihi batas',
@@ -135,13 +132,16 @@ class AuthController extends Controller
             'mimes' => 'Format file harus :values',
             'date' => 'Format tanggal tidak valid',
             'before' => 'Tanggal lahir tidak valid',
-            'g-recaptcha-response.required' => 'Captcha harus diisi',
-            'g-recaptcha-response.captcha' => 'Captcha tidak valid',
         ]);
 
         if ($validator->fails()) {
             Alert::error('Error', $validator->errors()->all());
             return redirect()->back()->withInput()->withErrors($validator);
+        }
+
+        if ($turnstileError = FormSecurity::verifyTurnstile($request, 'register')) {
+            Alert::error('Error', $turnstileError);
+            return redirect()->back()->withInput();
         }
 
         $user = new User();

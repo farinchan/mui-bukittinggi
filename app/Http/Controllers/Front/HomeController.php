@@ -75,13 +75,14 @@ class HomeController extends Controller
         return redirect()->back();
     }
 
-    public function subscribe()
+    public function subscribe(Request $request)
     {
-        $validator = Validator::make(request()->all(), [
-            'email' => 'required|email',
-        ],[
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email:rfc|max:150',
+        ], [
             'required' => 'Kolom :attribute harus diisi',
             'email' => 'Format email tidak valid',
+            'max' => 'Email maksimal :max karakter',
         ]);
 
         if ($validator->fails()) {
@@ -89,17 +90,16 @@ class HomeController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $data = request()->all();
-        if (Subscriber::where('email', $data['email'])->first()) {
+        $email = trim(strtolower((string) $request->input('email')));
+        if (Subscriber::where('email', $email)->exists()) {
             Alert::error('Gagal', 'Email sudah terdaftar');
             return redirect()->back();
         }
 
-        Subscriber::create($data);
+        Subscriber::create(['email' => $email]);
 
         Alert::success('Berhasil', 'Email berhasil disubscribe');
         return redirect()->back();
-
     }
 
     public function vistWebsite()

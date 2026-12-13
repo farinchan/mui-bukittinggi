@@ -27,8 +27,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'management/ortom/*',
             'management/ortom',
             'management/user/*',
-            'message',
-            'subscribe',
             '/management/mui-kecamatan/upload',
             '/management/komisi/upload'
 

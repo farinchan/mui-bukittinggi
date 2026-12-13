@@ -5,7 +5,9 @@ namespace App\Support;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class FormSecurity
 {
@@ -42,6 +44,62 @@ class FormSecurity
         return (substr_count($lower, 'http://') + substr_count($lower, 'https://')) > 2;
     }
 
+    public static function turnstileEnabled(): bool
+    {
+        return !empty(config('turnstile.sitekey')) && !empty(config('turnstile.secret'));
+    }
+
+    public static function verifyTurnstile(Request $request, ?string $expectedAction = null): ?string
+    {
+        if (!self::turnstileEnabled()) {
+            return app()->isProduction()
+                ? 'Konfigurasi Cloudflare Turnstile belum lengkap.'
+                : null;
+        }
+
+        $token = (string) $request->input('cf-turnstile-response', '');
+        if ($token === '') {
+            return 'Verifikasi Cloudflare Turnstile wajib diselesaikan.';
+        }
+
+        try {
+            $response = Http::asForm()
+                ->timeout(8)
+                ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                    'secret' => config('turnstile.secret'),
+                    'response' => $token,
+                    'remoteip' => $request->ip(),
+                    'idempotency_key' => (string) Str::uuid(),
+                ]);
+
+            if ($response->successful() && $response->json('success') === true) {
+                $configured = config('turnstile.hostname');
+                $allowedHosts = $configured
+                    ? array_values(array_filter(array_map(fn ($h) => strtolower(trim($h)), explode(',', (string) $configured))))
+                    : [strtolower((string) $request->getHost())];
+
+                if (app()->isProduction()) {
+                    $allowedHosts = array_values(array_diff($allowedHosts, ['localhost', '127.0.0.1', '::1']));
+                }
+
+                $actualHost = strtolower((string) $response->json('hostname', ''));
+                if (empty($allowedHosts) || !in_array($actualHost, $allowedHosts, true)) {
+                    return 'Hostname verifikasi Cloudflare Turnstile tidak sesuai.';
+                }
+
+                if ($expectedAction !== null && $response->json('action') !== $expectedAction) {
+                    return 'Aksi verifikasi Cloudflare Turnstile tidak sesuai.';
+                }
+
+                return null;
+            }
+        } catch (\Throwable $e) {
+            return 'Gagal menghubungi layanan verifikasi Turnstile. Silakan coba lagi.';
+        }
+
+        return 'Verifikasi Cloudflare Turnstile tidak valid. Silakan coba lagi.';
+    }
+
     /**
      * Validate anti-bot traps, captcha, and sanitize comment inputs.
      *
@@ -66,15 +124,13 @@ class FormSecurity
             'comment.required' => 'Komentar harus diisi',
             'comment.min' => 'Komentar minimal 3 karakter',
             'comment.max' => 'Komentar maksimal 2000 karakter',
-            'g-recaptcha-response.required' => 'Captcha harus diisi',
-            'g-recaptcha-response.captcha' => 'Captcha tidak valid',
         ];
 
         if (!Auth::check()) {
             $rules['name'] = 'required|string|min:2|max:100';
             $rules['email'] = 'required|email:rfc|max:150';
-            if (config('captcha.secret') && config('captcha.sitekey')) {
-                $rules['g-recaptcha-response'] = 'required|captcha';
+            if ($turnstileError = self::verifyTurnstile($request, 'comment')) {
+                return ['ok' => false, 'error' => $turnstileError];
             }
         }
 
@@ -123,23 +179,22 @@ class FormSecurity
             return ['ok' => false, 'error' => $trapError];
         }
 
+        if ($turnstileError = self::verifyTurnstile($request, 'contact')) {
+            return ['ok' => false, 'error' => $turnstileError];
+        }
+
         $rules = [
             'name' => 'required|string|min:2|max:100',
             'email' => 'required|email:rfc|max:150',
             'subject' => 'required|string|min:3|max:150',
             'message' => 'required|string|min:5|max:3000',
         ];
-        if (config('captcha.secret') && config('captcha.sitekey')) {
-            $rules['g-recaptcha-response'] = 'required|captcha';
-        }
 
         $validator = Validator::make($request->all(), $rules, [
             'required' => 'Kolom :attribute harus diisi',
             'email' => 'Format email tidak valid',
             'min' => 'Kolom :attribute minimal :min karakter',
             'max' => 'Kolom :attribute maksimal :max karakter',
-            'g-recaptcha-response.required' => 'Captcha harus diisi',
-            'g-recaptcha-response.captcha' => 'Captcha tidak valid',
         ]);
 
         if ($validator->fails()) {

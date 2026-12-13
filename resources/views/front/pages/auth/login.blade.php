@@ -55,15 +55,7 @@
                     </a>
                 </div>
 
-                @if (config('captcha.sitekey') && config('captcha.secret'))
-                    <div>
-                        {!! NoCaptcha::renderJs() !!}
-                        {!! NoCaptcha::display() !!}
-                        @error('g-recaptcha-response')
-                            <p class="mui-error">{{ $message }}</p>
-                        @enderror
-                    </div>
-                @endif
+                @include('front.partials.turnstile', ['action' => 'login'])
 
                 <button type="submit"
                     class="w-full min-h-[44px] px-5 py-2.5 rounded-lg bg-emeraldMui text-white text-sm font-semibold hover:bg-emeraldMui-dark transition-colors">

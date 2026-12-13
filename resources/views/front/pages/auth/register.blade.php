@@ -214,15 +214,7 @@
                         <span>Saya menyetujui Syarat dan Ketentuan Keanggotaan MUI Kota Bukittinggi.</span>
                     </label>
 
-                    @if (config('captcha.sitekey') && config('captcha.secret'))
-                        <div>
-                            {!! NoCaptcha::renderJs() !!}
-                            {!! NoCaptcha::display() !!}
-                            @error('g-recaptcha-response')
-                                <p class="mui-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    @endif
+                    @include('front.partials.turnstile', ['action' => 'register'])
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
                         <button type="submit"

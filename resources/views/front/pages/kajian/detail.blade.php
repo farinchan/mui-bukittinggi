@@ -195,15 +195,7 @@
                         </div>
 
                         @guest
-                            @if (config('captcha.sitekey') && config('captcha.secret'))
-                                <div>
-                                    {!! NoCaptcha::renderJs() !!}
-                                    {!! NoCaptcha::display() !!}
-                                    @error('g-recaptcha-response')
-                                        <p class="mui-error">{{ $message }}</p>
-                                    @enderror
-                                </div>
-                            @endif
+                            @include('front.partials.turnstile', ['action' => 'comment'])
                         @endguest
 
                         <button type="submit"
