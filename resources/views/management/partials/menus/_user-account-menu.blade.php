@@ -12,7 +12,7 @@
             <!--begin::Username-->
             <div class="d-flex flex-column">
                 <div class="fw-bold d-flex align-items-center fs-5">
-                    {{ Auth::user()->name }} <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Admin</span>
+                    {{ Auth::user()->name }} <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">{{ Auth::user()->hasRole('admin') ? 'Admin' : 'User' }}</span>
                 </div>
                 <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">
                     {{ Auth::user()->email }}</a>
@@ -26,8 +26,8 @@
     <!--end::Menu separator-->
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-        <a href="?page=account/overview" class="menu-link px-5">
-            My Profile
+        <a href="{{ route('management.my-profile') }}" class="menu-link px-5">
+            Profil Saya
         </a>
     </div>
     <!--end::Menu item-->

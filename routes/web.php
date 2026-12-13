@@ -81,6 +81,8 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
 Route::prefix('management')->middleware(['auth', 'role:admin|user'])->name('management.')->group(function () {
     Route::get('/', [BackDashboardController::class, 'welcome'])->name('welcome');
+    Route::get('/profile-saya', [BackDashboardController::class, 'myProfile'])->name('my-profile');
+    Route::put('/profile-saya', [BackDashboardController::class, 'myProfileUpdate'])->name('my-profile.update');
 
     Route::prefix('news')->name('news.')->group(function () {
         Route::middleware(['role:admin'])->group(function () {

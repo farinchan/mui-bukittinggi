@@ -17,6 +17,19 @@
                         <span class="menu-title">Welcome</span>
                     </a>
                 </div>
+                <div class="menu-item">
+                    <a class="menu-link @if (request()->routeIs('management.my-profile')) active @endif"
+                        href="{{ route('management.my-profile') }}">
+                        <span class="menu-icon">
+                            <i class="ki-duotone ki-profile-circle fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </span>
+                        <span class="menu-title">Profil Saya</span>
+                    </a>
+                </div>
                 @role('admin')
                 <div data-kt-menu-trigger="click"
                     class="menu-item menu-accordion @if (request()->routeIs('management.dashboard') || request()->routeIs('management.dashboard.*')) here show @endif"><span

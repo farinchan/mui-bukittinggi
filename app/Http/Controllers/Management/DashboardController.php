@@ -12,7 +12,12 @@ use App\Models\Pengumuman;
 use App\Models\Visitor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class DashboardController extends Controller
 {
@@ -25,6 +30,82 @@ class DashboardController extends Controller
         ];
 
         return view('management.pages.welcome', $data);
+    }
+
+    public function myProfile()
+    {
+        $data = [
+            'title' => 'Edit Profil Saya',
+            'menu' => 'my-profile',
+            'sub_menu' => '',
+            'user' => Auth::user(),
+        ];
+
+        return view('management.pages.my_profile', $data);
+    }
+
+    public function myProfileUpdate(Request $request)
+    {
+        $user = Auth::user();
+
+        $validator = Validator::make($request->all(), [
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'name' => 'required|string|max:255',
+            'gender' => 'required|in:Laki-laki,Perempuan',
+            'place_of_birth' => 'required|string|max:255',
+            'birth_date' => 'required|date',
+            'address' => 'required|string',
+            'phone' => 'required|string|max:30',
+            'job' => 'nullable|array',
+            'kepakaran' => 'nullable|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'password' => 'nullable|min:6|confirmed',
+        ], [
+            'required' => ':attribute tidak boleh kosong',
+            'unique' => ':attribute sudah terdaftar',
+            'email' => ':attribute tidak valid',
+            'image' => ':attribute harus berupa gambar',
+            'mimes' => 'Format file harus :values',
+            'max' => 'Ukuran file maksimal :max KB',
+            'min' => 'Password minimal :min karakter',
+            'confirmed' => 'Konfirmasi password tidak cocok',
+        ]);
+
+        if ($validator->fails()) {
+            Alert::error('Error', $validator->errors()->all());
+            return redirect()->back()->withInput()->withErrors($validator);
+        }
+
+        if ($request->hasFile('photo')) {
+            if ($user->photo && !str_starts_with($user->photo, 'http')) {
+                Storage::delete('public/' . $user->photo);
+            }
+            $photo = $request->file('photo');
+            $photoPath = $photo->storeAs(
+                'public/anggota',
+                date('YmdHis') . '_' . Str::slug($request->name) . '.' . $photo->getClientOriginalExtension()
+            );
+            $user->photo = str_replace('public/', '', $photoPath);
+        }
+
+        $user->name = $request->name;
+        $user->gender = $request->gender;
+        $user->place_of_birth = $request->place_of_birth;
+        $user->birth_date = $request->birth_date;
+        $user->address = $request->address;
+        $user->phone = $request->phone;
+        $user->job = $request->filled('job') ? json_encode($request->job) : $user->job;
+        $user->kepakaran = $request->kepakaran;
+        $user->email = $request->email;
+
+        if ($request->filled('password')) {
+            $user->password = bcrypt($request->password);
+        }
+
+        $user->save();
+
+        Alert::success('Sukses', 'Profil Anda berhasil diperbarui');
+        return redirect()->route('management.my-profile');
     }
 
     public function index()
