@@ -43,7 +43,7 @@ Route::get('/welcome', [HomeController::class, 'welcomeSpeech'])->name('welcome.
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'loginProcess'])->name('login.process');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
-Route::post('/register', [AuthController::class, 'registerProcess'])->name('register.process');
+Route::post('/register', [AuthController::class, 'registerProcess'])->middleware('throttle:5,1')->name('register.process');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgot.password');
 Route::post('/forgot-password', [AuthController::class, 'forgotPasswordProcess'])->name('forgot.password.process');

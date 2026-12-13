@@ -12,7 +12,7 @@ class FormSecurity
     /**
      * Check honeypot and minimum fill-time traps.
      */
-    private static function checkBotTraps(Request $request): ?string
+    public static function checkBotTraps(Request $request): ?string
     {
         if ($request->filled('website_url')) {
             return 'Permintaan ditolak oleh sistem keamanan.';
@@ -30,7 +30,7 @@ class FormSecurity
         return null;
     }
 
-    private static function sanitizeText(string $value): string
+    public static function sanitizeText(string $value): string
     {
         return trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', strip_tags($value)));
     }

@@ -65,6 +65,11 @@
             <section class="lg:col-span-8 bg-white border border-line rounded-2xl p-6 sm:p-8">
                 <form method="POST" action="{{ route('register.process') }}" enctype="multipart/form-data" class="space-y-6">
                     @csrf
+                    <input type="hidden" name="_form_ts" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) now()->timestamp) }}">
+                    <div class="hidden" aria-hidden="true">
+                        <label for="reg-website-url">Website</label>
+                        <input id="reg-website-url" type="text" name="website_url" value="" tabindex="-1" autocomplete="off">
+                    </div>
 
                     {{-- Foto --}}
                     <div>
@@ -208,6 +213,16 @@
                             class="mt-1 w-4 h-4 rounded border-[#6B7A72] text-emeraldMui focus:ring-emeraldMui">
                         <span>Saya menyetujui Syarat dan Ketentuan Keanggotaan MUI Kota Bukittinggi.</span>
                     </label>
+
+                    @if (config('captcha.sitekey') && config('captcha.secret'))
+                        <div>
+                            {!! NoCaptcha::renderJs() !!}
+                            {!! NoCaptcha::display() !!}
+                            @error('g-recaptcha-response')
+                                <p class="mui-error">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @endif
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
                         <button type="submit"
